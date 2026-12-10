@@ -33,6 +33,14 @@ dialog img{width:100%;height:min(63vh,620px);object-fit:contain}dialog button{mi
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:1.8rem}h1{max-width:18ch}.lede{max-width:59ch}.drawing{min-height:0}.drawing img{max-height:250px}.projects{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.wrap{width:91%}.bar{align-items:flex-start;gap:.8rem}.bar nav{justify-content:flex-end}.bar nav a:not(.action){display:none}.logo strong{font-size:1.5rem}.logo img{width:32px}.bar .action{font-size:.92rem}.services{grid-template-columns:1fr;gap:1.5rem}.split,.contact .split{align-items:flex-start;flex-direction:column;gap:.7rem}.plate figcaption{padding:.85rem;flex-wrap:wrap}.projects{gap:.9rem}td,th{padding:.7rem .3rem}td{white-space:normal}tbody th a{font-size:1rem}tbody th span{font-size:.87rem}.contact .actions{margin-top:.5rem}.foot{align-items:flex-start}.actions{gap:.6rem}}
 @media(max-width:370px){.actions .action{width:100%}.bar{flex-wrap:wrap}.projects{grid-template-columns:1fr}}
+
+.owner{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.65rem}
+.owner img{width:123px;height:123px;flex:none;border-radius:50%;object-fit:cover}
+.owner-name{font:1.65rem/1.12 Georgia,serif;letter-spacing:-.025em}
+.owner-role{margin:.25rem 0 .4rem;color:var(--muted);font-size:.95rem}
+.owner-links{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.owner-links a{display:inline-flex;align-items:center;min-height:32px;font-size:.92rem;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:440px){.owner{gap:.85rem;margin-bottom:1.25rem}.owner img{width:100px;height:100px}.owner-links{gap:.3rem .7rem}.owner-role{line-height:1.3}}
 </style>
 </head>
 <body>
@@ -43,8 +51,9 @@ dialog img{width:100%;height:min(63vh,620px);object-fit:contain}dialog button{mi
 </div></header>
 <main id="main">
 <section id="one" class="wrap hero">
-<div><h1>Residential drafting for home builders.</h1>
-<p class="lede">I’m Luke Donkle, a residential drafter in Chesapeake, Virginia. I design new house plans, adapt the plans you already build, and draw alternate front elevations for your next community.</p>
+<div><div class="owner"><img src="images/avatar.jpg" width="123" height="123" alt="Luke Donkle" fetchpriority="high"><div><p class="owner-name"><strong>Luke Donkle</strong></p><p class="owner-role">Owner · Chesapeake, Virginia</p><nav class="owner-links" aria-label="Luke Donkle’s profiles"><a href="https://www.linkedin.com/in/lukedonkle/">LinkedIn</a><a href="https://www.instagram.com/ldonkle/">Instagram</a><a href="https://www.facebook.com/lucius">Facebook</a></nav></div></div>
+<h1>Residential drafting for home builders.</h1>
+<p class="lede">I’ve been drawing homes since 2006. I design new house plans, adapt the plans you already build, and draw alternate front elevations for your next community.</p>
 <div class="actions"><a class="action primary" href="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/#house-plans">Browse house plans</a><a class="action secondary" href="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/request-estimate/">Request an estimate</a></div></div>
 <figure class="plate"><a class="drawing" href="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/plans/mill-creek-courtyard/" aria-label="View the Mill Creek Courtyard plan"><img src="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/assets/tidewater.svg" alt="Tidewater front elevation of Mill Creek Courtyard, with a covered porch beside the garage wing." width="1380" height="600"></a>
 <figcaption><div><strong>Mill Creek Courtyard</strong><span>First-floor primary suite · Two front elevations</span></div><a href="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/plans/mill-creek-courtyard/">View floor plans</a></figcaption></figure>
@@ -68,7 +77,7 @@ dialog img{width:100%;height:min(63vh,620px);object-fit:contain}dialog button{mi
 <figure><a href="images/fulls/06.jpg" data-enlarge aria-label="Enlarge garage and roof studies"><img src="images/thumbs/06.jpg" loading="lazy" width="320" height="220" alt="Two model views showing an attached garage and intersecting roof forms."></a><figcaption>Garage and roof studies</figcaption></figure>
 <figure><a href="images/fulls/07.jpg" data-enlarge aria-label="Enlarge townhome elevations"><img src="images/thumbs/07.jpg" loading="lazy" width="320" height="220" alt="Two views of attached homes with individual porches and upper terraces."></a><figcaption>Townhome elevations</figcaption></figure>
 <figure><a href="images/fulls/08.jpg" data-enlarge aria-label="Enlarge multi-unit residential building"><img src="images/thumbs/08.jpg" loading="lazy" width="320" height="220" alt="Two views of a multi-unit building with projecting bays and roof terraces."></a><figcaption>Multi-unit residential building</figcaption></figure></div></div></section>
-<section id="three" class="contact band"><div class="wrap split"><div><h2>What are you planning?</h2><p>Send your lot dimensions, a sketch or an existing plan, and tell me what you’d like drawn. I’ll use those details to prepare a drafting estimate.</p><a class="email" href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a></div><div class="actions"><a class="action primary" href="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/request-estimate/">Request an estimate</a></div></div></section>
+<section id="three" class="contact band"><div class="wrap split"><div><h2>What are you planning?</h2><p>Send your lot dimensions, a sketch or an existing plan, and tell me what you’d like drawn. Your request comes directly to me. I’ll use those details to prepare your drafting estimate.</p><a class="email" href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a></div><div class="actions"><a class="action primary" href="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/request-estimate/">Request an estimate</a></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>Virginia Drafting &amp; Detailing LLC · Chesapeake, Virginia</span><nav aria-label="Studio profiles"><a href="https://www.facebook.com/lucius">Facebook</a><a href="https://www.instagram.com/ldonkle/">Instagram</a><a href="https://www.linkedin.com/in/lukedonkle/">LinkedIn</a></nav></div></footer>
 <dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><h3 id="viewer-title"></h3><button type="button" id="close">Close</button></div><img id="enlarged" alt=""><div class="viewer-bar"><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div></dialog>
