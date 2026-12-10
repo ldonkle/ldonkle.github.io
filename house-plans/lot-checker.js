@@ -1,0 +1,97 @@
+function calculateEnvelope(lot, footprint) {
+  const values = [lot.width, lot.depth, lot.left, lot.right, lot.front, lot.rear];
+  if (!values.every(Number.isFinite) || lot.width <= 0 || lot.depth <= 0 ||
+      values.some(value => value < 0)) return null;
+  const width = lot.width - lot.left - lot.right;
+  const depth = lot.depth - lot.front - lot.rear;
+  if (width <= 0 || depth <= 0) return { width, depth, empty: true };
+  return { width, depth, across: width - footprint.width, behind: depth - footprint.depth };
+}
+
+function drawEnvelope(svg, lot, plan, result) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const layer = svg.querySelector('[data-layer]');
+  layer.replaceChildren();
+  function rectangle(x, y, width, height, cssClass) {
+    const shape = document.createElementNS(ns, 'rect');
+    for (const [key, value] of Object.entries({x, y, width, height, class: cssClass})) {
+      shape.setAttribute(key, value);
+    }
+    layer.append(shape);
+  }
+  if (!result) return;
+  const outerWidth = result.empty ? lot.width : Math.max(lot.width, lot.left + plan.width);
+  const outerDepth = result.empty ? lot.depth : Math.max(lot.depth, lot.front + plan.depth);
+  const scale = Math.min(380 / outerWidth, 210 / outerDepth);
+  const x = (440 - outerWidth * scale) / 2;
+  const bottom = 230;
+  rectangle(x, bottom - lot.depth * scale, lot.width * scale, lot.depth * scale, 'lot-line');
+  if (result.empty) return;
+  const left = x + lot.left * scale;
+  const front = bottom - lot.front * scale;
+  rectangle(left, front - result.depth * scale, result.width * scale, result.depth * scale, 'setback-line');
+  rectangle(left, front - plan.depth * scale, plan.width * scale, plan.depth * scale,
+    result.across < 0 || result.behind < 0 ? 'house-line over' : 'house-line');
+}
+
+function bindFitChecker(form) {
+  const resultText = document.querySelector('#fit-status');
+  const details = document.querySelector('#fit-detail');
+  const drawing = document.querySelector('#lot-diagram');
+  const fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+  const ft = value => fmt.format(Math.abs(value)) + ' ft';
+  const search = new URLSearchParams(location.search);
+  if (location.hash === '#lot-fit' && (search.has('width') || search.has('depth'))) {
+    const applied = [];
+    for (const [axis, setbacks] of [['width',['left','right']],['depth',['front','rear']]]) {
+      const value = Number(search.get(axis));
+      if (Number.isFinite(value) && value > 0) {
+        form.elements[axis].value = value;
+        setbacks.forEach(side => { form.elements[side].value = 0; });
+        applied.push(axis);
+      }
+    }
+    if (applied.length) {
+      document.querySelector('.check .section-head p').textContent =
+        'Your comparison supplied buildable ' + applied.join(' and ') + '. The corresponding setbacks start at zero because those dimensions already exclude setbacks. Review the other fields against your plat.';
+    }
+  }
+  function update() {
+    const lot = Object.fromEntries(['width', 'depth', 'front', 'rear', 'left', 'right']
+      .map(key => [key, form.elements[key].valueAsNumber]));
+    const option = form.elements.footprint.selectedOptions[0];
+    const plan = { width: Number(option.dataset.width), depth: Number(option.dataset.depth) };
+    const result = form.checkValidity() ? calculateEnvelope(lot, plan) : null;
+    drawEnvelope(drawing, lot, plan, result);
+    const inquiry = new URL('/house-plans/request-estimate.html', location.origin);
+    const key = option.dataset.inquiry;
+    inquiry.searchParams.set('plan', key === 'heron-reach' ? 'custom-house-plan' : key);
+    if (key === 'heron-reach') inquiry.searchParams.set('concept', key);
+    if (result && !result.empty) {
+      inquiry.searchParams.set('width', Number(result.width.toFixed(2)));
+      inquiry.searchParams.set('depth', Number(result.depth.toFixed(2)));
+    }
+    document.querySelector('#inquiry').href = inquiry.href;
+    if (!result || result.empty) {
+      resultText.textContent = result ? 'The setbacks use the entire lot.' : 'Enter your lot dimensions and setbacks.';
+      details.textContent = result ? 'Check the dimensions against your plat.' : 'Use feet for all six measurements.';
+      return;
+    }
+    resultText.textContent = 'Buildable envelope: ' + ft(result.width) + ' wide × ' + ft(result.depth) + ' deep.';
+    const gaps = [];
+    if (result.across < 0) gaps.push(ft(result.across) + ' more width');
+    if (result.behind < 0) gaps.push(ft(result.behind) + ' more depth');
+    details.textContent = gaps.length ? option.value + ' needs ' + gaps.join(' and ') + '.' :
+      option.value + ' fits this rectangle with ' + ft(result.across) + ' of width and ' + ft(result.behind) + ' of depth to spare.';
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', event => event.preventDefault());
+  update();
+}
+
+if (typeof document !== 'undefined') {
+  const form = document.querySelector('#fit-form');
+  if (form) bindFitChecker(form);
+}
+if (typeof module !== 'undefined') module.exports = { calculateEnvelope };
