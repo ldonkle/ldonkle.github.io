@@ -1,0 +1,53 @@
+name: Sync Virginia Drafting house plans
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/sync-plans.yml', '.github/workflows/sync_plans.py']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: virginia-drafting-plan-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Verify and sync the published collection
+        run: python3 .github/workflows/sync_plans.py
+      - name: Commit plan updates
+        run: |
+          git add -- house-plans index.html sitemap.xml .github/builder-plan-files.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync the published builder plan collection'
+            git push origin HEAD:master
+          fi
+      - name: Publish and verify the public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          expected=$(cat house-plans/collection-version.txt)
+          live_marker="https://virginiadrafting.com/house-plans/collection-version.txt"
+          is_live() {
+            test "$(curl --max-time 15 -fsSL "$live_marker?check=$GITHUB_RUN_ID-$RANDOM")" = "$expected"
+          }
+          if is_live; then exit 0; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for attempt in {1..24}; do
+            sleep 10
+            if is_live; then exit 0; fi
+          done
+          echo 'The public site has not confirmed this release.' >&2
+          exit 1
