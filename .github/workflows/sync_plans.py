@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import runpy
 import shutil
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -135,3 +136,4 @@ def sync():
 
 if __name__ == "__main__":
     sync()
+    runpy.run_path("scripts/lot_collections.py", run_name="__main__")
