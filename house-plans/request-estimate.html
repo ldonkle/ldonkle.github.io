@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193c32">
+  <title>Request a drafting estimate | Virginia Drafting &amp; Detailing</title>
+  <meta name="description" content="Tell Virginia Drafting & Detailing about a custom plan for your own home, changes to an existing plan, or a collection for your next community.">
+  <link rel="icon" href="/house-plans/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/house-plans/site.css">
+  <link rel="stylesheet" href="/house-plans/estimate.css">
+  <script src="/house-plans/estimate.js" defer></script>
+<!-- collection metadata -->
+<link rel="canonical" href="https://virginiadrafting.com/house-plans/request-estimate.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Virginia Drafting &amp; Detailing">
+<meta property="og:url" content="https://virginiadrafting.com/house-plans/request-estimate.html">
+<meta property="og:title" content="Request a drafting estimate | Virginia Drafting &amp; Detailing">
+<meta property="og:description" content="Tell Virginia Drafting &amp; Detailing about a custom plan for your own home, changes to an existing plan, or a collection for your next community.">
+<meta property="og:image" content="https://virginiadrafting.com/house-plans/share-services.jpg">
+<meta property="og:image:alt" content="Mill Creek Courtyard, a builder plan from Virginia Drafting.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- end collection metadata -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to estimate request</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/" aria-label="Virginia Drafting and Detailing home">
+        <img src="/house-plans/mark.svg" alt="" width="48" height="44">
+        <span><strong>Virginia</strong><small>Drafting &amp; Detailing</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-text" href="/house-plans/#house-plans">House plans</a>
+        <a class="nav-download" href="/house-plans/builder-drafting-services.html">Drafting services</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap estimate-layout">
+    <div class="estimate-intro">
+      <p class="kicker">Virginia Drafting &amp; Detailing</p>
+      <h1 data-townhome-copy="Request a townhome fit study">Request a drafting estimate</h1>
+      <p class="estimate-lede" data-townhome-copy="Send the address or parcel link for the lot you’re evaluating. Luke will review it and quote the scope, fee and timing before you decide whether to proceed.">Whether you’re planning your own home or building for a client, tell me what you have in mind. I’ll review your request and follow up by email.</p>
+    </div>
+    <form class="estimate-form" method="post" data-receipt="/house-plans/estimate-received.html" action="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/request-estimate/submit">
+      <h2>Project details</h2>
+      <div class="estimate-field">
+        <label for="plan">House plan or service</label>
+        <select name="plan" id="plan">
+          <option data-key="general" data-legacy="general-builder-inquiry" selected>General drafting inquiry</option>
+          <optgroup label="House plans">
+            <option data-key="cypress-bend" data-image="/house-plans/cypress-bend-exterior.jpg" data-caption="Cypress Bend · Exterior concept">Cypress Bend</option>
+            <option data-key="hickory-landing" data-image="/house-plans/hickory-landing-exterior.jpg" data-caption="Hickory Landing · Exterior concept">Hickory Landing</option>
+            <option data-key="mill-creek-courtyard" data-image="/house-plans/tidewater.svg" data-caption="Mill Creek Courtyard · Tidewater elevation">Mill Creek Courtyard</option>
+            <option data-key="alder-run-ranch" data-image="/house-plans/alder-run-ranch-fieldstone.svg" data-caption="Alder Run Ranch · Fieldstone elevation">Alder Run Ranch</option>
+            <option data-key="laurel-trace" data-image="/house-plans/laurel-trace-craftsman.svg" data-caption="Laurel Trace · Craftsman elevation">Laurel Trace</option>
+          </optgroup>
+          <optgroup label="Attached housing">
+            <option data-key="narrow-lot-duplex-plans" data-image="/house-plans/attached-housing-duplex-concept.jpg" data-caption="Narrow-lot duplex · Front elevation concept">Narrow-lot duplex</option>
+            <option data-key="townhome-plans-for-builders" data-legacy="four-unit-townhomes" data-message-hint="For an address, include the city and state. A parcel map or listing link also works. Add any parking or access questions you’d like Luke to consider." data-image="/house-plans/attached-housing-townhome-concept.jpg" data-caption="Four-unit townhomes · Front elevation concept">Townhome fit study</option>
+          </optgroup>
+          <optgroup label="Drafting services">
+            <option data-key="custom-house-plan" data-message-hint="Tell Luke which rooms or features matter most and what you know about the lot. A rough idea is enough to start.">Custom house plan</option>
+            <option data-key="cad-to-revit" data-image="/house-plans/cad-to-revit-studio-house-model-views.jpg" data-caption="Studio portfolio · Front and rear model views" data-message-hint="Include the source file format, Revit version and sheets you need. Use the sketch or plan link below to share your drawings.">CAD to Revit conversion</option>
+            <option data-key="alternate-front-elevations" data-image="/house-plans/piedmont.svg" data-caption="Mill Creek Courtyard · Piedmont elevation">Alternate front elevations</option>
+            <option data-key="existing-plan-revision">Existing plan revision</option>
+            <option data-key="new-community-plan-collection">New community plan collection</option>
+          </optgroup>
+        </select>
+      </div>
+      <fieldset class="estimate-dims">
+        <legend>Buildable area <span>(optional)</span></legend>
+        <p id="dimension-hint" class="estimate-hint">Use the space available after setbacks.</p>
+        <div class="estimate-pair">
+          <div class="estimate-dimension">
+            <label for="width">Width</label>
+            <div class="estimate-unit"><input type="number" id="width" name="width" inputmode="decimal" min="0.01" max="100000" step="any" aria-describedby="dimension-hint width-unit"><span id="width-unit">ft</span></div>
+          </div>
+          <div class="estimate-dimension">
+            <label for="depth">Depth</label>
+            <div class="estimate-unit"><input type="number" id="depth" name="depth" inputmode="decimal" min="0.01" max="100000" step="any" aria-describedby="dimension-hint depth-unit"><span id="depth-unit">ft</span></div>
+          </div>
+        </div>
+      </fieldset>
+      <div class="estimate-field">
+        <label for="email">Email address <span>(required)</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email" maxlength="254">
+      </div>
+      <div class="estimate-field">
+        <label for="message"><b data-townhome-copy="Street address or parcel link">What do you need drafted?</b> <span>(required)</span></label>
+        <p id="message-hint" class="estimate-hint">Include the project location, any plan changes, and your target start date if you have one.</p>
+        <textarea id="message" name="message" required rows="4" maxlength="3000" aria-describedby="message-hint"></textarea>
+      </div>
+      <div class="estimate-field" id="townhome-target" hidden>
+        <label for="target-units">Target unit count <span>(optional)</span></label>
+        <input type="number" id="target-units" name="target_units" min="1" step="1" inputmode="numeric" disabled>
+      </div>
+      <div class="estimate-field">
+        <label for="link"><b data-townhome-copy="Survey, plat or sketch link">Sketch or plan link</b> <span>(optional)</span></label>
+        <p id="link-hint" class="estimate-hint">Paste a shareable link beginning with https:// or http://.</p>
+        <input type="url" id="link" name="link" inputmode="url" pattern="https?://.+" aria-describedby="link-hint" maxlength="2048">
+      </div>
+      <div hidden>
+        <label for="website">Leave this blank</label>
+        <input type="text" id="website" name="website" autocomplete="off" tabindex="-1">
+      </div>
+      <p class="estimate-hint" id="send-help">Luke will use your email to follow up about this project.</p>
+      <button class="studio-action" type="submit" aria-describedby="send-help" data-townhome-copy="Request a fit study quote">Send estimate request</button>
+      <p id="submit-status" class="estimate-hint" role="status"></p>
+      <p class="estimate-hint">Prefer email? <a href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a></p>
+    </form>
+    <figure class="estimate-drawing">
+      <img id="preview-drawing" src="/house-plans/tidewater.svg" alt="" width="900" height="440">
+      <figcaption id="preview-caption">Mill Creek Courtyard · Tidewater elevation</figcaption>
+    </figure>
+  </main>
+  <footer class="wrap foot-studio">
+    <span>Virginia Drafting &amp; Detailing LLC · Chesapeake, Virginia</span>
+    <a href="/house-plans/#house-plans">Explore house plans</a>
+  </footer>
+</body>
+</html>

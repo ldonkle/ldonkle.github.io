@@ -1,0 +1,131 @@
+.estimate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 30px clamp(30px, 7vw, 105px);
+  max-width: 1240px;
+  padding-block: clamp(36px, 5vw, 80px);
+}
+.estimate-intro h1 {
+  max-width: 9.5em;
+  margin-block: 17px;
+  font-size: clamp(3.1rem, 5vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.058em;
+}
+.estimate-lede {
+  max-width: 39ch;
+  font-size: clamp(1.02rem, 1.45vw, 1.22rem);
+  color: var(--muted);
+}
+.estimate-form {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+  padding: clamp(20px, 3.1vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fffefa;
+}
+.estimate-form h2 {
+  margin: 0 0 1px;
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+.estimate-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.estimate-form label,
+.estimate-form legend {
+  font-weight: 640;
+  font-size: 0.94rem;
+}
+.estimate-form label span,
+.estimate-form legend span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.estimate-form input,
+.estimate-form select,
+.estimate-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #849184;
+  border-radius: 3px;
+  background: white;
+  color: var(--ink);
+  font: 1rem/1.4 var(--sans);
+}
+.estimate-form textarea { resize: vertical; }
+.estimate-form :is(input, select, textarea):focus-visible {
+  outline: 3px solid #aa6932;
+  outline-offset: 2px;
+}
+.estimate-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.estimate-dims {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.estimate-dims legend { padding: 0; margin-bottom: 3px; }
+.estimate-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+}
+.estimate-dimension label { font-weight: 500; }
+.estimate-unit {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+.estimate-unit span { color: var(--muted); font-size: 0.875rem; }
+.estimate-form button { justify-self: start; min-height: 44px; }
+.estimate-drawing {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+.estimate-drawing img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.1;
+  object-fit: contain;
+  background: var(--drawing);
+}
+.estimate-drawing figcaption {
+  padding: 7px 0;
+  font-size: 0.813rem;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .estimate-layout { display: flex; flex-direction: column; gap: 24px; }
+  .estimate-layout > * { width: 100%; }
+  .estimate-intro h1 { font-size: clamp(2.65rem, 9vw, 4rem); }
+  .estimate-intro .estimate-lede { max-width: 54ch; }
+  .estimate-form { gap: 18px; }
+}
+@media (max-width: 360px) {
+  .estimate-form { padding: 16px; }
+  .estimate-pair { gap: 10px; }
+}
+
+.estimate-field[hidden] { display: none; }
+.estimate-field label b { font-weight: inherit; }
