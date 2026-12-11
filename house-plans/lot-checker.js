@@ -65,8 +65,8 @@ function bindFitChecker(form) {
     drawEnvelope(drawing, lot, plan, result);
     const inquiry = new URL('/house-plans/request-estimate.html', location.origin);
     const key = option.dataset.inquiry;
-    inquiry.searchParams.set('plan', key === 'heron-reach' ? 'custom-house-plan' : key);
-    if (key === 'heron-reach') inquiry.searchParams.set('concept', key);
+    inquiry.searchParams.set('plan', key === 'fentress' ? 'custom-house-plan' : key);
+    if (key === 'fentress') inquiry.searchParams.set('concept', key);
     if (result && !result.empty) {
       inquiry.searchParams.set('width', Number(result.width.toFixed(2)));
       inquiry.searchParams.set('depth', Number(result.depth.toFixed(2)));

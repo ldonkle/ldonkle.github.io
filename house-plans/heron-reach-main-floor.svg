@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 60 40" role="img" aria-labelledby="title desc" data-kitchen-review="countertops-and-seating" data-print-review="2026-12-10">
+<title id="title">Fentress cottage floor plan</title>
+<desc id="desc">52 feet wide, 32 feet deep, one story. Three bedrooms flank a central kitchen, dining area and great room. The front porch is recessed into the footprint.</desc>
+<style>
+svg{background:#faf9f4} .wall,.outer,.fine,.swing,.dim,.shelf{fill:none;stroke:#233a32;stroke-linecap:square}
+.wall{stroke-width:.26}.outer{stroke-width:.45}.swing{stroke-width:.085}.fine,.dim{stroke-width:.07}.shelf{stroke:#788a7b;stroke-width:.07;stroke-dasharray:.33 .16}
+.glass,.fixture{fill:#fafbf8;stroke:#41594c;stroke-width:.09}.furn{fill:#e7e9df;stroke:#9aa99b;stroke-width:.09}
+.room,.small,.measure{font-family:Arial,sans-serif;fill:#294438}.room{font-size:.96px;font-weight:700}.small{font-size:.73px}.measure{font-size:1.12px}
+</style>
+<rect fill="#faf9f4" x="0" y="0" width="52" height="32" rx="0"/>
+<rect fill="#e5ebdf" x="21" y="26" width="12" height="6" rx="0"/>
+<path class="outer" d="M0 0H52V32H33V26H27 M24 26H21V32H0V0"/>
+<path class="fine" d="M21 32H33"/>
+<rect class="wall" x="21.3" y="31.4" width="0.45" height="0.45" rx="0"/>
+<rect class="wall" x="32.3" y="31.4" width="0.45" height="0.45" rx="0"/>
+<path class="wall" d="M15 0V10.3 M15 13.3V24 M15 27V32 M0 14H.90 M3.70 14H10 M12.8 14H15 M9 14V22 M0 22H15"/>
+<g transform="translate(15 13.3) rotate(-90) scale(1 1)">
+<path class="swing" d="M0 0v-3 M0 -3 A3 3 0 0 1 3 0"/>
+</g>
+<g transform="translate(10 14) rotate(0) scale(1 -1)">
+<path class="swing" d="M0 0v-2.8 M0 -2.8 A2.8 2.8 0 0 1 2.8 0"/>
+</g>
+<g transform="translate(15 27) rotate(-90) scale(1 1)">
+<path class="swing" d="M0 0v-3 M0 -3 A3 3 0 0 1 3 0"/>
+</g>
+<g transform="translate(24 26) rotate(0) scale(1 1)">
+<path class="swing" d="M0 0v-3 M0 -3 A3 3 0 0 1 3 0"/>
+</g>
+<path class="wall" d="M39 0V8.4 M39 11.4V13H52 M39 19H52 M39 19V20 M39 23V32 M42 13V15.71 M42 18.51V19"/>
+<g transform="translate(39 8.4) rotate(90) scale(1 1)">
+<path class="swing" d="M0 0v-3 M0 -3 A3 3 0 0 1 3 0"/>
+</g>
+<g transform="translate(39 23) rotate(-90) scale(1 -1)">
+<path class="swing" d="M0 0v-3 M0 -3 A3 3 0 0 1 3 0"/>
+</g>
+<path class="fixture" d="M15.25 .25H29.7V2.25H17.25V7.9H15.25Z" fill="#e0e0e0" stroke="#6c736f" style="fill:#e0e0e0;stroke:#6c736f" data-surface="countertop"/>
+<rect class="furn" x="21.05" y="6.25" width="5.35" height="2.75" rx="0.1" fill="#e0e0e0" stroke="#6c736f" style="fill:#e0e0e0;stroke:#6c736f" data-surface="countertop"/>
+<rect class="furn" x="30.3" y="2.3" width="2.8" height="7.0" rx="0.25"/>
+<rect class="furn" x="34.2" y="3.4" width="2.4" height="3.6" rx="0.32"/>
+<rect class="furn" x="18.6" y="15" width="6" height="3.2" rx="0.48"/>
+<rect class="furn" x="19.2" y="14.45" width="1.5" height="0.6" rx="0.12"/>
+<rect class="furn" x="19.2" y="18.15" width="1.5" height="0.6" rx="0.12"/>
+<rect class="furn" x="22.25" y="14.45" width="1.5" height="0.6" rx="0.12"/>
+<rect class="furn" x="22.25" y="18.15" width="1.5" height="0.6" rx="0.12"/>
+<g transform="translate(3 0) rotate(0)">
+<rect class="glass" x="0" y="-0.22" width="6" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h6 M3.0 -.22v.44"/>
+</g>
+<g transform="translate(19 0) rotate(0)">
+<rect class="glass" x="0" y="-0.22" width="6" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h6 M3.0 -.22v.44"/>
+</g>
+<g transform="translate(31 0) rotate(0)">
+<rect class="glass" x="0" y="-0.22" width="5" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h5 M2.5 -.22v.44"/>
+</g>
+<g transform="translate(44 0) rotate(0)">
+<rect class="glass" x="0" y="-0.22" width="5" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h5 M2.5 -.22v.44"/>
+</g>
+<g transform="translate(44.5 32) rotate(0)">
+<rect class="glass" x="0" y="-0.22" width="5" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h5 M2.5 -.22v.44"/>
+</g>
+<g transform="translate(4 32) rotate(0)">
+<rect class="glass" x="0" y="-0.22" width="5" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h5 M2.5 -.22v.44"/>
+</g>
+<g transform="translate(17 32) rotate(0)">
+<rect class="glass" x="0" y="-0.22" width="2.5" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h2.5 M1.25 -.22v.44"/>
+</g>
+<g transform="translate(34.4 32) rotate(0)">
+<rect class="glass" x="0" y="-0.22" width="3.1" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h3.1 M1.55 -.22v.44"/>
+</g>
+<g transform="translate(52 3.8) rotate(90)">
+<rect class="glass" x="0" y="-0.22" width="4.8" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h4.8 M2.4 -.22v.44"/>
+</g>
+<g transform="translate(52 25) rotate(90)">
+<rect class="glass" x="0" y="-0.22" width="4" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h4 M2.0 -.22v.44"/>
+</g>
+<g transform="translate(0 4) rotate(90)">
+<rect class="glass" x="0" y="-0.22" width="4.2" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h4.2 M2.1 -.22v.44"/>
+</g>
+<g transform="translate(0 16) rotate(90)">
+<rect class="glass" x="0" y="-0.22" width="2.4" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h2.4 M1.2 -.22v.44"/>
+</g>
+<g transform="translate(52 14.6) rotate(90)">
+<rect class="glass" x="0" y="-0.22" width="2.5" height="0.44" rx="0"/>
+<path class="fine" d="M0 0h2.5 M1.25 -.22v.44"/>
+</g>
+<text class="room" x="6.8" y="10.7" text-anchor="middle">Primary bedroom</text>
+<text class="room" x="22.3" y="10.6" text-anchor="middle">Kitchen</text>
+<text class="room" x="33.9" y="11" text-anchor="middle">Great room</text>
+<text class="room" x="21.7" y="20.45" text-anchor="middle">Dining</text>
+<text class="room" x="47.3" y="8.91" text-anchor="middle">Bedroom 2</text>
+<text class="room" x="48.72" y="28.23" text-anchor="middle">Bedroom 3</text>
+<text class="room" x="7.3" y="27.74" text-anchor="middle">Laundry / drop zone</text>
+<text class="room" x="27" y="29.4" text-anchor="middle">Covered porch</text>
+<text class="small" x="11.59" y="18.55" text-anchor="middle">WIC</text>
+<text class="small" x="27" y="30.6" text-anchor="middle">12′ × 6′</text>
+<text class="small" x="27.6" y="24.25" text-anchor="middle">Entry</text>
+<path class="dim" d="M0 -1v-1.4 M52 -1v-1.4 M0 -1.75H52 M-.28 -1.45l.56 -.6 M51.72 -1.45l.56 -.6 M53 .0h1.6 M53 32h1.6 M54 0V32 M53.7 .3l.6 -.6 M53.7 32.3l.6 -.6"/>
+<text class="measure" x="26" y="-2.2" text-anchor="middle">52′-0″</text>
+<g transform="translate(55.2 16) rotate(-90)">
+<text class="measure" x="0" y="0" text-anchor="middle">32′-0″</text>
+</g>
+<text class="small" x="27" y="34.55" text-anchor="middle">STREET / FRONT</text>
+<g id="revised-heron-hall" transform="translate(42.13 13.13) scale(1)"><rect x="0" y="0" width="3.42" height="1.72" fill="#e4ddd0" rx="0" stroke="#6a7770" stroke-width="0.065"/><ellipse cx="1.71" cy="0.8772" rx="0.73" ry="0.49" fill="#fcfcf7" stroke="#6a7770" stroke-width="0.055"/><path d="M1.71 0.12719999999999998l0.0 0.25" stroke="#6a7770" stroke-width="0.06" fill="none"/><path d="M2.84 0.05v1.6199999999999999" stroke="#6a7770" stroke-width="0.033" fill="none"/><g transform="translate(5.15 0) rotate(0)"><rect x="-0.68" y="0" width="1.36" height="0.53" fill="#fcfcf7" rx="0.1" stroke="#6a7770" stroke-width="0.065"/><ellipse cx="0" cy="1.39" rx="0.6" ry="0.89" fill="#fcfcf7" stroke="#6a7770" stroke-width="0.055"/><ellipse cx="0" cy="1.38" rx="0.4" ry="0.62" fill="none" stroke="#6a7770" stroke-width="0.037"/></g><rect x="7.145" y="0.74" width="2.5" height="5" fill="#fcfcf7" rx="0.045" stroke="#6a7770" stroke-width="0.065"/><rect x="7.285" y="0.89" width="2.22" height="4.7" fill="#e9efeb" rx="0.29" stroke="#6a7770" stroke-width="0.047"/><ellipse cx="8.395" cy="1.23" rx="0.073" ry="0.073" fill="#6a7770" stroke="#6a7770" stroke-width="0.035"/><rect x="7.145" y="0" width="2.5" height="0.74" fill="#e2e6dc" rx="0" stroke="#6a7770" stroke-width="0.045"/><path d="M-0.13 5.38L2.67 5.38" stroke="#34423c" stroke-width="0.085" fill="none"/><path d="M-0.13 2.58A2.800 2.800 0 0 1 2.67 5.38" stroke="#6a7770" stroke-width="0.048" fill="none"/><text x="4.88" y="4.47" font-family="Arial,Helvetica,sans-serif" font-size="0.46" font-weight="600" text-anchor="middle" fill="#34423c" stroke="#fcfcf7" stroke-width="0.085" paint-order="stroke">HALL BATH</text></g><g id="bath-review-heron-pri" transform="translate(0.225 14.13) scale(1)"><path d="M0.675 -0.13L0.675 2.67" stroke="#34423c" stroke-width="0.085" fill="none"/><path d="M3.475 -0.13A2.800 2.800 0 0 1 0.675 2.67" stroke="#6a7770" stroke-width="0.048" fill="none"/><rect x="3.71" y="0" width="4.935" height="1.8" fill="#e4ddd0" rx="0" stroke="#6a7770" stroke-width="0.065"/><ellipse cx="6.1775" cy="0.918" rx="0.73" ry="0.49" fill="#fcfcf7" stroke="#6a7770" stroke-width="0.055"/><path d="M6.1775 0.16800000000000004l0.0 0.25" stroke="#6a7770" stroke-width="0.06" fill="none"/><path d="M8.065 0.05v1.7" stroke="#6a7770" stroke-width="0.033" fill="none"/><g transform="translate(6.87 7.74) rotate(180)"><rect x="-0.68" y="0" width="1.36" height="0.53" fill="#fcfcf7" rx="0.1" stroke="#6a7770" stroke-width="0.065"/><ellipse cx="0" cy="1.39" rx="0.6" ry="0.89" fill="#fcfcf7" stroke="#6a7770" stroke-width="0.055"/><ellipse cx="0" cy="1.38" rx="0.4" ry="0.62" fill="none" stroke="#6a7770" stroke-width="0.037"/></g><rect x="0" y="4.48" width="5.05" height="3.26" fill="#e9efeb" rx="0" stroke="#6a7770" stroke-width="0.065"/><path d="M0 4.48L2.323 6.273000000000001" stroke="#9daaa3" stroke-width="0.029" fill="none"/><path d="M5.05 4.48L2.323 6.273000000000001" stroke="#9daaa3" stroke-width="0.029" fill="none"/><path d="M5.05 7.74L2.323 6.273000000000001" stroke="#9daaa3" stroke-width="0.029" fill="none"/><path d="M0 7.74L2.323 6.273000000000001" stroke="#9daaa3" stroke-width="0.029" fill="none"/><rect x="2.223" y="6.173" width="0.2" height="0.2" fill="#fcfcf7" rx="0.015" stroke="#6a7770" stroke-width="0.035"/><path d="M0.03 4.555000000000001h2.626 m-0.23229999999999998 0.087h2.60075" stroke="#6a7770" stroke-width="0.058" fill="none"/><path d="M5.21 4.48L5.21 7.74" stroke="#34423c" stroke-width="0.32" fill="none"/><text x="4.45" y="3.47" font-family="Arial,Helvetica,sans-serif" font-size="0.46" font-weight="600" text-anchor="middle" fill="#34423c" stroke="#fcfcf7" stroke-width="0.085" paint-order="stroke">BATH</text></g><g id="standard-kitchen-fixtures"><g id="kitchen-16-sink" fill="none" stroke="#37433f" stroke-width="0.0377" stroke-linejoin="round" stroke-linecap="round"><rect x="21.55" y="0.55" width="2.3" height="1.3" rx="0.0975" fill="#fffefa"/><rect x="21.6605" y="0.81" width="2.079" height="0.9295" rx="0.1365" fill="#f0f3ef" stroke-width="0.03129"/><circle cx="22.7" cy="1.27475" r="0.0676" stroke-width="0.03091" fill="#fffefa"/><circle cx="22.7" cy="0.6722" r="0.0507" fill="#37433f"/><line x1="22.7" y1="0.6722" x2="22.7" y2="0.9387" stroke-width="0.05467"/></g><g id="kitchen-16-cooktop" fill="none" stroke="#37433f" stroke-width="0.05875" stroke-linejoin="round" stroke-linecap="round"><rect x="15.22503" y="3.19854" width="2.02588" height="2.84377" rx="0.07091" fill="#fffefa"/><circle cx="15.79227" cy="3.96636" r="0.32414" stroke-width="0.05288"/><circle cx="16.68366" cy="3.96636" r="0.25729" stroke-width="0.05288"/><circle cx="15.79227" cy="5.27449" r="0.25729" stroke-width="0.05288"/><circle cx="16.68366" cy="5.27449" r="0.32414" stroke-width="0.05288"/></g><g id="kitchen-16-refrigerator" fill="none" stroke="#37433f" stroke-width="0.058" stroke-linejoin="round" stroke-linecap="round"><rect x="26.7" y="0.25" width="3.0" height="2.0" fill="#eef1ed"/><line x1="26.78" y1="1.98" x2="29.62" y2="1.98" stroke-width="0.0464"/><line x1="27.78" y1="1.98" x2="28.62" y2="1.98" stroke-width="0.1044"/><text x="28.2" y="1.36" font-family="Arial,Helvetica,sans-serif" font-size="0.51" font-weight="700" text-anchor="middle" stroke="none" fill="#37433f">REF</text></g></g><g id="bedroom-furniture" stroke="#64736a" stroke-width=".065"><g transform="translate(14.79 5.15) scale(-1 1)"><rect x="0" y="-3.17" width="6.72" height="6.34" rx=".10" fill="#e9ece4"/><rect x="0.03" y="-3.17" width="0.15" height="6.34" rx=".03" fill="#c3ccbf"/><rect x="0.25" y="-3.04" width="1.18" height="2.9499999999999997" rx=".12" fill="#f8f8f2" stroke-width=".045"/><rect x="0.25" y="0.075" width="1.18" height="2.9499999999999997" rx=".12" fill="#f8f8f2" stroke-width=".045"/><path d="M1.59 -3.08 V3.08" fill="none" stroke="#64736a" stroke-width=".055"/><rect x="0.04" y="-4.609999999999999" width="1.52" height="1.28" rx=".07" fill="#dedfd3"/><rect x="0.04" y="3.33" width="1.52" height="1.28" rx=".07" fill="#dedfd3"/></g><g transform="translate(39.25 4.38) scale(1 1)"><rect x="0" y="-2.5" width="6.68" height="5.0" rx=".10" fill="#e9ece4"/><rect x="0.03" y="-2.5" width="0.15" height="5.0" rx=".03" fill="#c3ccbf"/><rect x="0.25" y="-2.37" width="1.18" height="2.28" rx=".12" fill="#f8f8f2" stroke-width=".045"/><rect x="0.25" y="0.075" width="1.18" height="2.28" rx=".12" fill="#f8f8f2" stroke-width=".045"/><path d="M1.59 -2.41 V2.41" fill="none" stroke="#64736a" stroke-width=".055"/><rect x="0.04" y="-3.94" width="1.52" height="1.28" rx=".07" fill="#dedfd3"/><rect x="0.04" y="2.66" width="1.52" height="1.28" rx=".07" fill="#dedfd3"/></g><g transform="translate(39.25 27.55) scale(1 1)"><rect x="0" y="-2.5" width="6.68" height="5.0" rx=".10" fill="#e9ece4"/><rect x="0.03" y="-2.5" width="0.15" height="5.0" rx=".03" fill="#c3ccbf"/><rect x="0.25" y="-2.37" width="1.18" height="2.28" rx=".12" fill="#f8f8f2" stroke-width=".045"/><rect x="0.25" y="0.075" width="1.18" height="2.28" rx=".12" fill="#f8f8f2" stroke-width=".045"/><path d="M1.59 -2.41 V2.41" fill="none" stroke="#64736a" stroke-width=".055"/><rect x="0.04" y="-3.94" width="1.52" height="1.28" rx=".07" fill="#dedfd3"/><rect x="0.04" y="2.66" width="1.52" height="1.28" rx=".07" fill="#dedfd3"/></g><rect x="0.33" y="8.9" width="1.48" height="3.25" rx=".07" fill="#e9ece4"/><path d="M0.48 9.06 v2.93" fill="none" stroke="#64736a" stroke-width=".05"/><rect x="50.14" y="0.6" width="1.6" height="3.05" rx=".07" fill="#e9ece4"/><path d="M50.29 0.76 v2.73" fill="none" stroke="#64736a" stroke-width=".05"/><rect x="50.14" y="21.85" width="1.6" height="2.95" rx=".07" fill="#e9ece4"/><path d="M50.29 22.01 v2.6300000000000003" fill="none" stroke="#64736a" stroke-width=".05"/></g><g id="primary-wic-shelf-and-rod"><path d="M9.13 20.87 H13.87 V14.13 H14.87 V21.87 H9.13 Z" fill="#e9ece4" stroke="#64736a" stroke-width=".055"/><path d="M9.29 21.00 H14.00 V14.31" fill="none" stroke="#64736a" stroke-width=".045" stroke-dasharray=".20 .12"/></g><g id="bedroom-2-reach-in"><path d="M45 12.87 V10.48 H45.65 M50.85 10.48 H51.78" fill="none" stroke="#233a32" stroke-width=".26" stroke-linecap="square"/><path d="M45.65 10.425 H48.36 M48.16 10.535 H50.85" fill="none" stroke="#64736a" stroke-width=".065"/><rect x="45.14" y="11.87" width="6.64" height="1" fill="#e9ece4" stroke="#64736a" stroke-width=".052"/><path d="M45.24 12.0 H51.67" fill="none" stroke="#64736a" stroke-width=".045" stroke-dasharray=".2 .12"/></g><g id="bedroom-3-reach-in"><path d="M45 19.13 V21.52 H45.65 M50.85 21.52 H51.78" fill="none" stroke="#233a32" stroke-width=".26" stroke-linecap="square"/><path d="M45.65 21.465 H48.36 M48.16 21.575 H50.85" fill="none" stroke="#64736a" stroke-width=".065"/><rect x="45.14" y="19.13" width="6.64" height="1" fill="#e9ece4" stroke="#64736a" stroke-width=".052"/><path d="M45.24 20.0 H51.67" fill="none" stroke="#64736a" stroke-width=".045" stroke-dasharray=".2 .12"/></g><g id="laundry-and-drop-zone" stroke="#64736a" stroke-width=".065"><rect x="0.25" y="22.15" width="2" height="2" rx=".07" fill="#f8f8f2"/><rect x="0.39" y="22.49" width="1.72" height="1.5" rx=".12" fill="#e4eae3"/><circle cx="1.25" cy="23.22" r=".065" fill="#64736a"/><path d="M1.25 22.28 V22.62" fill="none" stroke="#64736a" stroke-width=".1"/><rect x="2.42" y="22.16" width="2.3" height="2.7" rx=".07" fill="#f2f4ed"/><rect x="2.57" y="22.33" width="2" height="0.24" rx=".025" fill="#dce4dc" stroke-width=".04"/><circle cx="3.57" cy="23.7" r=".78" fill="#f8f8f2"/><text x="3.57" y="23.87" font-family="Arial, sans-serif" font-size="0.45" font-weight="600" text-anchor="middle" fill="#37483d" stroke="none">W</text><rect x="4.79" y="22.16" width="2.3" height="2.7" rx=".07" fill="#f2f4ed"/><rect x="4.94" y="22.33" width="2" height="0.24" rx=".025" fill="#dce4dc" stroke-width=".04"/><circle cx="5.9399999999999995" cy="23.7" r=".78" fill="#f8f8f2"/><text x="5.9399999999999995" y="23.87" font-family="Arial, sans-serif" font-size="0.45" font-weight="600" text-anchor="middle" fill="#37483d" stroke="none">D</text><rect x="7.19" y="22.15" width="4.88" height="2.05" fill="#e0e0e0"/><text x="9.63" y="23.32" font-family="Arial, sans-serif" font-size="0.39" font-weight="600" text-anchor="middle" fill="#37483d" stroke="none">FOLD</text><rect x="9.56" y="30.27" width="5.29" height="1.48" fill="#e9e6da"/><path d="M11.32 30.34V31.66" fill="none" stroke="#64736a" stroke-width=".052"/><path d="M13.09 30.34V31.66" fill="none" stroke="#64736a" stroke-width=".052"/><circle cx="10.43" cy="31.51" r=".09" fill="#64736a" stroke="none"/><circle cx="12.21" cy="31.51" r=".09" fill="#64736a" stroke="none"/><circle cx="13.97" cy="31.51" r=".09" fill="#64736a" stroke="none"/><text x="12.17" y="29.95" font-family="Arial, sans-serif" font-size="0.38" font-weight="600" text-anchor="middle" fill="#37483d" stroke="none">BENCH + HOOKS</text></g></svg>
