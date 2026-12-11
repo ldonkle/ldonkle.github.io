@@ -161,6 +161,9 @@ def verify_selected_portfolio_samples():
     homepage = Path("index.html").read_text()
     if any(name in homepage for name in obsolete):
         raise ValueError("Homepage still refers to superseded project samples")
+    for slug in ["fentress", "bells-mill", "mount-pleasant", "great-bridge", "centerville"]:
+        if not (FOLDER / (slug + ".html")).is_file():
+            raise ValueError("Renamed plan destination is missing: " + slug)
     estimate = (FOLDER / "request-estimate.html").read_text()
     previews = re.findall(r'data-image="([^"]+)"', estimate)
     if any("/work-samples-" not in image for image in previews):
@@ -172,4 +175,5 @@ if __name__ == "__main__":
     sync()
     runpy.run_path("scripts/lot_collections.py", run_name="__main__")
     runpy.run_path("scripts/real_work_previews.py", run_name="__main__")
+    runpy.run_path("scripts/local_plan_names.py", run_name="__main__")
     verify_selected_portfolio_samples()

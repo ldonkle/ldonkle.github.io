@@ -18,23 +18,23 @@ def update():
  s=re.sub(r'(<meta[^>]+property="og:image"[^>]+content=")[^"]+',r'\g<1>https://virginiadrafting.com'+A+'revit-perspectives.jpg',s)
  home.write_text(s)
  # Collection pages are generated from this script after every sync.
- replacements={'/house-plans/heron-reach.webp':'/house-plans/heron-reach.svg','heron-reach.webp':'heron-reach.svg','/house-plans/attached-housing-duplex-concept.jpg':'/house-plans/attached-housing-duplex-layout.svg'}
- for name in ['heron-reach.html','shallow-lot-house-plans.html','narrow-lot-house-plans.html']:
+ replacements={'/house-plans/fentress.webp':'/house-plans/fentress.svg','fentress.webp':'fentress.svg','/house-plans/attached-housing-duplex-concept.jpg':'/house-plans/attached-housing-duplex-layout.svg'}
+ for name in ['fentress.html','shallow-lot-house-plans.html','narrow-lot-house-plans.html']:
   p=P/name
   if not p.exists():continue
   text=p.read_text()
   for old,new in replacements.items():text=text.replace(old,new)
-  text=re.sub(r'(<img[^>]+src="[^"]+(?:heron-reach|duplex-layout)\.svg"[^>]*alt=")[^"]*',r'\g<1>Concept floor drawing for discussion. Not a photograph of a completed house.',text)
+  text=re.sub(r'(<img[^>]+src="[^"]+(?:fentress|duplex-layout)\.svg"[^>]*alt=")[^"]*',r'\g<1>Concept floor drawing for discussion. Not a photograph of a completed house.',text)
   p.write_text(text)
  # Keep the lot collection generator from reintroducing staged renderings.
- p=Path('scripts/lot_collections.py');s=p.read_text().replace('heron-reach.webp','heron-reach.svg').replace('attached-housing-duplex-concept.jpg','attached-housing-duplex-layout.svg');p.write_text(s)
+ p=Path('scripts/lot_collections.py');s=p.read_text().replace('fentress.webp','fentress.svg').replace('attached-housing-duplex-concept.jpg','attached-housing-duplex-layout.svg');p.write_text(s)
  # Use approved documents for the remaining overview and lot-page marketing images.
- for name in ["heron-reach.html", "shallow-lot-house-plans.html", "narrow-lot-house-plans.html"]:
+ for name in ["fentress.html", "shallow-lot-house-plans.html", "narrow-lot-house-plans.html"]:
      path = P / name
      if not path.exists():
          continue
      page = path.read_text()
-     if name == "heron-reach.html":
+     if name == "fentress.html":
          replacement = ('<figure class="hero-image"><img src="/house-plans/work-samples-revit-perspectives.jpg" '
                         'alt="Actual Revit perspectives from a separate approved client project">'
                         '<figcaption>Actual drafting example <span>Separate client project</span></figcaption></figure>')
