@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="630" height="680" viewBox="0 0 630 680" role="img" aria-labelledby="t d"><title id="t">Interior townhome, two-floor schematic</title><desc id="d">A 20 by 42 foot interior townhome with a front garage at left, separate front entry at right, and open rear living space. A straight stair connects the levels. The rear primary bedroom and both front secondary bedrooms have windows on an exterior wall. No side windows are assumed.</desc><rect width="630" height="680" fill="#fbfaf6"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#263f34}.room{font-size:14px;font-weight:600}.fine{font-size:12px;fill:#455d4e}.head{font-weight:700;font-size:16px;letter-spacing:1.5px}.band{font-weight:650;font-size:13px;letter-spacing:.7px}.note{font-size:15px}</style>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="680" viewBox="0 0 630 680" role="img" aria-labelledby="t d" data-kitchen-review="countertops-and-seating" data-print-review="2026-12-10"><title id="t">Interior townhome, two-floor schematic</title><desc id="d">A 20 by 42 foot interior townhome with a front garage at left, separate front entry at right, and open rear living space. A straight stair connects the levels. The rear primary bedroom and both front secondary bedrooms have windows on an exterior wall. No side windows are assumed.</desc><rect width="630" height="680" fill="#fbfaf6"/><style>text{font-family:Arial,Helvetica,sans-serif;fill:#263f34}.room{font-size:14px;font-weight:600}.fine{font-size:12px;fill:#455d4e}.head{font-weight:700;font-size:16px;letter-spacing:1.5px}.band{font-weight:650;font-size:13px;letter-spacing:.7px}.note{font-size:15px}</style>
 <text x="158" y="29" text-anchor="middle" class="head">MAIN FLOOR</text>
 <path d="M38 78L38 59" fill="none" stroke="#c4cfc2" stroke-width="1"/>
 <path d="M278 78L278 59" fill="none" stroke="#c4cfc2" stroke-width="1"/>
@@ -35,15 +36,9 @@
 <ellipse cx="52.16" cy="314.6" rx="10.2" ry="8.4" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
 <rect x="40.4" y="269" width="19.2" height="19.8" fill="#f3f5ef" stroke="#839789" stroke-width="1"/>
 <ellipse cx="49.4" cy="278.6" rx="6.6" ry="6" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
-<rect x="39.8" y="84.8" width="22.8" height="135.6" fill="#d6ddcf" stroke="#839789" stroke-width="1"/>
-<rect x="62.6" y="84.8" width="63" height="22.8" fill="#d6ddcf" stroke="#839789" stroke-width="1"/>
-<rect x="44.6" y="119" width="13.8" height="21.6" fill="#f1f2e9" stroke="#839789" stroke-width="1"/>
-<rect x="41.84" y="164.6" width="18.96" height="23.4" fill="#f6f4ea" stroke="#839789" stroke-width="1"/>
-<ellipse cx="46.88" cy="170.84" rx="2.64" ry="2.64" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
-<ellipse cx="46.88" cy="182.36" rx="2.64" ry="2.64" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
-<ellipse cx="55.76" cy="170.84" rx="2.64" ry="2.64" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
-<ellipse cx="55.76" cy="182.36" rx="2.64" ry="2.64" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
-<rect x="86" y="134.6" width="26.4" height="62.4" fill="#e3e5d8" stroke="#839789" stroke-width="1"/>
+<rect x="39.8" y="84.8" width="22.8" height="135.6" fill="#e0e0e0" stroke="#6c736f" stroke-width="1" style="fill:#e0e0e0;stroke:#6c736f" data-surface="countertop"/>
+<rect x="62.6" y="84.8" width="63" height="22.8" fill="#e0e0e0" stroke="#6c736f" stroke-width="1" style="fill:#e0e0e0;stroke:#6c736f" data-surface="countertop"/>
+<rect x="108" y="152" width="26.4" height="55" fill="#e0e0e0" stroke="#6c736f" stroke-width="1" style="fill:#e0e0e0;stroke:#6c736f" data-surface="countertop"/>
 <rect x="159.2" y="95" width="66" height="27" fill="#dfe2d4" stroke="#9baa9b" stroke-width="1"/>
 <rect x="163.4" y="99.2" width="57.6" height="14.4" fill="#eef0e6" stroke="#a8b4a6" stroke-width="0.75"/>
 <rect x="194" y="146.6" width="38.4" height="20.4" fill="#efece0" stroke="#a4ae9f" stroke-width="0.8"/>
@@ -108,12 +103,6 @@
 <path d="M448 219.8L482.2 219.8" fill="none" stroke="#f5f3e9" stroke-width="6.5"/>
 <path d="M448 219.8L448 185.6" fill="none" stroke="#354a3e" stroke-width="1.6"/>
 <path d="M448 185.6A34.2 34.2 0 0 1 482.2 219.8" fill="none" stroke="#839789" stroke-width="1"/>
-<path d="M403.6 219.8L436 219.8" fill="none" stroke="#f5f3e9" stroke-width="6.5"/>
-<path d="M403.6 219.8L403.6 252.2" fill="none" stroke="#354a3e" stroke-width="1.6"/>
-<path d="M403.6 252.2A32.4 32.4 0 0 0 436 219.8" fill="none" stroke="#839789" stroke-width="1"/>
-<path d="M442 323L442 354.8" fill="none" stroke="#f5f3e9" stroke-width="6.5"/>
-<path d="M442 323L410.2 323" fill="none" stroke="#354a3e" stroke-width="1.6"/>
-<path d="M410.2 323A31.8 31.8 0 0 0 442 354.8" fill="none" stroke="#839789" stroke-width="1"/>
 <path d="M437.2 461L471.4 461" fill="none" stroke="#f5f3e9" stroke-width="6.5"/>
 <path d="M437.2 461L437.2 495.2" fill="none" stroke="#354a3e" stroke-width="1.6"/>
 <path d="M437.2 495.2A34.2 34.2 0 0 0 471.4 461" fill="none" stroke="#839789" stroke-width="1"/>
@@ -126,16 +115,6 @@
 <path d="M586 417.2L556 417.2" fill="none" stroke="#f5f3e9" stroke-width="6.5"/>
 <path d="M586 417.2L586 387.2" fill="none" stroke="#354a3e" stroke-width="1.6"/>
 <path d="M586 387.2A30 30 0 0 0 556 417.2" fill="none" stroke="#839789" stroke-width="1"/>
-<rect x="354.4" y="222.8" width="31.8" height="37.8" fill="#eef1e6" stroke="#839789" stroke-width="1"/>
-<rect x="354.4" y="315.8" width="33" height="61.2" fill="#eef1e6" stroke="#839789" stroke-width="1"/>
-<rect x="353.8" y="274.76" width="8.16" height="17.28" fill="#f3f5eb" stroke="#839789" stroke-width="0.8"/>
-<ellipse cx="368.8" cy="283.4" rx="9.12" ry="7.44" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
-<rect x="353.8" y="382.16" width="8.16" height="17.28" fill="#f3f5eb" stroke="#839789" stroke-width="0.8"/>
-<ellipse cx="368.8" cy="390.8" rx="9.12" ry="7.44" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
-<rect x="402.4" y="292.4" width="37.8" height="17.4" fill="#f1f4e9" stroke="#839789" stroke-width="0.8"/>
-<ellipse cx="421" cy="301.16" rx="7.44" ry="4.8" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
-<rect x="402.4" y="384.2" width="37.8" height="17.4" fill="#f1f4e9" stroke="#839789" stroke-width="0.8"/>
-<ellipse cx="421" cy="392.96" rx="7.44" ry="4.8" fill="#faf9f4" stroke="#839789" stroke-width="1"/>
 <rect x="353.2" y="462.2" width="45.6" height="23.4" fill="#e2e6d9" stroke="#9aa798" stroke-width="0.85"/>
 <path d="M356.2 474.2L395.8 474.2" fill="none" stroke="#a6b3a3" stroke-width="0.7"/>
 <rect x="545.2" y="462.2" width="45.6" height="23.4" fill="#e2e6d9" stroke="#9aa798" stroke-width="0.85"/>
@@ -145,8 +124,6 @@
 <path d="M521.8 137L577 137" fill="none" stroke="#a1ac99" stroke-width="0.8"/>
 <text x="455.2" y="149" text-anchor="middle" class="room">Primary</text>
 <text x="455.2" y="168.8" text-anchor="middle" class="room">bedroom</text>
-<text x="401.2" y="276.8" text-anchor="middle" class="fine">Ensuite</text>
-<text x="410.2" y="371" text-anchor="middle" class="fine">Bath</text>
 <text x="562" y="309.2" text-anchor="middle" class="fine">Laundry</text>
 <text x="562" y="369.2" text-anchor="middle" class="fine">Linen</text>
 <rect x="487" y="259.4" width="43.8" height="159" fill="#e0e7d9" stroke="#839789" stroke-width="1.2"/>
@@ -198,4 +175,4 @@
 <path d="M305 587L326 587" fill="none" stroke="#bac5b7" stroke-width="0.8"/>
 <g transform="translate(313 335.0) rotate(-90)"><rect x="-42" y="-14" width="84" height="20" fill="#fbfaf6"/><text text-anchor="middle" y="2" class="band">42′ deep</text></g>
 <text x="315" y="653" text-anchor="middle" class="note">Interior bay shown. The opposite hand mirrors this layout.</text>
-</svg>
+<g id="bath-review-town-hall" transform="translate(354 313.2) scale(12)"><path d="M5.16 0L5.16 7.6333333333333355" stroke="#34423c" stroke-width="0.32" fill="none"/><rect x="0" y="0" width="5" height="2.5" fill="#fcfcf7" rx="0.045" stroke="#6a7770" stroke-width="0.065"/><rect x="0.14" y="0.15" width="4.72" height="2.2" fill="#e9efeb" rx="0.29" stroke="#6a7770" stroke-width="0.047"/><ellipse cx="0.49" cy="1.25" rx="0.073" ry="0.073" fill="#6a7770" stroke="#6a7770" stroke-width="0.035"/><g transform="translate(0 3.84) rotate(-90)"><rect x="-0.68" y="0" width="1.36" height="0.53" fill="#fcfcf7" rx="0.1" stroke="#6a7770" stroke-width="0.065"/><ellipse cx="0" cy="1.39" rx="0.6" ry="0.89" fill="#fcfcf7" stroke="#6a7770" stroke-width="0.055"/><ellipse cx="0" cy="1.38" rx="0.4" ry="0.62" fill="none" stroke="#6a7770" stroke-width="0.037"/></g><rect x="0" y="5.13333" width="1.78" height="2.5" fill="#e4ddd0" rx="0" stroke="#6a7770" stroke-width="0.065"/><ellipse cx="0.9078" cy="6.38333" rx="0.49" ry="0.73" fill="#fcfcf7" stroke="#6a7770" stroke-width="0.055"/><path d="M0.15780000000000005 6.3833333333333355l0.25 0.0" stroke="#6a7770" stroke-width="0.06" fill="none"/><path d="M0.06 7.073333333333336h1.6600000000000001" stroke="#6a7770" stroke-width="0.033" fill="none"/><path d="M2.11 7.716333333333336L4.84 7.716333333333336" stroke="#fff" stroke-width="0.57" fill="none"/><path d="M4.84 7.716333333333336L4.84 4.986333333333336" stroke="#34423c" stroke-width="0.085" fill="none"/><path d="M2.11 7.716333333333336A2.730 2.730 0 0 1 4.84 4.986333333333336" stroke="#6a7770" stroke-width="0.048" fill="none"/><path d="M7.333 1.28L7.333 6.29" stroke="#fff" stroke-width="0.57" fill="none"/><path d="M7.333 1.28l-0.6 1.2525l.60 1.2525" stroke="#6a7770" stroke-width="0.09" fill="none"/><path d="M7.333 6.29l-0.6 -1.2525l.60 -1.2525" stroke="#6a7770" stroke-width="0.09" fill="none"/><path d="M6.36 .1v7.40" stroke="#6a7770" stroke-width="0.065" fill="none"/><text x="6.31" y="6.96" font-family="Arial,Helvetica,sans-serif" font-size="0.41" font-weight="600" text-anchor="middle" fill="#34423c" stroke="#fcfcf7" stroke-width="0.085" paint-order="stroke">LIN.</text><text x="3.45" y="4.74" font-family="Arial,Helvetica,sans-serif" font-size="0.41" font-weight="600" text-anchor="middle" fill="#34423c" stroke="#fcfcf7" stroke-width="0.085" paint-order="stroke">BATH</text></g><g id="bath-review-town-pri" transform="translate(354 220.8) scale(12)"><path d="M3.3 -0.083L5.97 -0.083" stroke="#fff" stroke-width="0.54" fill="none"/><path d="M3.30 -.083h.18 M.65 -.145h2.65 M.65 -.022h2.46" stroke="#6a7770" stroke-width="0.055" fill="none"/><rect x="0" y="0" width="3.0" height="7.53333" fill="#e9efeb" rx="0" stroke="#6a7770" stroke-width="0.065"/><path d="M0 0L1.3800000000000001 4.143333333333333" stroke="#9daaa3" stroke-width="0.029" fill="none"/><path d="M3.0 0L1.3800000000000001 4.143333333333333" stroke="#9daaa3" stroke-width="0.029" fill="none"/><path d="M3.0 7.533333333333331L1.3800000000000001 4.143333333333333" stroke="#9daaa3" stroke-width="0.029" fill="none"/><path d="M0 7.533333333333331L1.3800000000000001 4.143333333333333" stroke="#9daaa3" stroke-width="0.029" fill="none"/><rect x="1.28" y="4.04333" width="0.2" height="0.2" fill="#fcfcf7" rx="0.015" stroke="#6a7770" stroke-width="0.035"/><path d="M2.925 0.03v3.9173333333333327 m-0.087 -0.34653333333333325v3.8796666666666657" stroke="#6a7770" stroke-width="0.058" fill="none"/><rect x="0.18" y="6.41333" width="2.64" height="0.95" fill="#d6ddd5" rx="0" stroke="#6a7770" stroke-width="0.052"/><rect x="5.47" y="0" width="1.78" height="4.0" fill="#e4ddd0" rx="0" stroke="#6a7770" stroke-width="0.065"/><ellipse cx="6.3778" cy="2.0" rx="0.49" ry="0.73" fill="#fcfcf7" stroke="#6a7770" stroke-width="0.055"/><path d="M7.1278 2.0l-0.25 0.0" stroke="#6a7770" stroke-width="0.06" fill="none"/><path d="M5.529999999999999 3.44h1.6600000000000001" stroke="#6a7770" stroke-width="0.033" fill="none"/><g transform="translate(7.25 5.78) rotate(90)"><rect x="-0.68" y="0" width="1.36" height="0.53" fill="#fcfcf7" rx="0.1" stroke="#6a7770" stroke-width="0.065"/><ellipse cx="0" cy="1.39" rx="0.6" ry="0.89" fill="#fcfcf7" stroke="#6a7770" stroke-width="0.055"/><ellipse cx="0" cy="1.38" rx="0.4" ry="0.62" fill="none" stroke="#6a7770" stroke-width="0.037"/></g><text x="4.37" y="4.39" font-family="Arial,Helvetica,sans-serif" font-size="0.4" font-weight="600" text-anchor="middle" fill="#34423c" stroke="#fcfcf7" stroke-width="0.085" paint-order="stroke">ENSUITE</text><text x="4.38" y="0.4" font-family="Arial,Helvetica,sans-serif" font-size="0.28" font-weight="600" text-anchor="middle" fill="#34423c" stroke="#fcfcf7" stroke-width="0.085" paint-order="stroke">POCKET</text></g><g id="standard-kitchen-fixtures"><g id="kitchen-11-sink" fill="none" stroke="#37433f" stroke-width="0.4002" stroke-linejoin="round" stroke-linecap="round"><rect x="44.6" y="119.0" width="13.8" height="21.6" rx="1.035" fill="#fffefa"/><rect x="47.36" y="120.173" width="9.867" height="19.254" rx="1.449" fill="#f0f3ef" stroke-width="0.33217"/><circle cx="52.2935" cy="129.8" r="0.7176" stroke-width="0.32816" fill="#fffefa"/><circle cx="45.8972" cy="129.8" r="0.5382" fill="#37433f"/><line x1="45.8972" y1="129.8" x2="48.7262" y2="129.8" stroke-width="0.58029"/></g><g id="kitchen-11-cooktop" fill="none" stroke="#37433f" stroke-width="0.54984" stroke-linejoin="round" stroke-linecap="round"><rect x="41.84" y="164.6" width="18.96" height="23.4" rx="0.6636" fill="#fffefa"/><circle cx="47.1488" cy="170.918" r="3.0336" stroke-width="0.49486"/><circle cx="55.4912" cy="170.918" r="2.40792" stroke-width="0.49486"/><circle cx="47.1488" cy="181.682" r="2.40792" stroke-width="0.49486"/><circle cx="55.4912" cy="181.682" r="3.0336" stroke-width="0.49486"/></g><g id="kitchen-11-refrigerator" fill="none" stroke="#37433f" stroke-width="0.696" stroke-linejoin="round" stroke-linecap="round"><rect x="39.8" y="202.4" width="24.0" height="30.0" fill="#eef1ed"/><line x1="60.56" y1="203.36" x2="60.56" y2="231.44" stroke-width="0.5568"/><line x1="60.56" y1="213.2" x2="60.56" y2="221.6" stroke-width="1.2528"/><text x="50.96" y="219.56" font-family="Arial,Helvetica,sans-serif" font-size="6.12" font-weight="700" text-anchor="middle" stroke="none" fill="#37433f">REF</text></g></g></svg>

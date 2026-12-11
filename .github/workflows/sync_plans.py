@@ -93,6 +93,7 @@ def sync():
     files = release["files"]
     if release["version"] != 1 or not {"index.html", "request-estimate.html", "sitemap.xml"} <= files.keys():
         raise ValueError("Incomplete release")
+    reviewed = json.loads(Path("scripts/reviewed-floor-plans.json").read_text())
     previous = set(json.loads(STATE.read_text())) if STATE.exists() else set()
     for name in previous | files.keys():
         safe_name(name)
@@ -105,8 +106,11 @@ def sync():
         def stage(item):
             name, entry = item
             target = FOLDER / name
-            if target.is_file() and checksum(target.read_bytes()) == entry["sha256"]:
-                return
+            if target.is_file():
+                local_hash = checksum(target.read_bytes())
+                # Keep a reviewed drawing while the upstream collection still serves its predecessor.
+                if local_hash == entry["sha256"] or reviewed.get(name) == [entry["sha256"], local_hash]:
+                    return
             if "text" in entry:
                 data = entry["text"].encode()
             else:

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="624" height="772" viewBox="0 0 624 772" role="img" aria-labelledby="dt dd"><title id="dt">Duplex interior concept for one 18-foot-wide unit</title><desc id="dd">Side-by-side drawings of the main and upper floors. A straight stair connects an open living and dining layout to two bedrooms, a hall bath and a stacked laundry closet. The entry is at the street front and a second door leads toward rear parking. The adjacent unit can mirror across the shared wall.</desc><style>text{font-family:Inter,Arial,sans-serif}</style>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="772" viewBox="0 0 624 772" role="img" aria-labelledby="dt dd" data-kitchen-review="countertops-and-seating"><title id="dt">Duplex interior concept for one 18-foot-wide unit</title><desc id="dd">Side-by-side drawings of the main and upper floors. A straight stair connects an open living and dining layout to two bedrooms, a hall bath and a stacked laundry closet. The entry is at the street front and a second door leads toward rear parking. The adjacent unit can mirror across the shared wall.</desc><style>text{font-family:Inter,Arial,sans-serif}</style>
 <rect x="0" y="0" width="624" height="772" rx="0" fill="#fbfaf6" stroke="none" stroke-width="1"/>
 <text x="22" y="31" text-anchor="start" font-size="14" font-weight="700" fill="#3e6652">ONE DUPLEX UNIT</text>
 <text x="22" y="58" text-anchor="start" font-size="22" font-weight="650" fill="#233b30">18′ × 40′ nominal footprint</text>
@@ -54,16 +55,8 @@
 <path d="M216.5 369.52 L255.79 369.52" stroke="#7b8c7f" stroke-width="0.7" fill="none"/>
 <text x="220.59" y="422" text-anchor="middle" font-size="10.5" font-weight="650" fill="#233b30">½ bath</text>
 <text x="235.44" y="389.36" text-anchor="middle" font-size="10.5" font-weight="650" fill="#233b30">Pantry</text>
-<rect x="139.44" y="152.94" width="133.76" height="26.5" rx="0" fill="#eae0cd" stroke="#7b8c7f" stroke-width="0.95"/>
-<rect x="247.22" y="179.44" width="25.98" height="74.24" rx="0" fill="#eae0cd" stroke="#7b8c7f" stroke-width="0.95"/>
-<rect x="243.12" y="253.68" width="30.08" height="39.68" rx="0" fill="#dadfd4" stroke="#7b8c7f" stroke-width="0.95"/>
-<rect x="193.2" y="157.94" width="30.72" height="17.02" rx="0" fill="#f5f6ef" stroke="#7b8c7f" stroke-width="0.7"/>
-<path d="M208.56 174.45 L208.56 158.96" stroke="#7b8c7f" stroke-width="0.7" fill="none"/>
-<rect x="250.54" y="207.6" width="19.97" height="29.44" rx="0" fill="#f8f6ee" stroke="#7b8c7f" stroke-width="0.7"/>
-<ellipse cx="255.92" cy="228.72" rx="2.69" ry="2.69" fill="none" stroke="#7b8c7f" stroke-width="0.55"/>
-<ellipse cx="255.92" cy="216.3" rx="2.69" ry="2.69" fill="none" stroke="#7b8c7f" stroke-width="0.55"/>
-<ellipse cx="264.24" cy="228.72" rx="2.69" ry="2.69" fill="none" stroke="#7b8c7f" stroke-width="0.55"/>
-<ellipse cx="264.24" cy="216.3" rx="2.69" ry="2.69" fill="none" stroke="#7b8c7f" stroke-width="0.55"/>
+<rect x="139.44" y="152.94" width="133.76" height="26.5" rx="0" fill="#e0e0e0" stroke="#6c736f" stroke-width="0.95" style="fill:#e0e0e0;stroke:#6c736f" data-surface="countertop"/>
+<rect x="247.22" y="179.44" width="25.98" height="74.24" rx="0" fill="#e0e0e0" stroke="#6c736f" stroke-width="0.95" style="fill:#e0e0e0;stroke:#6c736f" data-surface="countertop"/>
 <text x="180.4" y="215.92" text-anchor="middle" font-size="14" font-weight="650" fill="#233b30">Kitchen</text>
 <text x="161.2" y="293.36" text-anchor="middle" font-size="14" font-weight="650" fill="#233b30">Dining</text>
 <text x="170.16" y="558.06" text-anchor="middle" font-size="16" font-weight="650" fill="#233b30">Living</text>
@@ -219,4 +212,4 @@
 <path d="M22 711 L602 711" stroke="#bdc8ba" stroke-width="1" fill="none"/>
 <text x="22" y="739" text-anchor="start" font-size="16" font-weight="650" fill="#233b30">2 bedrooms  /  1½ baths per unit</text>
 <text x="22" y="759" text-anchor="start" font-size="13" font-weight="450" fill="#435b4b">Rear parking is outside the building footprint.</text>
-</svg>
+<g id="standard-kitchen-fixtures"><g id="kitchen-27-sink" fill="none" stroke="#37433f" stroke-width="0.49358" stroke-linejoin="round" stroke-linecap="round"><rect x="193.2" y="157.94" width="30.72" height="17.02" rx="1.2765" fill="#fffefa"/><rect x="194.6467" y="161.344" width="27.8266" height="12.1693" rx="1.7871" fill="#f0f3ef" stroke-width="0.40967"/><circle cx="208.56" cy="167.42865" r="0.88504" stroke-width="0.40474" fill="#fffefa"/><circle cx="208.56" cy="159.53988" r="0.66378" fill="#37433f"/><line x1="208.56" y1="159.53988" x2="208.56" y2="163.02898" stroke-width="0.71569"/></g><g id="kitchen-27-cooktop" fill="none" stroke="#37433f" stroke-width="0.57913" stroke-linejoin="round" stroke-linecap="round"><rect x="250.54" y="207.6" width="19.97" height="29.44" rx="0.69895" fill="#fffefa"/><circle cx="256.1316" cy="215.5488" r="3.1952" stroke-width="0.52122"/><circle cx="264.9184" cy="215.5488" r="2.53619" stroke-width="0.52122"/><circle cx="256.1316" cy="229.0912" r="2.53619" stroke-width="0.52122"/><circle cx="264.9184" cy="229.0912" r="3.1952" stroke-width="0.52122"/></g><g id="kitchen-27-refrigerator" fill="none" stroke="#37433f" stroke-width="0.87232" stroke-linejoin="round" stroke-linecap="round"><rect x="243.12" y="253.68" width="30.08" height="39.68" fill="#eef1ed"/><line x1="247.1808" y1="254.8832" x2="247.1808" y2="292.1568" stroke-width="0.69786"/><line x1="247.1808" y1="267.9648" x2="247.1808" y2="279.0752" stroke-width="1.57018"/><text x="259.2128" y="276.2272" font-family="Arial,Helvetica,sans-serif" font-size="7.6704" font-weight="700" text-anchor="middle" stroke="none" fill="#37433f">REF</text></g></g></svg>
