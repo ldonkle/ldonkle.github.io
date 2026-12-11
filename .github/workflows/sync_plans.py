@@ -138,7 +138,33 @@ def sync():
     print(f"Verified {len(files)} files and {len(release['plans'])} plans. Release {version}.")
 
 
+def verify_selected_portfolio_samples():
+    """Prevent superseded or excluded project excerpts returning during a sync."""
+    selected = {
+        "work-samples-revit-perspectives.jpg",
+        "work-samples-residential-elevations.jpg",
+        "work-samples-dimensioned-floor-plan.jpg",
+        "work-samples-construction-details.jpg",
+        "work-samples-elevation-and-cornice.jpg",
+    }
+    obsolete = {
+        "work-samples-working-elevation.jpg",
+        "work-samples-dimensioned-plan.jpg",
+        "work-samples-construction-detail.jpg",
+        "work-samples-redline-elevation.jpg",
+        "work-samples-redline-plan.jpg",
+    }
+    if not all((FOLDER / name).is_file() for name in selected):
+        raise ValueError("The selected portfolio sample release is incomplete")
+    if any((FOLDER / name).exists() for name in obsolete):
+        raise ValueError("Superseded project samples must be removed before publishing")
+    homepage = Path("index.html").read_text()
+    if any(name in homepage for name in obsolete):
+        raise ValueError("Homepage still refers to superseded project samples")
+
+
 if __name__ == "__main__":
     sync()
     runpy.run_path("scripts/lot_collections.py", run_name="__main__")
     runpy.run_path("scripts/real_work_previews.py", run_name="__main__")
+    verify_selected_portfolio_samples()
