@@ -36,7 +36,7 @@ def collect(index):
     figures = {url: (image, unescape(kind)) for url, image, kind in re.findall(
         r'<figure><a href="([^"]+)"><img [^>]*src="([^"]+)"[^>]*><figcaption><strong>[^<]+</strong><span>([^<]+)</span>',
         index)}
-    figures.setdefault(HERON, (BASE+"heron-reach.webp", "Single-story cottage"))
+    figures.setdefault(HERON, (BASE+"heron-reach.svg", "Single-story cottage"))
     plans = {}
     for row in re.findall(r'<tr\b[^>]*\bdata-width="[^"]+"[^>]*>.*?</tr>', index, re.S):
         link = re.search(r'<th[^>]*>\s*<a href="([^"]+)">([^<]+)</a>', row)
@@ -48,9 +48,9 @@ def collect(index):
         plans[url] = (unescape(name), width, depth, image, kind, Path(url).stem)
     if not plans:
         raise ValueError("Builder catalog has no dimensioned plans")
-    plans.setdefault(HERON, ("Heron Reach", 52, 32, BASE+"heron-reach.webp", "Single-story cottage", "heron-reach"))
+    plans.setdefault(HERON, ("Heron Reach", 52, 32, BASE+"heron-reach.svg", "Single-story cottage", "heron-reach"))
     if (ROOT / Path(DUPLEX).name).is_file():
-        plans.setdefault(DUPLEX, ("Narrow-lot duplex", 36, 40, BASE+"attached-housing-duplex-concept.jpg", "Two-unit attached housing", "narrow-lot-duplex-plans"))
+        plans.setdefault(DUPLEX, ("Narrow-lot duplex", 36, 40, BASE+"attached-housing-duplex-layout.svg", "Two-unit attached housing", "narrow-lot-duplex-plans"))
     return plans
 
 

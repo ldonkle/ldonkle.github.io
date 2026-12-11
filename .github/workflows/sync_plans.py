@@ -141,3 +141,4 @@ def sync():
 if __name__ == "__main__":
     sync()
     runpy.run_path("scripts/lot_collections.py", run_name="__main__")
+    runpy.run_path("scripts/real_work_previews.py", run_name="__main__")
