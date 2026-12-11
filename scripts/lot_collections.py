@@ -62,7 +62,7 @@ def update_collections(plans):
         for url, (name, width, depth, image, typ, key) in entries:
             dims = (f"{depth:g} ft deep &times; {width:g} ft wide" if category == "shallow"
                     else f"{width:g} ft wide &times; {depth:g} ft deep")
-            picture = f'<img src="{escape(image, quote=True)}" alt="" loading="lazy">' if image else ""
+            picture = ""  # Concept cards stay text-only; approved portfolio imagery is shown separately.
             cards.append(f'<article><a class="plan-card" href="{escape(url, quote=True)}">{picture}<div><small>{escape(typ)}</small><h3>{escape(name)}</h3><p>{dims}</p></div></a></article>')
             options.append(f'<option value="{escape(name, quote=True)}" data-width="{width:g}" data-depth="{depth:g}" data-inquiry="{escape(key, quote=True)}">{escape(name)} &middot; {dims}</option>')
         html = section(path.read_text(encoding="utf-8"), "lot-cards", "\n".join(cards))

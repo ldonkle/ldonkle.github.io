@@ -161,6 +161,11 @@ def verify_selected_portfolio_samples():
     homepage = Path("index.html").read_text()
     if any(name in homepage for name in obsolete):
         raise ValueError("Homepage still refers to superseded project samples")
+    estimate = (FOLDER / "request-estimate.html").read_text()
+    previews = re.findall(r'data-image="([^"]+)"', estimate)
+    if any("/work-samples-" not in image for image in previews):
+        raise ValueError("Estimate form contains an unapproved marketing preview")
+
 
 
 if __name__ == "__main__":

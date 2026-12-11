@@ -28,6 +28,28 @@ def update():
   p.write_text(text)
  # Keep the lot collection generator from reintroducing staged renderings.
  p=Path('scripts/lot_collections.py');s=p.read_text().replace('heron-reach.webp','heron-reach.svg').replace('attached-housing-duplex-concept.jpg','attached-housing-duplex-layout.svg');p.write_text(s)
+ # Use approved documents for the remaining overview and lot-page marketing images.
+ for name in ["heron-reach.html", "shallow-lot-house-plans.html", "narrow-lot-house-plans.html"]:
+     path = P / name
+     if not path.exists():
+         continue
+     page = path.read_text()
+     if name == "heron-reach.html":
+         replacement = ('<figure class="hero-image"><img src="/house-plans/work-samples-revit-perspectives.jpg" '
+                        'alt="Actual Revit perspectives from a separate approved client project">'
+                        '<figcaption>Actual drafting example <span>Separate client project</span></figcaption></figure>')
+         page = re.sub(r'<figure class="hero-image">.*?</figure>', replacement, page, count=1, flags=re.S)
+     elif 'id="approved-drawing-example"' not in page:
+         example = ('<figure id="approved-drawing-example" style="margin:1.5rem 0;max-width:780px">'
+                    '<a href="/house-plans/work-samples.html"><img style="display:block;width:100%;height:auto" '
+                    'src="/house-plans/work-samples-residential-elevations.jpg" '
+                    'alt="Actual approved residential elevation sheet"></a>'
+                    '<figcaption>Actual drafting sample from a separate client project. Concept choices are listed below.</figcaption></figure>')
+         page = re.sub(r'(</h1>)', lambda m: m[1] + example, page, count=1)
+     page = re.sub(r'(<meta[^>]+property="og:image"[^>]+content=")[^"]+',
+                   r'\g<1>https://virginiadrafting.com/house-plans/work-samples-residential-elevations.jpg', page)
+     path.write_text(page)
+
  print('Applied actual-work previews to homepage and concept collections')
 
 if __name__=='__main__':update()
