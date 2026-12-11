@@ -164,6 +164,11 @@ def verify_selected_portfolio_samples():
     for slug in ["fentress", "bells-mill", "mount-pleasant", "great-bridge", "centerville"]:
         if not (FOLDER / (slug + ".html")).is_file():
             raise ValueError("Renamed plan destination is missing: " + slug)
+    # Individual plan pages must show their own exterior, never a shared portfolio sheet.
+    for slug in ["fentress", "bells-mill", "mount-pleasant", "great-bridge", "centerville", "mill-creek-courtyard"]:
+        page = (FOLDER / (slug + ".html")).read_text()
+        if "portfolio-model" in page or "Actual drafting example" in page:
+            raise ValueError("Shared portfolio image returned on plan page: " + slug)
     estimate = (FOLDER / "request-estimate.html").read_text()
     previews = re.findall(r'data-image="([^"]+)"', estimate)
     if any("/work-samples-" not in image for image in previews):

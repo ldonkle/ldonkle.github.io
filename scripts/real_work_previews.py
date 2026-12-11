@@ -19,7 +19,7 @@ def update():
  home.write_text(s)
  # Collection pages are generated from this script after every sync.
  replacements={'/house-plans/fentress.webp':'/house-plans/fentress.svg','fentress.webp':'fentress.svg','/house-plans/attached-housing-duplex-concept.jpg':'/house-plans/attached-housing-duplex-layout.svg'}
- for name in ['fentress.html','shallow-lot-house-plans.html','narrow-lot-house-plans.html']:
+ for name in ['shallow-lot-house-plans.html','narrow-lot-house-plans.html']:
   p=P/name
   if not p.exists():continue
   text=p.read_text()
@@ -29,17 +29,12 @@ def update():
  # Keep the lot collection generator from reintroducing staged renderings.
  p=Path('scripts/lot_collections.py');s=p.read_text().replace('fentress.webp','fentress.svg').replace('attached-housing-duplex-concept.jpg','attached-housing-duplex-layout.svg');p.write_text(s)
  # Use approved documents for the remaining overview and lot-page marketing images.
- for name in ["fentress.html", "shallow-lot-house-plans.html", "narrow-lot-house-plans.html"]:
+ for name in ["shallow-lot-house-plans.html", "narrow-lot-house-plans.html"]:
      path = P / name
      if not path.exists():
          continue
      page = path.read_text()
-     if name == "fentress.html":
-         replacement = ('<figure class="hero-image"><img src="/house-plans/work-samples-revit-perspectives.jpg" '
-                        'alt="Actual Revit perspectives from a separate approved client project">'
-                        '<figcaption>Actual drafting example <span>Separate client project</span></figcaption></figure>')
-         page = re.sub(r'<figure class="hero-image">.*?</figure>', replacement, page, count=1, flags=re.S)
-     elif 'id="approved-drawing-example"' not in page:
+     if 'id="approved-drawing-example"' not in page:
          example = ('<figure id="approved-drawing-example" style="margin:1.5rem 0;max-width:780px">'
                     '<a href="/house-plans/work-samples.html"><img style="display:block;width:100%;height:auto" '
                     'src="/house-plans/work-samples-residential-elevations.jpg" '
