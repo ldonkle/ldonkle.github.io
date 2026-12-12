@@ -28,13 +28,18 @@ document.querySelectorAll('[data-hero]').forEach(button => {
     updateDrawing('hero-img', key);
     updateViewButtons(['hero-view', 'hero-expand'], key);
     el('hero-letter').textContent = drawings[key].letter;
+    if (plan.alignedFloors?.[key]) {
+      document.querySelector('[data-floor][aria-pressed="true"]').click();
+    }
   });
 });
 document.querySelectorAll('[data-floor]').forEach(button => {
   button.addEventListener('click', () => {
-    const key = button.dataset.floor;
+    const floor = button.dataset.floor;
+    const elevation = document.querySelector('[data-hero][aria-pressed="true"]')?.dataset.hero;
+    const key = plan.alignedFloors?.[elevation]?.[floor] || floor;
     const data = drawings[key];
-    select('floor', key);
+    select('floor', floor);
     updateDrawing('floor-img', key);
     updateViewButtons(['floor-view', 'floor-expand'], key);
     el('floor-heading').textContent = data.heading;
