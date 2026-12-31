@@ -38,10 +38,10 @@
 <path d="M340 703V610H265V452.5H460Q490 452.5 490 482.5V610H460V703Z" fill="url(#paving)" stroke="#adad9f" stroke-width="1.4"/>
 <g fill="url(#porch)" stroke="#354c40" stroke-width="2">
   <rect x="272.5" y="100" width="150" height="60"/>
-  <rect x="325" y="400" width="82.5" height="45"/>
+  <rect x="281.5" y="400" width="141.375" height="52.5"/>
 </g>
-<g fill="#617767"><rect x="274" y="101.5" width="4" height="4"/><rect x="345.5" y="101.5" width="4" height="4"/><rect x="417" y="101.5" width="4" height="4"/><rect x="326.5" y="439.5" width="4" height="4"/><rect x="402" y="439.5" width="4" height="4"/></g>
-<path d="M349.75 445h33.75v7.5h-33.75z" fill="#e5e4da" stroke="#a4ab9c" stroke-width="1.15"/>
+<g fill="#617767"><rect x="274" y="101.5" width="4" height="4"/><rect x="345.5" y="101.5" width="4" height="4"/><rect x="417" y="101.5" width="4" height="4"/><rect x="281.5" y="443.75" width="5" height="5"/><rect x="335.25" y="443.75" width="5" height="5"/><rect x="417.875" y="443.75" width="5" height="5"/></g>
+<path d="M358.75 452.5h30v7.5h-30z" fill="#e5e4da" stroke="#a4ab9c" stroke-width="1.15"/>
 <path d="M100 160H550V400H265V430H100Z" fill="#dfe7db" stroke="#263e32" stroke-width="3.3" stroke-linejoin="round"/>
 <path d="M100 430H265V610H100Z" fill="#eef1e9"/>
 <path d="M265 580V610H100V430H265V460" fill="none" stroke="#263e32" stroke-width="3.3" stroke-linejoin="round"/>
@@ -53,7 +53,7 @@
   <text class="room" x="347.5" y="136">Rear porch</text>
   <text x="325" y="268" style="font-family:Georgia,serif;font-size:25px">Mill Creek Courtyard</text>
   <text class="fine" x="325" y="295">60′ × 68′ including porches</text>
-  <text x="366.25" y="427" style="font-size:13px;font-weight:600">Entry porch</text>
+  <text x="352.19" y="428" style="font-size:13px;font-weight:600">Entry porch</text>
   <text class="room" x="181" y="498">Two-car</text>
   <text class="room" x="181" y="519">garage</text>
   <text class="fine" x="181" y="544">22′ × 24′</text>
