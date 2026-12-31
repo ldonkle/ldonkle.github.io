@@ -46,7 +46,7 @@ def figure(slug, stem, width, height, alt, title, copy):
 GALLERY = (
     '<section id="two" class="band"><div class="wrap"><div class="split"><h2>Work samples</h2>'
     f'<a href="{SAMPLES}#gallery">View all nine drawings</a></div>'
-    + '<p class="about">Each drawing comes from a different home. Select a sample to see the details.</p>'
+    + '<p class="about">I picked one drawing from each house. You can open any of them to take a closer look.</p>'
     '<div class="projects">'
     + figure('floor-plan', 'first-floor', 4080, 4655, 'First floor with wall dimensions, window sizes and ceiling heights.', 'Dimensioned floor plan', 'Wall dimensions and window sizes.')
     + figure('gable', 'gable', 3399, 1259, 'A two-story home with a stone base, three dormers and contrasting siding.', 'Gabled front', 'Dormers above a covered entry.')
@@ -58,13 +58,13 @@ GALLERY = (
 
 # Keep the homepage introduction and service links in step with the plan collection.
 INTRO = '''<div><p class="experience-line">20 years of experience</p><h1>Residential drafting</h1>
-<p class="lede">I draw custom house plans and prepare construction drawings for homeowners and builders nationwide. I can also revise an existing floor plan or draw a different front elevation.</p>
+<p class="lede">I draw custom house plans and prepare construction drawings for homeowners and builders nationwide. If you’ve got a sketch or a plan you’d like to change, send it my way.</p>
 <div class="actions"><a class="action primary" href="/house-plans/request-estimate.html">Get a free estimate</a><a class="action secondary" href="/house-plans/residential-drafting.html#how-it-works">How it works</a></div>
 <p class="reply-note">I’ll reply by email within 1–2 business days.</p>'''
-REVISION = '''<article><h3>Plan revisions</h3><p>I can move the garage entry, rework a bedroom suite or give the same floor plan a different look from the street.</p><a href="/house-plans/request-estimate.html?plan=existing-plan-revision">Request a plan revision</a><br><a href="/house-plans/alternate-front-elevations.html">See alternate front elevations</a></article>'''
-PLAN_INTRO = '''<section id="house-plans" class="band"><div class="wrap"><div class="split"><h2>Explore the house plans</h2><a href="/house-plans/">Browse house plans</a></div>
-<p class="about plan-intro">I can adapt one of these layouts to your lot or <a href="/house-plans/request-estimate.html?plan=custom-house-plan">draw a custom plan from scratch</a>.</p>'''
-DESCRIPTION = '''<meta name="description" content="Residential drafting nationwide by Luke Donkle. 20 years of experience with custom house plans, revisions and construction drawings. Get a free estimate.">'''
+REVISION = '''<article><h3>Plan revisions</h3><p>Say you want a bigger kitchen but the back wall needs to stay where it is. Mark that on your plan and I’ll see where we can pick up the space.</p><a href="/house-plans/request-estimate.html?plan=existing-plan-revision">Request a plan revision</a><br><a href="/house-plans/alternate-front-elevations.html">See alternate front elevations</a></article>'''
+PLAN_INTRO = '''<section id="house-plans" class="band"><div class="wrap"><div class="split"><h2>House plans</h2><a href="/house-plans/">Browse house plans</a></div>
+<p class="about plan-intro">If you like one of these plans, tell me what you’d change. I can also <a href="/house-plans/request-estimate.html?plan=custom-house-plan">draw a custom plan from scratch</a>.</p>'''
+DESCRIPTION = '''<meta name="description" content="I’m Luke Donkle. I’ve spent 20 years drawing house plans for homeowners and builders. I take on new plans and revisions nationwide and give free estimates.">'''
 
 
 def drafting_sections(s):
@@ -74,7 +74,12 @@ def drafting_sections(s):
     s = re.sub(r'(<section id="one"[^>]*>).*?(?=<div class="owner">)',
                lambda m: m[1] + '\n' + INTRO + '\n', s, count=1, flags=re.S)
     s = re.sub(r'<p class="staff-work">.*?</p>', '', s)
-    s = s.replace('Your request comes directly to me. All I need to start is your email and a short description. If you have a sketch or lot dimensions, you can include those too. I’ll follow up by email.', 'I work remotely from Chesapeake, Virginia. Send me a short description of your project and where you’re building. I’ll reply by email within 1–2 business days.')
+    s = re.sub(r'(<h3>Custom house plans</h3><p>).*?(</p>)',
+               r'\g<1>Which rooms do you want downstairs? If you’d like the pantry right off the garage so you don’t have to carry groceries across the house, tell me that too.\g<2>', s, count=1)
+    s = re.sub(r'(<h3>CAD to Revit</h3><p>).*?(</p>)',
+               r'\g<1>I can redraw your CAD plans in Revit. Let me know which version you use and whether you need just the model or the drawing sheets too.\g<2>', s, count=1)
+    s = re.sub(r'(<h2>What are you planning\?</h2><p>).*?(</p>)',
+               r'\g<1>Tell me where you’re building and what you need drawn. If you’ve sketched something out on paper, you can email me a picture of it. I’ll reply within 1–2 business days.\g<2>', s, count=1)
     s = re.sub(r'<article><h3>Plan revisions</h3>.*?</article>', REVISION, s, count=1, flags=re.S)
     return re.sub(r'<section id="house-plans"[^>]*>.*?<p class="about plan-intro">.*?</p>',
                   PLAN_INTRO, s, count=1, flags=re.S)
@@ -86,7 +91,7 @@ def update():
  s=re.sub(r'<figure class="plate">.*?</figure>',HERO,s,flags=re.S)
  s=re.sub(r'<section id="two".*?</section>',GALLERY,s,flags=re.S)
  s=s.replace('<a href="#services">Services</a>','<a href="#services">Services</a><a href="/house-plans/work-samples.html">Work samples</a>') if '/house-plans/work-samples.html">Work samples</a>' not in s else s
- s=s.replace('See a CAD to Revit example','See Revit drawing samples')
+ s=re.sub(r'(<a href="/house-plans/cad-to-revit-for-builders.html">)(?:See Revit drawing samples|See a CAD to Revit example)(</a>)', r'\g<1>See how I convert CAD plans\g<2>', s)
  s=re.sub(r'<style id="work-sample-previews">.*?</style>\s*','',s,flags=re.S)
  s=s.replace('</head>', STYLE + '\n</head>', 1)
  s=re.sub(r'(<meta[^>]+property="og:image"[^>]+content=")[^"]+',r'\g<1>https://virginiadrafting.com'+A+'porch.jpg',s)
@@ -112,8 +117,8 @@ def update():
          example = ('<figure id="approved-drawing-example" style="margin:1.5rem 0;max-width:780px">'
                     '<a href="/house-plans/work-samples.html"><img style="display:block;width:100%;height:auto" '
                     'src="/house-plans/work-samples-residential-elevations.jpg" '
-                    'alt="Actual approved residential elevation sheet"></a>'
-                    '<figcaption>Actual drafting sample from a separate client project. Concept choices are listed below.</figcaption></figure>')
+                    'alt="Residential elevation from my work samples"></a>'
+                    '<figcaption>Here’s an elevation I drew for another house. The plans you can compare are below.</figcaption></figure>')
          page = re.sub(r'(</h1>)', lambda m: m[1] + example, page, count=1)
      page = re.sub(r'(<meta[^>]+property="og:image"[^>]+content=")[^"]+',
                    r'\g<1>https://virginiadrafting.com/house-plans/work-samples-residential-elevations.jpg', page)
