@@ -41,7 +41,9 @@ function bindFitChecker(form) {
   const fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
   const ft = value => fmt.format(Math.abs(value)) + ' ft';
   const search = new URLSearchParams(location.search);
-  if (location.hash === '#lot-fit' && (search.has('width') || search.has('depth'))) {
+  const customLinks = document.querySelectorAll('[data-estimate-link]');
+  const supplied = new Set();
+  if (search.has('width') || search.has('depth')) {
     const applied = [];
     for (const [axis, setbacks] of [['width',['left','right']],['depth',['front','rear']]]) {
       const value = Number(search.get(axis));
@@ -49,6 +51,7 @@ function bindFitChecker(form) {
         form.elements[axis].value = value;
         setbacks.forEach(side => { form.elements[side].value = 0; });
         applied.push(axis);
+        supplied.add(axis);
       }
     }
     if (applied.length) {
@@ -56,7 +59,10 @@ function bindFitChecker(form) {
         'Your comparison supplied buildable ' + applied.join(' and ') + '. The corresponding setbacks start at zero because those dimensions already exclude setbacks. Review the other fields against your plat.';
     }
   }
-  function update() {
+  function update(event) {
+    const field = event?.target.name;
+    if (['width','left','right'].includes(field)) supplied.add('width');
+    if (['depth','front','rear'].includes(field)) supplied.add('depth');
     const lot = Object.fromEntries(['width', 'depth', 'front', 'rear', 'left', 'right']
       .map(key => [key, form.elements[key].valueAsNumber]));
     const option = form.elements.footprint.selectedOptions[0];
@@ -72,6 +78,16 @@ function bindFitChecker(form) {
       inquiry.searchParams.set('depth', Number(result.depth.toFixed(2)));
     }
     document.querySelector('#inquiry').href = inquiry.href;
+    // Carry the visitor's buildable dimensions, never the calculator's sample lot.
+    for (const link of customLinks) {
+      const request = new URL(link.href);
+      for (const axis of ['width','depth']) {
+        const value = Number(inquiry.searchParams.get(axis));
+        if (supplied.has(axis) && value >= 0.01 && value <= 100000) request.searchParams.set(axis, String(value));
+        else request.searchParams.delete(axis);
+      }
+      link.href = request.href;
+    }
     if (!result || result.empty) {
       resultText.textContent = result ? 'The setbacks use the entire lot.' : 'Enter your lot dimensions and setbacks.';
       details.textContent = result ? 'Check the dimensions against your plat.' : 'Use feet for all six measurements.';

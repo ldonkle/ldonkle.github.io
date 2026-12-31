@@ -36,6 +36,7 @@
 .plan-sizes dd {font:1.6rem/1.45 var(--serif);letter-spacing:-.025em}
 .ask {display:inline-block;text-decoration:none;font-weight:570;background:var(--green);color:white;padding:.85rem 1.2rem;border-radius:3px}
 .ask:hover {background:#2b5445}
+.mast .ask {display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1rem;white-space:nowrap}
 .elev-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.1vw,2.25rem)}
 .elev-image {cursor:zoom-in;background:white}
 .elev-image img {aspect-ratio:1.65;padding:.5rem}
@@ -57,6 +58,16 @@
   .options button img {width:100%;aspect-ratio:1.9}
   .showcase-bar .switch button {padding:.45rem .65rem}
   .house-data li+li {margin-left:.7em;padding-left:.7em}
+}
+@media(min-width:801px) and (max-width:990px) {
+  .mast-inner {gap:.5rem}
+  .mast nav {gap:clamp(.5rem,8vw - 56px,1.25rem)}
+  .mast nav a {font-size:.8125rem}
+  .mast .ask {padding-inline:.65rem}
+  .brand {gap:6px}
+  .brand img {width:34px;height:auto}
+  .brand strong {font-size:1.68rem}
+  .brand small {font-size:.56rem}
 }
 @media(max-width:920px) {
   .pair {grid-template-columns:1.12fr 1fr}
@@ -103,9 +114,14 @@
   .viewer-bar h2 {font-size:1.05rem}
 }
 @media(max-width:390px) {
+  .mast-inner {gap:.5rem}
+  .mast nav .ask {font-size:.8125rem;padding-inline:.6rem}
   .floor .showcase-bar .switch + .dimensions {display:none}
   .options button {font-weight:500}
   .options button img {aspect-ratio:1.5}
   .plan-sizes dt {font-size:.83rem}
   .plan-sizes dd {font-size:1.15rem}
+}
+@media(max-width:365px) {
+  .brand img {display:none}
 }

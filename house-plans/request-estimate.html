@@ -34,7 +34,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a class="nav-text" href="/house-plans/#house-plans">House plans</a>
-        <a class="nav-download" href="/house-plans/builder-drafting-services.html">Drafting services</a>
+        <a class="nav-download" href="/house-plans/residential-drafting.html">Drafting services</a>
       <a href="/house-plans/work-samples.html" class="nav-text">Work samples</a></nav>
     </div>
   </header>
@@ -50,32 +50,26 @@
         <label for="plan">House plan or service</label>
         <select name="plan" id="plan">
           <option data-key="general" data-legacy="general-builder-inquiry" selected>General drafting inquiry</option>
+          <optgroup label="Drafting services">
+            <option data-key="custom-house-plan" data-message-hint="Tell Luke which rooms or features matter most and what you know about the lot. A rough idea is enough to start.">Custom house plan</option>
+            <option data-key="existing-plan-revision">Existing plan revision</option>
+            <option data-key="alternate-front-elevations" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Alternate front elevations</option>
+            <option data-key="cad-to-revit" data-image="/house-plans/work-samples-revit-perspectives.jpg?v=1cf51dfc498b" data-caption="Actual drafting example from a separate approved project" data-message-hint="Include the source file format, Revit version and sheets you need. Use the sketch or plan link below to share your drawings.">CAD to Revit conversion</option>
+            <option data-key="new-community-plan-collection">New community plan collection</option>
+          </optgroup>
           <optgroup label="House plans">
             <option data-key="bells-mill" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" data-legacy="cypress-bend">Bells Mill</option>
             <option data-key="centerville" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" data-legacy="hickory-landing">Centerville</option>
             <option data-key="mill-creek-courtyard" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Mill Creek Courtyard</option>
             <option data-key="mount-pleasant" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" data-legacy="alder-run-ranch">Mount Pleasant</option>
             <option data-key="great-bridge" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" data-legacy="laurel-trace">Great Bridge</option>
-          <option data-key="fentress" data-legacy="heron-reach" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" value="Fentress">Fentress</option></optgroup>
+            <option data-key="fentress" data-legacy="heron-reach" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" value="Fentress">Fentress</option>
+          </optgroup>
           <optgroup label="Attached housing">
             <option data-key="narrow-lot-duplex-plans" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Narrow-lot duplex</option>
             <option data-key="townhome-plans-for-builders" data-legacy="four-unit-townhomes" data-message-hint="For an address, include the city and state. A parcel map or listing link also works. Add any parking or access questions you’d like Luke to consider." data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Townhome fit study</option>
           </optgroup>
-          <optgroup label="Drafting services">
-            <option data-key="custom-house-plan" data-message-hint="Tell Luke which rooms or features matter most and what you know about the lot. A rough idea is enough to start.">Custom house plan</option>
-            <option data-key="cad-to-revit" data-image="/house-plans/work-samples-revit-perspectives.jpg?v=1cf51dfc498b" data-caption="Actual drafting example from a separate approved project" data-message-hint="Include the source file format, Revit version and sheets you need. Use the sketch or plan link below to share your drawings.">CAD to Revit conversion</option>
-            <option data-key="alternate-front-elevations" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Alternate front elevations</option>
-            <option data-key="existing-plan-revision">Existing plan revision</option>
-            <option data-key="new-community-plan-collection">New community plan collection</option>
-          </optgroup>
         </select>
-      </div>
-      <div class="estimate-walkthrough">
-        <label for="walkthrough">
-          <input type="checkbox" name="walkthrough" id="walkthrough" value="yes">
-          Include a 3D video walkthrough in my estimate
-        </label>
-        <a href="/house-plans/work-samples.html#walkthrough" target="_blank" rel="noopener" aria-label="Watch a 25-second example (opens in a new tab)">Watch a 25-second example</a>
       </div>
       <fieldset class="estimate-dims">
         <legend>Buildable area <span>(optional)</span></legend>
@@ -108,6 +102,13 @@
         <label for="link"><b data-townhome-copy="Survey, plat or sketch link">Sketch or plan link</b> <span>(optional)</span></label>
         <p id="link-hint" class="estimate-hint">Paste a shareable link beginning with https:// or http://.</p>
         <input type="url" id="link" name="link" inputmode="url" pattern="https?://.+" aria-describedby="link-hint" maxlength="2048">
+      </div>
+      <div class="estimate-walkthrough">
+        <label for="walkthrough">
+          <input type="checkbox" name="walkthrough" id="walkthrough" value="yes">
+          Include a 3D video walkthrough in my estimate
+        </label>
+        <a href="/house-plans/work-samples.html#walkthrough" target="_blank" rel="noopener" aria-label="Watch a 25-second example (opens in a new tab)">Watch a 25-second example</a>
       </div>
       <div hidden>
         <label for="website">Leave this blank</label>
