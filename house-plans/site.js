@@ -127,15 +127,17 @@ function checkEnvelope() {
     link.href = url.href;
   }
 }
-const search = new URLSearchParams(location.search);
-const hasEnvelope = search.has('width') || search.has('depth');
-for (const [key, input] of [['width',fitWidth], ['depth',fitDepth]]) {
-  const value = Number(search.get(key));
-  if (hasEnvelope) input.value = Number.isFinite(value) && value > 0 ? value : '';
-  if (search.has(key)) entered.add(key);
-  input.addEventListener('input', () => {
-    entered.add(key);
-    checkEnvelope();
-  });
+if (fitWidth && fitDepth) {
+  const search = new URLSearchParams(location.search);
+  const hasEnvelope = search.has('width') || search.has('depth');
+  for (const [key, input] of [['width',fitWidth], ['depth',fitDepth]]) {
+    const value = Number(search.get(key));
+    if (hasEnvelope) input.value = Number.isFinite(value) && value > 0 ? value : '';
+    if (search.has(key)) entered.add(key);
+    input.addEventListener('input', () => {
+      entered.add(key);
+      checkEnvelope();
+    });
+  }
+  checkEnvelope();
 }
-checkEnvelope();

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 468" width="810" height="468" role="img" aria-labelledby="title desc">
-<title id="title">Bells Mill | Cross-gable cottage</title><desc id="desc">The gable above the one-car garage balances a pair of shuttered bedroom windows. A metal shed roof spans the 12-foot porch.</desc>
+<title id="title">Bells Mill | Cross-gable cottage</title><desc id="desc">The gable above the one-car garage balances a pair of shuttered bedroom windows. The centered porch is 8 feet wide and 6 feet deep; its metal roof clears the garage gable return. A metal shed roof spans the 12-foot porch.</desc>
 <rect width="810" height="468" fill="white"/>
 <defs>
 <clipPath id="clip1"><path clip-rule="evenodd" d="M0 -1.47L40 -1.47L40 0.08L0 0.08Z"/></clipPath>
@@ -9,7 +9,7 @@
 <clipPath id="clip5"><path clip-rule="evenodd" d="M-1.15 10.18L15.15 10.18L15.15 17.9L-1.15 17.9Z"/></clipPath>
 <clipPath id="clip6"><path clip-rule="evenodd" d="M30.1595 2.66L32.7155 2.66L32.7155 7.9L30.1595 7.9Z"/></clipPath>
 <clipPath id="clip7"><path clip-rule="evenodd" d="M33.2845 2.66L35.8405 2.66L35.8405 7.9L33.2845 7.9Z"/></clipPath>
-<clipPath id="clip8"><path clip-rule="evenodd" d="M13.66667 9.78L26.33333 9.78L26.33333 12.03L13.66667 12.03Z"/></clipPath>
+<clipPath id="clip8"><path clip-rule="evenodd" d="M15.66667 9.78L24.33333 9.78L24.33333 12.03L15.66667 12.03Z"/></clipPath>
 </defs>
 <g font-family="Arial, Helvetica, sans-serif" transform="translate(0 468) scale(1 -1)" stroke-miterlimit="10">
 <g transform="matrix(18 0 0 18 45 38.88)">
@@ -1482,24 +1482,24 @@
 <path fill="#536057" fill-rule="evenodd" stroke="#333a39" stroke-width="0.035" stroke-linejoin="round" d="M22.06 6L22.26 6.16L22.46 6Z"/>
 <path fill="none" stroke="#333a39" stroke-width="0.023" stroke-linejoin="round" d="M22.26 5.6L22.26 6"/>
 <path fill="none" stroke="#333a39" stroke-width="0.06" stroke-linejoin="round" d="M22.16 5.56L22.36 5.56"/>
-<path fill="#b5ae9d" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M14.06667 -1.37L25.93333 -1.37L25.93333 -0.16L14.06667 -0.16Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M13.96667 -0.22L26.03333 -0.22L26.03333 0L13.96667 0Z"/>
+<path fill="#b5ae9d" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M16.06667 -1.37L23.93333 -1.37L23.93333 -0.16L16.06667 -0.16Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M15.96667 -0.22L24.03333 -0.22L24.03333 0L15.96667 0Z"/>
 <path fill="#c9c7ba" fill-rule="evenodd" stroke="#707b72" stroke-width="0.039" stroke-linejoin="round" d="M16.895 -1.5L23.105 -1.5L23.105 -1.03L16.895 -1.03Z"/>
 <path fill="#e1dfd1" fill-rule="evenodd" stroke="#788177" stroke-width="0.03" stroke-linejoin="round" d="M16.845 -1.12L23.155 -1.12L23.155 -1.03L16.845 -1.03Z"/>
 <path fill="#c9c7ba" fill-rule="evenodd" stroke="#707b72" stroke-width="0.039" stroke-linejoin="round" d="M17.135 -1.03L22.865 -1.03L22.865 -0.56L17.135 -0.56Z"/>
 <path fill="#e1dfd1" fill-rule="evenodd" stroke="#788177" stroke-width="0.03" stroke-linejoin="round" d="M17.085 -0.65L22.915 -0.65L22.915 -0.56L17.085 -0.56Z"/>
 <path fill="#c9c7ba" fill-rule="evenodd" stroke="#707b72" stroke-width="0.039" stroke-linejoin="round" d="M17.375 -0.56L22.625 -0.56L22.625 -0.09L17.375 -0.09Z"/>
 <path fill="#e1dfd1" fill-rule="evenodd" stroke="#788177" stroke-width="0.03" stroke-linejoin="round" d="M17.325 -0.18L22.675 -0.18L22.675 -0.09L17.325 -0.09Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.052" stroke-linejoin="round" d="M14.06667 0.06L14.73333 0.06L14.73333 8.64L14.06667 8.64Z"/>
-<path fill="#b4b4a7" fill-rule="evenodd" d="M14.63833 0.15L14.73333 0.15L14.73333 8.5L14.63833 8.5Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M13.97 8.4L14.83 8.4L14.83 8.67L13.97 8.67Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M13.97 0L14.83 0L14.83 0.24L13.97 0.24Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.052" stroke-linejoin="round" d="M25.26667 0.06L25.93333 0.06L25.93333 8.64L25.26667 8.64Z"/>
-<path fill="#b4b4a7" fill-rule="evenodd" d="M25.83833 0.15L25.93333 0.15L25.93333 8.5L25.83833 8.5Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M25.17 8.4L26.03 8.4L26.03 8.67L25.17 8.67Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M25.17 0L26.03 0L26.03 0.24L25.17 0.24Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.064" stroke-linejoin="round" d="M14.06667 8.58L25.93333 8.58L25.93333 9.43L14.06667 9.43Z"/>
-<path fill="#889793" fill-rule="evenodd" d="M13.66667 9.78L26.33333 9.78L26.33333 12.03L13.66667 12.03Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.052" stroke-linejoin="round" d="M16.06667 0.06L16.73333 0.06L16.73333 8.64L16.06667 8.64Z"/>
+<path fill="#b4b4a7" fill-rule="evenodd" d="M16.63833 0.15L16.73333 0.15L16.73333 8.5L16.63833 8.5Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M15.97 8.4L16.83 8.4L16.83 8.67L15.97 8.67Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M15.97 0L16.83 0L16.83 0.24L15.97 0.24Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.052" stroke-linejoin="round" d="M23.26667 0.06L23.93333 0.06L23.93333 8.64L23.26667 8.64Z"/>
+<path fill="#b4b4a7" fill-rule="evenodd" d="M23.83833 0.15L23.93333 0.15L23.93333 8.5L23.83833 8.5Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M23.17 8.4L24.03 8.4L24.03 8.67L23.17 8.67Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.045" stroke-linejoin="round" d="M23.17 0L24.03 0L24.03 0.24L23.17 0.24Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.064" stroke-linejoin="round" d="M16.06667 8.58L23.93333 8.58L23.93333 9.43L16.06667 9.43Z"/>
+<path fill="#889793" fill-rule="evenodd" d="M15.66667 9.78L24.33333 9.78L24.33333 12.03L15.66667 12.03Z"/>
 <g clip-path="url(#clip8)">
 <path fill="none" stroke="#5c6b68" stroke-width="0.047" stroke-linejoin="round" d="M13 9.78L13 12.03"/>
 <path fill="none" stroke="#b3c0b9" stroke-width="0.026" stroke-linejoin="round" d="M13.055 9.78L13.055 12.03"/>
@@ -1526,10 +1526,10 @@
 <path fill="none" stroke="#5c6b68" stroke-width="0.047" stroke-linejoin="round" d="M27.3 9.78L27.3 12.03"/>
 <path fill="none" stroke="#b3c0b9" stroke-width="0.026" stroke-linejoin="round" d="M27.355 9.78L27.355 12.03"/>
 </g>
-<path fill="none" stroke="#333a39" stroke-width="0.08" stroke-linejoin="round" d="M13.66667 9.78L26.33333 9.78L26.33333 12.03L13.66667 12.03Z"/>
-<path fill="#a1a99c" fill-rule="evenodd" stroke="#333a39" stroke-width="0.027" stroke-linejoin="round" d="M13.66667 9.246667L26.33333 9.246667L26.33333 9.346667L13.66667 9.346667Z"/>
-<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.061" stroke-linejoin="round" d="M13.66667 9.321667L26.33333 9.321667L26.33333 9.78L13.66667 9.78Z"/>
-<path fill="#e2e4d9" fill-rule="evenodd" stroke="#333a39" stroke-width="0.033" stroke-linejoin="round" d="M13.62167 9.68L26.37833 9.68L26.37833 9.82L13.62167 9.82Z"/>
+<path fill="none" stroke="#333a39" stroke-width="0.08" stroke-linejoin="round" d="M15.66667 9.78L24.33333 9.78L24.33333 12.03L15.66667 12.03Z"/>
+<path fill="#a1a99c" fill-rule="evenodd" stroke="#333a39" stroke-width="0.027" stroke-linejoin="round" d="M15.66667 9.246667L24.33333 9.246667L24.33333 9.346667L15.66667 9.346667Z"/>
+<path fill="#f8f6ef" fill-rule="evenodd" stroke="#333a39" stroke-width="0.061" stroke-linejoin="round" d="M15.66667 9.321667L24.33333 9.321667L24.33333 9.78L15.66667 9.78Z"/>
+<path fill="#e2e4d9" fill-rule="evenodd" stroke="#333a39" stroke-width="0.033" stroke-linejoin="round" d="M15.62167 9.68L24.37833 9.68L24.37833 9.82L15.62167 9.82Z"/>
 <path fill="none" stroke="#535951" stroke-width="0.08" stroke-linejoin="round" d="M-1.7 -1.5L41.7 -1.5"/>
 </g>
 </g>
