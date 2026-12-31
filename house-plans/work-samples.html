@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Work samples | Virginia Drafting &amp; Detailing</title>
-<meta name="description" content="Watch a furnished 3D walkthrough and explore nine drawings from different homes, including a dimensioned floor plan, exterior elevations and roof details.">
+<meta name="description" content="Explore nine residential drafting samples by Luke Donkle, including a dimensioned floor plan, exterior elevations, porch details and roof sections.">
 <link rel="icon" href="/house-plans/mark.svg" type="image/svg+xml">
 <link rel="canonical" href="https://virginiadrafting.com/house-plans/work-samples.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Virginia Drafting &amp; Detailing">
 <meta property="og:url" content="https://virginiadrafting.com/house-plans/work-samples.html">
 <meta property="og:title" content="Work samples | Virginia Drafting &amp; Detailing">
-<meta property="og:description" content="Watch a furnished 3D walkthrough and explore nine drawings from different homes, including a dimensioned floor plan, exterior elevations and roof details.">
+<meta property="og:description" content="Explore nine residential drafting samples by Luke Donkle, including a dimensioned floor plan, exterior elevations, porch details and roof sections.">
 <meta property="og:image" content="https://virginiadrafting.com/house-plans/work-samples-porch.jpg">
 <meta property="og:image:alt" content="Gabled farmhouse porch in a Revit perspective by Luke Donkle.">
 <meta property="og:image:width" content="2360">
@@ -78,7 +78,9 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
 }
 @media(max-width:440px){.study .inspect{justify-self:stretch}.dlgfoot #caption{font-size:.81rem}}
 
-#walkthrough{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.88fr) minmax(300px,1fr);column-gap:clamp(26px,3.8vw,68px);align-items:center;row-gap:12px;padding-top:clamp(24px,2.6vw,42px);scroll-margin-top:4px}
+.top{padding-bottom:12px}
+.drawing-intro{font-size:1rem;line-height:1.55;color:#45574f;margin:0 0 clamp(18px,1.8vw,30px)}
+#walkthrough{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.88fr) minmax(300px,1fr);column-gap:clamp(26px,3.8vw,68px);align-items:center;row-gap:12px;padding-block:clamp(34px,4vw,74px);scroll-margin-top:4px}
 .tour-media{position:relative;background:#22382e;aspect-ratio:16/9;overflow:hidden;isolation:isolate}
 .tour-media video{display:block;width:100%;height:100%;object-fit:contain}
 .tour [hidden]{display:none!important}
@@ -88,8 +90,8 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
 #tour-play circle{fill:rgba(24,57,47,.94);stroke:rgba(253,252,247,.91);stroke-width:1.6}
 #tour-play path{stroke:none;fill:#fff}
 #tour-play:hover svg,#tour-play:focus-visible svg{transform:scale(1.065)}
-.tour-copy h2,.drawing-intro h2{font:normal clamp(32px,3vw,51px)/1.08 var(--ser);letter-spacing:-.048em;margin:11px 0 14px}
-.tour-copy p,.drawing-intro p{font-size:1rem;line-height:1.58;color:#45574f;max-width:42ch}
+.tour-copy h2{font:normal clamp(32px,3vw,51px)/1.08 var(--ser);letter-spacing:-.048em;margin:11px 0 14px}
+.tour-copy p{font-size:1rem;line-height:1.58;color:#45574f;max-width:42ch}
 .tour .order{font-size:.79rem}
 #tour-chapters{display:flex;align-items:stretch;gap:0;margin:clamp(14px,1.55vw,25px) 0;max-width:390px}
 #tour-chapters button{display:block;border:0;border-left:1px solid #bac7bb;border-radius:0;color:var(--green);font:550 clamp(.81rem,1.03vw,.96rem)/1.35 Inter,Arial,sans-serif;text-align:left;cursor:pointer;background:transparent;min-height:48px;padding:3px clamp(10px,1.4vw,25px);white-space:nowrap}
@@ -101,16 +103,13 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
 .tour-ask{display:inline-flex;align-items:center;gap:9px;font-weight:560;font-size:.94rem;min-height:35px;text-underline-offset:4px;text-decoration-color:#7c9586}
 .tour-ask:hover{text-decoration-color:currentColor}
 .tour-note,#tour-fallback{font-size:.85rem;color:var(--muted);grid-column:1;line-height:1.45}
-.drawing-intro{display:flex;align-items:baseline;gap:16px clamp(24px,3vw,55px);padding:clamp(26px,3.6vw,64px) 0 clamp(17px,1.6vw,27px)}
-.drawing-intro h2{margin:0;font-size:clamp(29px,2.65vw,42px)}
-.drawing-intro p{max-width:unset;font-size: .95rem}
 #left-elevation .drawing,#rear-elevation .drawing{aspect-ratio:2.55}
 #right-elevation .drawing{aspect-ratio:2.07}
 #directory .jump{font-size:clamp(13px,1vw,15px);gap:8px}
 @media(max-width:1279px){#directory{display:none}.select{display:flex;border-block:1px solid var(--rule)}}
-@media(max-width:970px){.drawing-intro{display:grid;gap:9px}.tour-copy p{font-size:.945rem}#walkthrough{column-gap:23px;grid-template-columns:minmax(0,1.72fr) minmax(270px,1fr)}.tour-note{grid-column:1/-1}#tour-chapters button{padding-inline:10px}}
+@media(max-width:970px){.tour-copy p{font-size:.945rem}#walkthrough{column-gap:23px;grid-template-columns:minmax(0,1.72fr) minmax(270px,1fr)}.tour-note{grid-column:1/-1}#tour-chapters button{padding-inline:10px}}
 @media(max-width:780px){
- #walkthrough{display:grid;grid-template-columns:minmax(0,1fr);row-gap:13px;padding-top:21px}
+ #walkthrough{display:grid;grid-template-columns:minmax(0,1fr);row-gap:13px;padding-block:30px}
  .tour-copy{display:contents}
  .tour-copy .order{grid-row:1}.tour-copy h2{grid-row:2;margin:0}
  .tour-media{grid-row:3}.tour-copy p{grid-row:5;max-width:62ch;font-size:1rem}
@@ -120,7 +119,6 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
  #tour-chapters button:last-child{text-align:right}
  .tour-ask{grid-row:6;margin-top:-3px;min-height:40px;justify-self:start}
  .tour-note{grid-row:7;font-size:.815rem}
- .drawing-intro{padding-top:29px}
  #left-elevation .drawing,#rear-elevation .drawing{aspect-ratio:2.39}
 }
 @media(max-width:375px){#tour-chapters button{font-size:.81rem;padding-inline:7px}}
@@ -145,6 +143,11 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
 <span><b>Virginia</b><small>Drafting &amp; Detailing</small></span></a>
 <nav class="nav" aria-label="Main navigation"><a href="https://virginiadrafting.com/house-plans/#house-plans">House plans</a><a href="https://virginiadrafting.com/house-plans/builder-drafting-services.html">Drafting services</a><a href="#main" aria-current="page">Work samples</a><a class="action" href="/house-plans/request-estimate.html?plan=drafting-work-samples">Request an estimate <svg aria-hidden="true"><use href="#out"/></svg></a></nav></div></header>
 <main id="main" class="wrap"><div class="top"><div class="heading"><h1>Work samples</h1><p class="by">Residential drafting<br>by <strong>Luke Donkle</strong></p></div><a class="book" id="book" download="Project-Work-Samples.pdf" href="/house-plans/Project-Work-Samples.pdf?v=2d42ebc212b7"><svg aria-hidden="true"><use href="#save"/></svg><span>Download <span class="long">sample </span>PDF</span></a></div>
+<p class="drawing-intro">Each drawing comes from a different home. Select any of the nine samples to enlarge it.</p>
+
+<nav id="directory" aria-label="Drawing samples"></nav>
+<label class="select"><select id="jump" aria-label="Jump to a sample"><option value="gallery">Choose a drawing</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></label>
+<div id="gallery"></div><noscript><p>Open the sample PDF above to view selected drawings from separate homes.</p></noscript>
 <section id="walkthrough" aria-labelledby="tour-title" class="tour">
  <div class="tour-media">
   <video id="tour-video" width="1920" height="1080" poster="/house-plans/work-samples-tour-poster.jpg?v=ea0906ead49d" preload="none" muted playsinline controls aria-label="Walkthrough of a furnished home" aria-describedby="tour-description tour-action">
@@ -155,9 +158,9 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
   </button>
  </div>
  <div class="tour-copy">
-  <div class="order">Video &nbsp; / &nbsp; 25 seconds</div>
+  <div class="order">Optional video &nbsp; / &nbsp; 25 seconds</div>
   <h2 id="tour-title">3D walkthrough</h2>
-  <p>I can include a video walkthrough with your house plans. In this home, check the view from the foyer, the space around the kitchen island and how a table for eight fits in the dining area.</p>
+  <p>See how the great room, kitchen and dining area connect in a home designed around an open floor plan.</p>
   <div id="tour-chapters" role="group" aria-label="Play from a room" hidden>
    <button type="button" data-cue="0" aria-controls="tour-video"><span>0:00</span>Great room</button>
    <button type="button" data-cue="8" aria-controls="tour-video"><span>0:08</span>Kitchen</button>
@@ -165,15 +168,10 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
   </div>
   <a class="tour-ask" href="/house-plans/request-estimate.html?walkthrough=yes">Request a walkthrough quote</a>
  </div>
- <p id="tour-description" class="tour-note">Silent walkthrough. Furniture and finishes are illustrative.</p>
+ <p id="tour-description" class="tour-note">This silent video shows a different home. Furniture and finishes are illustrative.</p>
  <p id="tour-action" hidden>The view moves from the foyer toward a fireplace flanked by two windows. A sofa and two armchairs face a round coffee table. From the other side of the room, three stools sit under a green kitchen island with two pendant lights. Beyond the island, the camera passes through a wide opening to a dining table set for eight beside two pairs of windows.</p>
  <p id="tour-fallback" hidden>Having trouble playing the video? <a download="Walkthrough.mp4" href="#">Download the MP4</a>.</p>
 </section>
-<div class="drawing-intro"><h2>Drawing samples</h2><p>The video and all nine drawings show different homes. Select a drawing to enlarge it.</p></div>
-
-<nav id="directory" aria-label="Drawing samples"></nav>
-<label class="select"><select id="jump" aria-label="Jump to a sample"><option value="gallery">Choose a drawing</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></label>
-<div id="gallery"></div><noscript><p>Open the sample PDF above to view selected drawings from separate homes.</p></noscript>
 <div class="bottom"><div><h2>Have a project in mind?</h2><p>Send your sketches or markups for an estimate. Looking for a particular type of drawing? <a class="ask-contact" href="mailto:virginiadrafting@gmail.com?subject=Drawing%20sample%20request">Ask me for a sample.</a></p></div>
 <a class="action" href="/house-plans/request-estimate.html?plan=drafting-work-samples">Request an estimate <svg aria-hidden="true"><use href="#out"/></svg></a></div></main>
 <footer><div class="wrap footer"><p>Drafting by Luke Donkle · Virginia Drafting &amp; Detailing LLC<br>Client designs shown as work samples. Drawings are not to scale.</p><a href="#top" class="toplink">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></div></footer>
@@ -311,7 +309,8 @@ function follow(){
  scheduled=false;let active=-1;
  if(dialog.open)return;
  items.forEach((s,i)=>{if(s.sec.getBoundingClientRect().top<=window.innerHeight*.34)active=i});
- if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-5)active=items.length-1;
+ if(one('walkthrough').getBoundingClientRect().top<=window.innerHeight*.34 ||
+    window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-5)active=-1;
  items.forEach((s,i)=>{if(i===active)s.jump.setAttribute('aria-current','location');else s.jump.removeAttribute('aria-current')});
  if(document.activeElement!==one('jump'))one('jump').selectedIndex=active+1;
 }
@@ -440,14 +439,7 @@ function followLink(){
  const target=key==='gallery'?document.querySelector('.drawing-intro'):one(key);
  document.fonts.ready.then(()=>requestAnimationFrame(()=>{
   if(location.hash.slice(1)!==key)return;
-  if(key==='walkthrough'){
-   // Land on a section boundary and keep the room controls in view.
-   const targetTop=target.getBoundingClientRect().top+window.scrollY;
-   const titleTop=one('main').getBoundingClientRect().top+window.scrollY;
-   const end=Math.max(video.getBoundingClientRect().bottom,chapters.getBoundingClientRect().bottom)+window.scrollY+16;
-   const top=end<=window.innerHeight?0:end-titleTop<=window.innerHeight?titleTop:targetTop;
-   window.scrollTo({top,behavior:'instant'});
-  }else target.scrollIntoView({behavior:'instant',block:'start'});
+  target.scrollIntoView({behavior:'instant',block:'start'});
   follow();
  }));
 }
