@@ -16,8 +16,6 @@ HERO = (
 # The front approach is the same crop used in the gallery, from the full 4000 x 2589 sheet.
 STYLE = '''<style id="work-sample-previews">
 .reply-note{font-size:.93rem;color:var(--muted);margin-top:.75rem}
-.staff-work{font-size:.93rem;color:var(--muted);line-height:1.48;margin:.25rem 0 0;max-width:40ch}
-.staff-work a{text-underline-offset:.22em;text-decoration-color:#95a699}
 .hero .owner{margin-top:1.25rem}
 .hero .owner-links{margin-top:.15rem}
 .experience-line{display:flex;align-items:center;gap:.75rem;font-weight:650;color:var(--pine);font-size:.83rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .9rem}.experience-line::before{content:"";width:2.1rem;border-top:1px solid currentColor}@media(max-width:360px){.experience-line{font-size:.75rem;letter-spacing:.08em}}
@@ -75,9 +73,7 @@ def drafting_sections(s):
                   '<a href="/house-plans/residential-drafting.html">Services</a>')
     s = re.sub(r'(<section id="one"[^>]*>).*?(?=<div class="owner">)',
                lambda m: m[1] + '\n' + INTRO + '\n', s, count=1, flags=re.S)
-    # Keep the owner’s background with the portrait on every collection refresh.
     s = re.sub(r'<p class="staff-work">.*?</p>', '', s)
-    s = s.replace('<nav class="owner-links"', '<p class="staff-work">I drafted townhome plans while on staff at <a href="/house-plans/builder-drafting-services.html#about-luke">John Wieland Homes and Neighborhoods</a>.</p><nav class="owner-links"', 1)
     s = s.replace('Your request comes directly to me. All I need to start is your email and a short description. If you have a sketch or lot dimensions, you can include those too. I’ll follow up by email.', 'I work remotely from Chesapeake, Virginia. Send me a short description of your project and where you’re building. I’ll reply by email within 1–2 business days.')
     s = re.sub(r'<article><h3>Plan revisions</h3>.*?</article>', REVISION, s, count=1, flags=re.S)
     return re.sub(r'<section id="house-plans"[^>]*>.*?<p class="about plan-intro">.*?</p>',
