@@ -11,6 +11,7 @@
     requested === option.dataset.key || requested === option.dataset.legacy || requested === normalize(option.value)
   );
   if (selected) plan.value = selected.value;
+  if (query.get("walkthrough") === "yes") document.getElementById("walkthrough").checked = true;
 
   for (const name of ["width", "depth"]) {
     const field = document.getElementById(name);
@@ -56,10 +57,11 @@
         body: new URLSearchParams(new FormData(form))
       });
       if (reply.ok) {
-        const {reference} = await reply.json();
+        const {reference, walkthrough} = await reply.json();
         if (!/^VD-[0-9A-F]{16}$/.test(reference)) throw new Error("Missing confirmation");
         const receipt = new URL(form.dataset.receipt, location.origin);
         receipt.searchParams.set("ref", reference);
+        if (walkthrough) receipt.searchParams.set("walkthrough", "yes");
         location.assign(receipt.href);
         return;
       }

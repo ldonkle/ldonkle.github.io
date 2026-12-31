@@ -8,8 +8,8 @@
   <meta name="description" content="Tell Virginia Drafting &amp; Detailing about a custom plan for your own home, changes to an existing plan, or a collection for your next community.">
   <link rel="icon" href="/house-plans/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/house-plans/site.css">
-  <link rel="stylesheet" href="/house-plans/estimate.css">
-  <script src="/house-plans/estimate.js" defer></script>
+  <link rel="stylesheet" href="/house-plans/estimate.css?v=2">
+  <script src="/house-plans/estimate.js?v=2" defer></script>
 <!-- collection metadata -->
 <link rel="canonical" href="https://virginiadrafting.com/house-plans/request-estimate.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -70,6 +70,13 @@
           </optgroup>
         </select>
       </div>
+      <div class="estimate-walkthrough">
+        <label for="walkthrough">
+          <input type="checkbox" name="walkthrough" id="walkthrough" value="yes">
+          Include a 3D video walkthrough in my estimate
+        </label>
+        <a href="/house-plans/work-samples.html#walkthrough" target="_blank" rel="noopener" aria-label="Watch a 25-second example (opens in a new tab)">Watch a 25-second example</a>
+      </div>
       <fieldset class="estimate-dims">
         <legend>Buildable area <span>(optional)</span></legend>
         <p id="dimension-hint" class="estimate-hint">Use the space available after setbacks.</p>
@@ -113,7 +120,8 @@
     </form>
     <figure class="estimate-drawing">
       <img id="preview-drawing" src="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" alt="Actual approved project drawing" width="900" height="440">
-      <figcaption id="preview-caption">Actual drafting example from a separate approved project<strong>Annotated front elevation</strong><p>The elevation shows the roof pitches, arch profiles and exterior trim.</p></figcaption></figure>
+      <figcaption id="preview-caption">This front elevation from a separate project shows the roof pitches, arch profiles and exterior trim.</figcaption>
+    </figure>
   </main>
   <footer class="wrap foot-studio">
     <span>Virginia Drafting &amp; Detailing LLC · Chesapeake, Virginia</span>
