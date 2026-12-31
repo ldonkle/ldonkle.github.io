@@ -15,6 +15,7 @@ HERO = (
 
 # The front approach is the same crop used in the gallery, from the full 4000 x 2589 sheet.
 STYLE = '''<style id="work-sample-previews">
+.hero .first-ideas{margin-top:.7rem}
 .reply-note{font-size:.93rem;color:var(--muted);margin-top:.75rem}
 .hero .owner{margin-top:1.25rem}
 .hero .owner-links{margin-top:.15rem}
@@ -58,13 +59,19 @@ GALLERY = (
 
 # Keep the homepage introduction and service links in step with the plan collection.
 INTRO = '''<div><p class="experience-line">20 years of experience</p><h1>Residential drafting</h1>
-<p class="lede">I draw custom house plans and prepare construction drawings for homeowners and builders nationwide. If you’ve got a sketch or a plan you’d like to change, send it my way.</p>
+<p class="lede">I draw custom house plans and prepare construction drawings for homeowners and builders nationwide.</p>
+<p class="lede first-ideas">You don’t need to have everything figured out. If all you know is you want three bedrooms, a screened porch and a kitchen overlooking the backyard, we can start there.</p>
 <div class="actions"><a class="action primary" href="/house-plans/request-estimate.html">Get a free estimate</a><a class="action secondary" href="/house-plans/residential-drafting.html#how-it-works">How it works</a></div>
 <p class="reply-note">I’ll reply by email within 1–2 business days.</p>'''
-REVISION = '''<article><h3>Plan revisions</h3><p>Say you want a bigger kitchen but the back wall needs to stay where it is. Mark that on your plan and I’ll see where we can pick up the space.</p><a href="/house-plans/request-estimate.html?plan=existing-plan-revision">Request a plan revision</a><br><a href="/house-plans/alternate-front-elevations.html">See alternate front elevations</a></article>'''
+REVISION = '''<article><h3>Plan revisions</h3><p>Say you want a bigger kitchen but the back wall needs to stay where it is. Mark that on your plan and I’ll see where we can pick up the space.</p><a href="/house-plans/request-estimate.html?plan=existing-plan-revision">Send me your changes</a><br><a href="/house-plans/alternate-front-elevations.html">See different fronts</a></article>'''
 PLAN_INTRO = '''<section id="house-plans" class="band"><div class="wrap"><div class="split"><h2>House plans</h2><a href="/house-plans/">Browse house plans</a></div>
 <p class="about plan-intro">If you like one of these plans, tell me what you’d change. I can also <a href="/house-plans/request-estimate.html?plan=custom-house-plan">draw a custom plan from scratch</a>.</p>'''
 DESCRIPTION = '''<meta name="description" content="I’m Luke Donkle. I’ve spent 20 years drawing house plans for homeowners and builders. I take on new plans and revisions nationwide and give free estimates.">'''
+
+
+MOBILE_NAV = """<link rel="stylesheet" href="/house-plans/mobile-nav.css?v=1">
+<script src="/house-plans/mobile-nav.js?v=1" defer></script>"""
+BUILDER = """<article><h3>For builders</h3><p>If you’re building the same house a few lots down, I can draw a different front or revise the plan to fit the lot. I also redraw CAD plans in Revit.</p><a href="/house-plans/cad-to-revit-for-builders.html">CAD to Revit for builders</a></article>"""
 
 
 def drafting_sections(s):
@@ -76,10 +83,16 @@ def drafting_sections(s):
     s = re.sub(r'<p class="staff-work">.*?</p>', '', s)
     s = re.sub(r'(<h3>Custom house plans</h3><p>).*?(</p>)',
                r'\g<1>Which rooms do you want downstairs? If you’d like the pantry right off the garage so you don’t have to carry groceries across the house, tell me that too.\g<2>', s, count=1)
-    s = re.sub(r'(<h3>CAD to Revit</h3><p>).*?(</p>)',
-               r'\g<1>I can redraw your CAD plans in Revit. Let me know which version you use and whether you need just the model or the drawing sheets too.\g<2>', s, count=1)
+    s = re.sub(r'<article><h3>(?:CAD to Revit|For builders)</h3>.*?</article>', BUILDER, s, count=1, flags=re.S)
+    s = s.replace('Conditioned area', 'Heated area').replace('conditioned area', 'heated square footage')
+    s = s.replace('>Ask about a custom house plan</a>', '>Send me your ideas</a>')
+    s = s.replace('>Explore builder services</a>', '>How I work with builders</a>')
+    s = s.replace('<a class="action primary" href="/house-plans/request-estimate.html">Request an estimate</a></nav>',
+                  '<a href="/house-plans/builder-drafting-services.html">For builders</a></nav>')
+    if 'mobile-nav.css' not in s:
+        s = s.replace('</head>', MOBILE_NAV + '\n</head>', 1)
     s = re.sub(r'(<h2>What are you planning\?</h2><p>).*?(</p>)',
-               r'\g<1>Tell me where you’re building and what you need drawn. If you’ve sketched something out on paper, you can email me a picture of it. I’ll reply within 1–2 business days.\g<2>', s, count=1)
+               r'\g<1>Tell me where you’re building and what you have in mind. If you have a sketch, you can take a photo with your phone and send it with your request.\g<2>', s, count=1)
     s = re.sub(r'<article><h3>Plan revisions</h3>.*?</article>', REVISION, s, count=1, flags=re.S)
     return re.sub(r'<section id="house-plans"[^>]*>.*?<p class="about plan-intro">.*?</p>',
                   PLAN_INTRO, s, count=1, flags=re.S)
@@ -91,7 +104,6 @@ def update():
  s=re.sub(r'<figure class="plate">.*?</figure>',HERO,s,flags=re.S)
  s=re.sub(r'<section id="two".*?</section>',GALLERY,s,flags=re.S)
  s=s.replace('<a href="#services">Services</a>','<a href="#services">Services</a><a href="/house-plans/work-samples.html">Work samples</a>') if '/house-plans/work-samples.html">Work samples</a>' not in s else s
- s=re.sub(r'(<a href="/house-plans/cad-to-revit-for-builders.html">)(?:See Revit drawing samples|See a CAD to Revit example)(</a>)', r'\g<1>See how I convert CAD plans\g<2>', s)
  s=re.sub(r'<style id="work-sample-previews">.*?</style>\s*','',s,flags=re.S)
  s=s.replace('</head>', STYLE + '\n</head>', 1)
  s=re.sub(r'(<meta[^>]+property="og:image"[^>]+content=")[^"]+',r'\g<1>https://virginiadrafting.com'+A+'porch.jpg',s)
