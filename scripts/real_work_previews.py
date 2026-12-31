@@ -41,13 +41,13 @@ def figure(slug, stem, width, height, alt, title, copy):
 
 GALLERY = (
     '<section id="two" class="band"><div class="wrap"><div class="split"><h2>Drawing samples</h2>'
-    f'<a href="{SAMPLES}">View all samples</a></div>'
+    f'<a href="{SAMPLES}">View all six samples</a></div>'
     '<p class="about">Each drawing comes from a different home. Select a sample to enlarge it.</p>'
     '<div class="projects">'
-    + figure('perspective', 'porch', 2360, 1458, 'Square columns, railing and a standing seam roof at the front steps.', 'Porch perspective', 'Standing seam roof and porch posts.')
-    + figure('elevation', 'cottagefront', 3440, 1986, 'An annotated front elevation with stone arches and a timber gable.', 'Front elevation', 'Stone arches and cedar trim.')
-    + figure('detail', 'cornices', 3149, 1565, 'Two sections through the roof edge with fascia, soffit and trim dimensions.', 'Cornice sections', 'Fascia, soffit and siding at the eaves.')
-    + figure('breezeway', 'approach', 1515, 598, 'A gabled carport and a covered walk leading to the side door.', 'Covered drive', 'A carport linked to the side entry.')
+    + figure('kitchen', 'kitchen', 2330, 1646, 'Kitchen and great room with two islands, exposed beams and a built-in bench.', 'Kitchen plan', 'A breakfast nook and two islands.')
+    + figure('gable', 'gable', 3399, 1259, 'A two-story home with a stone base, three dormers and contrasting siding.', 'Gabled front', 'Dormers above a covered entry.')
+    + figure('detail', 'cornices', 3149, 1565, 'Two roof edges with different overhangs and trim profiles.', 'Cornice sections', 'Fascia, soffit and siding at the eaves.')
+    + figure('elevation', 'cottagefront', 3440, 1986, 'Front elevation with material notes and roof pitches.', 'Stone porch', 'Stone arches and cedar trim.')
     + '</div></div></section>'
 )
 
