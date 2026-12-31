@@ -20,6 +20,12 @@
     el('option-caption').textContent = active.note;
     showDrawing('exterior', active[angle]);
     showDrawing('plan', active[level]);
+    // Keep existing buildable dimensions when changing the front or floor.
+    for (const link of estimateLinks) {
+      const request = new URL(link.href);
+      request.searchParams.set('exterior', active.key);
+      link.href = request.href;
+    }
   }
 
   function choose(key, scroll) {

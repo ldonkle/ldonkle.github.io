@@ -3,4 +3,14 @@ const ref = query.get("ref");
 if (/^VD-[0-9A-F]{16}$/.test(ref || "")) {
   document.getElementById("reference").textContent = "Your reference is " + ref + ".";
   if (query.get("walkthrough") === "yes") document.getElementById("walkthrough-confirmation").hidden = false;
+  const house = typeof estimatePlans !== "undefined" && estimatePlans.find(p => p.key === query.get("plan"));
+  const front = house && house.fronts.find(e => e.key === query.get("exterior"));
+  if (front) {
+    const summary = document.getElementById("house-confirmation");
+    const area = document.createElement("span");
+    area.style.whiteSpace = "nowrap";
+    area.textContent = front.area + " sq ft (est.)";
+    summary.replaceChildren(house.name + " · " + front.name + " · ", area);
+    summary.hidden = false;
+  }
 }

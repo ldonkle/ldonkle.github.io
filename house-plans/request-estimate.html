@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#193c32">
-  <title>Request a drafting estimate | Virginia Drafting &amp; Detailing</title>
-  <meta name="description" content="Tell Virginia Drafting &amp; Detailing about a custom plan for your own home, changes to an existing plan, or a collection for your next community.">
+  <title>Request a free drafting estimate | Virginia Drafting &amp; Detailing</title>
+  <meta name="description" content="Get a free estimate for residential drafting anywhere in the U.S. Tell Luke Donkle what you have in mind. He’ll reply by email within 1–2 business days.">
   <link rel="icon" href="/house-plans/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/house-plans/site.css">
-  <link rel="stylesheet" href="/house-plans/estimate.css?v=2">
-  <script src="/house-plans/estimate.js?v=2" defer></script>
+  <link rel="stylesheet" href="/house-plans/estimate.css?v=3">
+  <script src="/house-plans/estimate-options.js?v=1" defer></script>
+  <script src="/house-plans/estimate.js?v=3" defer></script>
 <!-- collection metadata -->
 <link rel="canonical" href="https://virginiadrafting.com/house-plans/request-estimate.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +18,7 @@
 <meta property="og:site_name" content="Virginia Drafting &amp; Detailing">
 <meta property="og:url" content="https://virginiadrafting.com/house-plans/request-estimate.html">
 <meta property="og:title" content="Request a drafting estimate | Virginia Drafting &amp; Detailing">
-<meta property="og:description" content="Tell Virginia Drafting &amp; Detailing about a custom plan for your own home, changes to an existing plan, or a collection for your next community.">
+<meta property="og:description" content="Get a free estimate for residential drafting anywhere in the U.S. Tell Luke Donkle what you have in mind. He’ll reply by email within 1–2 business days.">
 <meta property="og:image" content="https://virginiadrafting.com/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5">
 <meta property="og:image:alt" content="Actual approved residential drafting sample from a separate client project">
 <meta property="og:image:width" content="3440">
@@ -40,11 +41,23 @@
   </header>
   <main id="main" class="wrap estimate-layout">
     <div class="estimate-intro">
-      <p class="kicker">Virginia Drafting &amp; Detailing</p>
-      <h1 data-townhome-copy="Request a townhome fit study">Request a drafting estimate</h1>
-      <p class="estimate-lede" data-townhome-copy="Send the address or parcel link for the lot you’re evaluating. Luke will review it and quote the scope, fee and timing before you decide whether to proceed.">Whether you’re planning your own home or building for a client, tell me what you have in mind. I’ll review your request and follow up by email.</p>
+      <p class="kicker">Residential drafting</p>
+      <h1 data-townhome-copy="Request a townhome fit study">Request a free estimate</h1>
+      <p class="estimate-lede" data-townhome-copy="Send the address or parcel link for the lot you’re evaluating. I’ll reply within 1–2 business days. The estimate is free.">Tell me where you’re building and what you have in mind. I work with homeowners and builders nationwide and will reply by email within 1–2 business days.</p>
     </div>
-    <form class="estimate-form" method="post" data-receipt="/house-plans/estimate-received.html" action="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/request-estimate/submit">
+    <section id="selected-house" aria-label="Your house plan" hidden>
+      <div class="house-summary">
+        <div aria-live="polite" aria-atomic="true"><h2 id="chosen-name"></h2><p id="chosen-facts"></p></div>
+        <button id="change-front" type="button" class="review-link" aria-controls="front-options" aria-expanded="false">Change exterior</button>
+      </div>
+      <fieldset id="front-options" hidden>
+        <legend>Choose a front elevation</legend>
+        <div id="front-picks"></div>
+      </fieldset>
+      <img id="chosen-street" alt="" width="1536" height="1024">
+      <p id="front-note" class="estimate-hint"></p>
+    </section>
+    <form class="estimate-form" id="estimate-request" method="post" data-receipt="/house-plans/estimate-received.html" action="https://virginia-drafting-builder-plans.crantastic4.chatgpt.site/request-estimate/submit">
       <h2>Project details</h2>
       <div class="estimate-field">
         <label for="plan">House plan or service</label>
@@ -58,12 +71,12 @@
             <option data-key="new-community-plan-collection">New community plan collection</option>
           </optgroup>
           <optgroup label="House plans">
-            <option data-key="bells-mill" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" data-legacy="cypress-bend">Bells Mill</option>
-            <option data-key="centerville" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" data-legacy="hickory-landing">Centerville</option>
-            <option data-key="mill-creek-courtyard" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Mill Creek Courtyard</option>
-            <option data-key="mount-pleasant" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" data-legacy="alder-run-ranch">Mount Pleasant</option>
-            <option data-key="great-bridge" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" data-legacy="laurel-trace">Great Bridge</option>
-            <option data-key="fentress" data-legacy="heron-reach" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project" value="Fentress">Fentress</option>
+            <option data-key="bells-mill" data-legacy="cypress-bend">Bells Mill</option>
+            <option data-key="centerville" data-legacy="hickory-landing">Centerville</option>
+            <option data-key="mill-creek-courtyard">Mill Creek Courtyard</option>
+            <option data-key="mount-pleasant" data-legacy="alder-run-ranch">Mount Pleasant</option>
+            <option data-key="great-bridge" data-legacy="laurel-trace">Great Bridge</option>
+            <option data-key="fentress" data-legacy="heron-reach" value="Fentress">Fentress</option>
           </optgroup>
           <optgroup label="Attached housing">
             <option data-key="narrow-lot-duplex-plans" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Narrow-lot duplex</option>
@@ -71,38 +84,41 @@
           </optgroup>
         </select>
       </div>
-      <fieldset class="estimate-dims">
-        <legend>Buildable area <span>(optional)</span></legend>
-        <p id="dimension-hint" class="estimate-hint">Use the space available after setbacks.</p>
-        <div class="estimate-pair">
-          <div class="estimate-dimension">
-            <label for="width">Width</label>
-            <div class="estimate-unit"><input type="number" id="width" name="width" inputmode="decimal" min="0.01" max="100000" step="any" aria-describedby="dimension-hint width-unit"><span id="width-unit">ft</span></div>
-          </div>
-          <div class="estimate-dimension">
-            <label for="depth">Depth</label>
-            <div class="estimate-unit"><input type="number" id="depth" name="depth" inputmode="decimal" min="0.01" max="100000" step="any" aria-describedby="dimension-hint depth-unit"><span id="depth-unit">ft</span></div>
-          </div>
-        </div>
-      </fieldset>
-      <div class="estimate-field">
-        <label for="email">Email address <span>(required)</span></label>
-        <input type="email" id="email" name="email" required autocomplete="email" maxlength="254">
-      </div>
       <div class="estimate-field">
         <label for="message"><b data-townhome-copy="Street address or parcel link">What do you need drafted?</b> <span>(required)</span></label>
         <p id="message-hint" class="estimate-hint">Include the project location, any plan changes, and your target start date if you have one.</p>
         <textarea id="message" name="message" required rows="4" maxlength="3000" aria-describedby="message-hint"></textarea>
       </div>
+      <div class="estimate-field">
+        <label for="email">Email address <span>(required)</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email" maxlength="254">
+      </div>
       <div class="estimate-field" id="townhome-target" hidden>
         <label for="target-units">Target unit count <span>(optional)</span></label>
         <input type="number" id="target-units" name="target_units" min="1" step="1" inputmode="numeric" disabled>
       </div>
-      <div class="estimate-field">
-        <label for="link"><b data-townhome-copy="Survey, plat or sketch link">Sketch or plan link</b> <span>(optional)</span></label>
-        <p id="link-hint" class="estimate-hint">Paste a shareable link beginning with https:// or http://.</p>
-        <input type="url" id="link" name="link" inputmode="url" pattern="https?://.+" aria-describedby="link-hint" maxlength="2048">
-      </div>
+      <details class="estimate-more" id="lot-details">
+        <summary>Lot dimensions or a sketch <span>(optional)</span></summary>
+        <fieldset class="estimate-dims">
+          <legend>Buildable area</legend>
+          <p id="dimension-hint" class="estimate-hint">Use the space available after setbacks.</p>
+          <div class="estimate-pair">
+            <div class="estimate-dimension">
+              <label for="width">Width</label>
+              <div class="estimate-unit"><input type="number" id="width" name="width" inputmode="decimal" min="0.01" max="100000" step="any" aria-describedby="dimension-hint width-unit"><span id="width-unit">ft</span></div>
+            </div>
+            <div class="estimate-dimension">
+              <label for="depth">Depth</label>
+              <div class="estimate-unit"><input type="number" id="depth" name="depth" inputmode="decimal" min="0.01" max="100000" step="any" aria-describedby="dimension-hint depth-unit"><span id="depth-unit">ft</span></div>
+            </div>
+          </div>
+        </fieldset>
+        <div class="estimate-field">
+          <label for="link"><b data-townhome-copy="Survey, plat or sketch link">Sketch or plan link</b> <span>(optional)</span></label>
+          <p id="link-hint" class="estimate-hint">Paste a shareable link, or attach a photo of your sketch when you reply to my email.</p>
+          <input type="url" id="link" name="link" inputmode="url" pattern="https?://.+" aria-describedby="link-hint" maxlength="2048">
+        </div>
+      </details>
       <div class="estimate-walkthrough">
         <label for="walkthrough">
           <input type="checkbox" name="walkthrough" id="walkthrough" value="yes">
@@ -114,15 +130,27 @@
         <label for="website">Leave this blank</label>
         <input type="text" id="website" name="website" autocomplete="off" tabindex="-1">
       </div>
-      <p class="estimate-hint" id="send-help">Luke will use your email to follow up about this project.</p>
-      <button class="studio-action" type="submit" aria-describedby="send-help" data-townhome-copy="Request a fit study quote">Send estimate request</button>
+      <p class="estimate-hint" id="send-help">I’ll use your email to follow up about this project.</p>
+      <div class="estimate-submit">
+        <button class="studio-action" type="submit" aria-describedby="send-help" data-townhome-copy="Request a fit study quote">Send estimate request</button>
+        <button id="review" type="button" class="review-link" hidden>Review first</button>
+      </div>
       <p id="submit-status" class="estimate-hint" role="status"></p>
       <p class="estimate-hint">Prefer email? <a href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a></p>
     </form>
-    <figure class="estimate-drawing">
-      <img id="preview-drawing" src="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" alt="Actual approved project drawing" width="900" height="440">
+    <figure class="estimate-drawing" id="drawing-example">
+      <img id="preview-drawing" loading="lazy" src="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" alt="Actual approved project drawing" width="900" height="440">
       <figcaption id="preview-caption">This front elevation from a separate project shows the roof pitches, arch profiles and exterior trim.</figcaption>
     </figure>
+    <dialog id="request-review" aria-labelledby="review-title">
+      <h2 id="review-title" tabindex="-1" autofocus>Review your request</h2>
+      <dl id="review-fields"></dl>
+      <p class="estimate-hint">I’ll reply by email within 1–2 business days.</p>
+      <div class="estimate-submit">
+        <button id="confirm-send" class="studio-action" type="button">Send estimate request</button>
+        <button id="edit-request" class="review-link" type="button">Keep editing</button>
+      </div>
+    </dialog>
   </main>
   <footer class="wrap foot-studio">
     <span>Virginia Drafting &amp; Detailing LLC · Chesapeake, Virginia</span>

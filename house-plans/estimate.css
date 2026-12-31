@@ -159,3 +159,90 @@
 
 .estimate-field[hidden] { display: none; }
 .estimate-field label b { font-weight: inherit; }
+
+.estimate-layout [hidden] { display: none; }
+.estimate-intro h1 { font-size: clamp(2.55rem, 4.2vw, 4rem); line-height: 1.04; max-width: none; }
+.estimate-form { gap: 17px; background: #fff; padding: clamp(20px, 2.55vw, 36px); }
+.estimate-form select {
+  appearance: none;
+  padding-right: 38px;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23193c32' stroke-width='1.7'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+.estimate-more { border-block: 1px solid var(--line); }
+.estimate-more summary {
+  padding: 14px 28px 14px 0; list-style: none; cursor: pointer; position: relative;
+  color: var(--green); font-weight: 620; font-size: .96rem;
+}
+.estimate-more summary::-webkit-details-marker { display: none; }
+.estimate-more summary span { font-weight: 400; color: var(--muted); }
+.estimate-more summary::after { content: "+"; position: absolute; right: 4px; top: 8px; font-size: 1.4rem; font-weight: 400; }
+.estimate-more[open] summary::after { content: "−"; }
+.estimate-more summary:focus-visible { outline: 3px solid #aa6932; outline-offset: 2px; }
+.estimate-more .estimate-field { margin-block: 14px 18px; }
+.estimate-submit { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; }
+.review-link {
+  font-size: .88rem; font-weight: 580; line-height: 1.4; padding: 0; min-height: 44px;
+  text-underline-offset: 4px; text-decoration: underline; color: var(--green); background: none; border: 0;
+}
+.review-link:hover { text-decoration-thickness: 2px; }
+.estimate-form button:disabled { cursor: progress; opacity: .65; }
+#submit-status:empty { display: none; }
+#submit-status { font-size: 1rem; color: #743f21; }
+#selected-house {
+  grid-column: 1; grid-row: 2; background: white; border: 1px solid var(--line); min-width: 0;
+}
+.house-summary { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 4px 16px; }
+.house-summary h2 { font-size: clamp(1.36rem, 1.8vw, 1.72rem); line-height: 1.13; letter-spacing: -.04em; }
+.house-summary button { flex: none; }
+#chosen-facts { font-size: .9rem; margin-top: 5px; color: var(--muted); }
+#chosen-facts span { white-space: nowrap; }
+#chosen-facts span::before { content: "· "; }
+#chosen-street { width: 100%; height: auto; }
+#front-note { padding: 9px 16px; }
+#front-options { margin: 0; border: 0; min-width: 0; padding: 4px 16px 13px; }
+#front-options legend { font-weight: 620; font-size: .94rem; }
+#front-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#front-picks label {
+  padding: 8px 10px; display: flex; align-items: center; justify-content: flex-start; line-height: 1.32;
+  color: var(--green); background: white; min-height: 44px; border: 1px solid var(--line); border-radius: 3px;
+  font-weight: 550; font-size: .92rem; cursor: pointer;
+}
+#front-picks input { width: 17px; height: 17px; margin: 0 9px 0 0; flex: none; accent-color: var(--green); }
+#front-picks label:has(input:checked) { background: #edf3ed; border-color: var(--green); }
+#front-picks label:focus-within { outline: 2px solid #aa6932; outline-offset: 1px; }
+#request-review {
+  width: min(35rem, calc(100% - 28px)); max-height: 90dvh; padding: clamp(20px, 4vw, 34px);
+  border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: white;
+}
+#request-review::backdrop { background: rgba(15,35,28,.56); }
+#request-review h2 { font-size: clamp(1.8rem, 3.3vw, 2.35rem); line-height: 1.16; }
+#review-title:focus { outline: none; }
+#review-fields { margin: 20px 0; border-block: 1px solid var(--line); padding-bottom: 15px; }
+#review-fields dt { font-size: .89rem; font-weight: 650; margin-top: 13px; }
+#review-fields dd { overflow-wrap: anywhere; white-space: pre-wrap; }
+#request-review .estimate-submit { margin-top: 14px; }
+@media (min-width: 761px) and (max-width: 1060px) {
+  .estimate-layout { column-gap: 28px; }
+  .house-summary { align-items: flex-start; flex-direction: column; padding: 14px 14px 4px; }
+  #front-picks { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .estimate-layout { padding-top: 25px; gap: 18px; }
+  .estimate-intro h1 { font-size: clamp(2.1rem, 8vw, 3.25rem); margin: 10px 0; }
+  .estimate-intro .estimate-lede { font-size: 1rem; }
+  .estimate-form { padding: clamp(15px, 4.5vw, 28px); }
+  #selected-house { display: grid; grid-template-columns: minmax(0, 34%) 1fr; align-items: center; }
+  #chosen-street { grid-column: 1; grid-row: 1; }
+  .house-summary { grid-column: 2; grid-row: 1; padding: 12px 10px 0 14px; display: block; }
+  .house-summary h2 { font-size: 1.25rem; }
+  #chosen-facts { font-size: .875rem; margin-top: 4px; }
+  #chosen-facts span { display: block; }
+  #chosen-facts span::before { content: none; }
+  #front-note, #front-options { grid-column: 1 / -1; }
+  #front-note { border-top: 1px solid var(--line); padding: 6px 10px; }
+  #front-options { padding-inline: 10px; padding-top: 8px; }
+}
+@media (max-width: 380px) {
+  .estimate-submit { gap: 0 16px; }
+  #front-picks { grid-template-columns: 1fr; }
+}

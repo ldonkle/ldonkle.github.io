@@ -71,15 +71,25 @@ function bindFitChecker(form) {
     drawEnvelope(drawing, lot, plan, result);
     const inquiry = new URL('/house-plans/request-estimate.html', location.origin);
     const key = option.dataset.inquiry;
-    inquiry.searchParams.set('plan', key === 'fentress' ? 'custom-house-plan' : key);
-    if (key === 'fentress') inquiry.searchParams.set('concept', key);
-    if (result && !result.empty) {
-      inquiry.searchParams.set('width', Number(result.width.toFixed(2)));
-      inquiry.searchParams.set('depth', Number(result.depth.toFixed(2)));
+    const fitLink = document.querySelector('#inquiry');
+    const selectedFront = document.querySelector('[data-option][aria-pressed="true"]');
+    if (selectedFront) {
+      inquiry.searchParams.set('plan', key);
+      inquiry.searchParams.set('exterior', selectedFront.dataset.option);
+      inquiry.searchParams.set('intent', 'lot-fit');
+    } else {
+      inquiry.searchParams.set('plan', key === 'fentress' ? 'custom-house-plan' : key);
+      if (key === 'fentress') inquiry.searchParams.set('concept', key);
     }
-    document.querySelector('#inquiry').href = inquiry.href;
+    if (result && !result.empty) {
+      for (const axis of ['width','depth']) {
+        if (!selectedFront || supplied.has(axis)) inquiry.searchParams.set(axis, Number(result[axis].toFixed(2)));
+      }
+    }
+    fitLink.href = inquiry.href;
     // Carry the visitor's buildable dimensions, never the calculator's sample lot.
     for (const link of customLinks) {
+      if (link === fitLink) continue;
       const request = new URL(link.href);
       for (const axis of ['width','depth']) {
         const value = Number(inquiry.searchParams.get(axis));

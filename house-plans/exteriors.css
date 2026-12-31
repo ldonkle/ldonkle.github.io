@@ -125,3 +125,5 @@
 @media(max-width:365px) {
   .brand img {display:none}
 }
+.house-notes .plan-request-note {margin-top:.8rem;font-size:.94rem;line-height:1.55}
+.plan-request-note a {display:inline-block;color:var(--green);font-weight:600;text-underline-offset:.22em}
