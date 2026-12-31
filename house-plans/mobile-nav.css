@@ -1,0 +1,39 @@
+/* One compact navigation pattern for plans, drawings and drafting services. */
+header details.small-menu { display: none; }
+@media (max-width: 900px) {
+  header nav.wide-navigation { display: none !important; }
+  header:has(.small-menu) { position: relative; z-index: 12; }
+  header details.small-menu {
+    display: block; position: relative; z-index: 14; margin: 0 0 0 auto; padding: 0;
+    width: auto; max-width: none; border: 0; background: transparent;
+    color: #193c32; letter-spacing: normal; text-transform: none;
+    font: 600 15px/1.35 system-ui, sans-serif; text-align: left;
+  }
+  header .small-menu>summary {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    margin: 0; padding: 0 13px; background: transparent; min-height: 44px;
+    width: auto; border-radius: 3px; border: 1px solid #97a99e;
+    color: #193c32; font: inherit; list-style: none; cursor: pointer;
+  }
+  header .small-menu>summary::-webkit-details-marker { display:none; }
+  header .small-menu>summary::after, header .small-menu>summary::before { display:none; content:none; }
+  header .small-menu[open]>summary { color:white; background:#193c32; border-color:#193c32; }
+  header .small-menu>summary i {
+    display:block; width:16px; height:2px; color:inherit; background:currentColor;
+    box-shadow:0 -5px currentColor,0 5px currentColor;
+  }
+  header .small-menu-links {
+    box-sizing: border-box; position: absolute; right: 0; top: calc(100% + 8px);
+    width: min(270px, 89vw); max-height: min(74vh, 440px); overflow: auto;
+    border: 1px solid #c7cec9; border-radius: 4px; background: #fffefa;
+    box-shadow: 0 9px 24px rgba(20,49,39,.14); padding: 5px 15px;
+  }
+  header .small-menu-links a {
+    color: #193c32; display: flex; align-items: center; font: inherit;
+    text-decoration: none; min-height: 46px; margin: 0; padding: 2px;
+    border-radius: 0; text-align:left; background:none;
+  }
+  header .small-menu-links a+a { border-top:1px solid #e2e6df; }
+  header .small-menu-links a:is(:hover,:focus-visible,[aria-current]) { text-decoration: underline; text-underline-offset: 4px; }
+  header .small-menu :is(a,summary):focus-visible { outline: 3px solid #ac6d2e; outline-offset: 1px; }
+}

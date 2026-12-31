@@ -138,9 +138,117 @@
   // the email, project message or sketch link into a URL or browser storage.
   const review = document.getElementById("request-review");
   const reviewButton = document.getElementById("review");
+  const status = document.getElementById("submit-status");
+  const button = form.querySelector("button[type=submit]");
+  let sending = false;
+
+  // The two pickers have no name. Never submit the original file, filename
+  // or EXIF data. Only the re-encoded preview is attached to the request.
+  const photoField = document.getElementById("sketch-field");
+  const camera = document.getElementById("photo-camera");
+  const library = document.getElementById("photo-library");
+  const preview = document.getElementById("photo-preview");
+  const thumb = document.getElementById("photo-image");
+  const notice = document.getElementById("photo-status");
+  const remove = document.getElementById("photo-remove");
+  let photo = null, photoURL = "", generation = 0;
+  let photoState = "empty";
+  function clearPhoto() {
+    generation++;
+    photo = null;
+    photoState = "empty";
+    camera.value = library.value = "";
+    if (photoURL) URL.revokeObjectURL(photoURL);
+    photoURL = "";
+    thumb.removeAttribute("src");
+    thumb.hidden = preview.hidden = true;
+    notice.textContent = "";
+    notice.removeAttribute("data-error");
+    fieldsForPhoto();
+  }
+  function fieldsForPhoto() {
+    const building = photoState === "preparing";
+    const blocked = building || photoState === "error";
+    button.disabled = reviewButton.disabled = blocked;
+    remove.textContent = building ? "Cancel" : blocked ? "Continue without photo" : "Remove photo";
+  }
+  async function preparePhoto(file) {
+    const temp = URL.createObjectURL(file);
+    const original = new Image();
+    const canvas = document.createElement("canvas");
+    try {
+      await new Promise((resolve, reject) => {
+        original.onload = resolve;
+        original.onerror = reject;
+        original.src = temp;
+      });
+      const w = original.naturalWidth, h = original.naturalHeight;
+      if (!w || !h || w*h > 64000000) throw new Error("Unsupported photo dimensions");
+      // Browsers apply the camera orientation before drawing to the canvas.
+      // Keep fine pencil lines legible. Only scale down a second time for
+      // unusually dense photos and never send an unprocessed fallback.
+      for (const [edge, quality] of [[2880,.91],[2560,.84],[2160,.79],[1800,.73]]) {
+        const scale = Math.min(1, edge / Math.max(w, h));
+        canvas.width = Math.max(1, Math.round(w*scale));
+        canvas.height = Math.max(1, Math.round(h*scale));
+        const ctx = canvas.getContext("2d", {alpha:false});
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(original, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+        if (blob?.type === "image/jpeg" && blob.size && blob.size <= 2*1024*1024) return blob;
+      }
+      throw new Error("Could not fit photo");
+    } finally {
+      original.removeAttribute("src");
+      canvas.width = canvas.height = 1;
+      URL.revokeObjectURL(temp);
+    }
+  }
+  async function pickPhoto(event) {
+    const file = event.target.files?.[0];
+    if (!file || photoField.disabled) return;
+    clearPhoto();
+    const turn = generation;
+    const tooLarge = file.size > 25*1024*1024;
+    photoState = "preparing";
+    fieldsForPhoto();
+    preview.hidden = false;
+    notice.textContent = "Preparing your photo…";
+    try {
+      if (tooLarge || !file.size || (file.type && !/^image\/(jpeg|pjpeg|jpg|png|webp|heic|heif|avif|bmp)$/i.test(file.type))) throw new Error("Unsupported image");
+      const result = await preparePhoto(file);
+      if (turn !== generation) return;
+      photoURL = URL.createObjectURL(result);
+      photo = result;
+      thumb.src = photoURL;
+      thumb.hidden = false;
+      photoState = "ready";
+      notice.textContent = "This photo will go with your request. Choose another to replace it.";
+    } catch {
+      if (turn !== generation) return;
+      photoState = "error";
+      notice.dataset.error = "";
+      notice.textContent = tooLarge
+        ? "That photo is over 25 MB. Try a smaller photo or a screenshot."
+        : "I couldn’t open that photo. Try a JPG, PNG or a screenshot. You can also email it to me later.";
+    }
+    fieldsForPhoto();
+  }
+  if (typeof HTMLCanvasElement.prototype.toBlob === "function" && typeof URL.createObjectURL === "function") {
+    camera.addEventListener("change", pickPhoto);
+    library.addEventListener("change", pickPhoto);
+    remove.addEventListener("click", () => {
+      clearPhoto();
+      library.focus();
+    });
+    photoField.hidden = false;
+  }
+
   reviewButton.hidden = typeof review.showModal !== "function";
   reviewButton.addEventListener("click", () => {
-    if (!form.reportValidity()) return;
+    if (sending || reviewButton.disabled || !form.reportValidity()) return;
     const data = new FormData(form);
     const fields = document.getElementById("review-fields");
     fields.replaceChildren();
@@ -162,7 +270,18 @@
       if (data.get(axis)) line("Buildable " + axis, data.get(axis) + " ft");
     }
     line("Target unit count", data.get("target_units"));
-    line("Sketch or plan link", data.get("link"));
+    line("Link to a plan or sketch", data.get("link"));
+    if (photo) {
+      const label = document.createElement("dt");
+      label.textContent = "Sketch photo";
+      const image = document.createElement("img");
+      image.className = "review-photo";
+      image.alt = "Photo you’re sending with your request";
+      image.src = photoURL;
+      const value = document.createElement("dd");
+      value.append(image);
+      fields.append(label, value);
+    }
     if (data.get("walkthrough") === "yes") line("Optional service", "3D video walkthrough");
     review.showModal();
   });
@@ -171,25 +290,34 @@
     review.close();
     form.requestSubmit();
   });
-  const status = document.getElementById("submit-status");
-  const button = form.querySelector("button[type=submit]");
+  function resetSending() {
+    sending = false;
+    photoField.disabled = false;
+    form.removeAttribute("aria-busy");
+    fieldsForPhoto();
+  }
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (button.disabled) return;
-    button.disabled = true;
-    reviewButton.disabled = true;
-    status.textContent = "Sending your request…";
+    if (sending || button.disabled) return;
+    sending = true;
+    button.disabled = reviewButton.disabled = photoField.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    status.textContent = photo ? "Sending your request and photo…" : "Sending your request…";
     try {
+      const data = new FormData(form);
+      if (photo) data.append("sketch", photo, "sketch.jpg");
       const reply = await fetch(form.action, {
         method: "POST",
         headers: {Accept: "application/json"},
-        body: new URLSearchParams(new FormData(form))
+        body: photo ? data : new URLSearchParams(data)
       });
       if (reply.ok) {
-        const {reference, walkthrough, plan:houseKey, exterior} = await reply.json();
+        const {reference, walkthrough, sketch, plan:houseKey, exterior} = await reply.json();
         if (!/^VD-[0-9A-F]{16}$/.test(reference)) throw new Error("Missing confirmation");
         const receipt = new URL(form.dataset.receipt, location.origin);
         receipt.searchParams.set("ref", reference);
+        if (photo && sketch !== true) throw new Error("Missing photo confirmation");
+        if (sketch) receipt.searchParams.set("sketch", "yes");
         if (walkthrough) receipt.searchParams.set("walkthrough", "yes");
         if (houseKey && exterior) {
           receipt.searchParams.set("plan", houseKey);
@@ -202,8 +330,9 @@
     } catch {
       status.textContent = "I can’t confirm your request went through. Please try again or email me at the address below.";
     }
-    button.disabled = false;
-    reviewButton.disabled = false;
+    resetSending();
+    status.setAttribute("tabindex", "-1");
+    status.focus();
   });
 
   updatePreview();
@@ -217,7 +346,7 @@
   });
   window.addEventListener("pageshow", event => {
     if (event.persisted) {
-      button.disabled = reviewButton.disabled = false;
+      resetSending();
       status.textContent = "";
       updatePreview();
     }

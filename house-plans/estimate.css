@@ -160,7 +160,8 @@
 .estimate-field[hidden] { display: none; }
 .estimate-field label b { font-weight: inherit; }
 
-.estimate-layout [hidden] { display: none; }
+/* ID-based layouts must respect explicit hidden state. */
+.estimate-layout [hidden] { display: none !important; }
 .estimate-intro h1 { font-size: clamp(2.55rem, 4.2vw, 4rem); line-height: 1.04; max-width: none; }
 .estimate-form { gap: 17px; background: #fff; padding: clamp(20px, 2.55vw, 36px); }
 .estimate-form select {
@@ -246,3 +247,31 @@
   .estimate-submit { gap: 0 16px; }
   #front-picks { grid-template-columns: 1fr; }
 }
+
+/* Keep the camera and the photo library separate on touch devices. */
+.sketch-field { min-width: 0; min-inline-size: 0; border: 0; margin: 0; padding: 0; }
+.sketch-field legend { padding: 0; margin-bottom: 5px; }
+.sketch-pickers { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+.estimate-form .sketch-pick {
+  position: relative; display: inline-flex; justify-content: center; align-items: center;
+  gap: 7px; min-height: 46px; border: 1px solid #7b9084; color: var(--green);
+  background: white; border-radius: 3px; padding: 10px 14px; font-size: .9rem;
+  line-height: 1.25; cursor: pointer; overflow: hidden;
+}
+.estimate-form .sketch-pick svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.estimate-form .sketch-pick:hover { background: #f2f5ef; }
+.estimate-form .sketch-pick:focus-within { outline: 3px solid #aa6932; outline-offset: 3px; }
+.estimate-form .sketch-pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; cursor: pointer; }
+.estimate-form .sketch-camera { display: none; }
+@media (any-pointer:coarse), (max-width: 720px) {
+  .estimate-form .sketch-camera { display: inline-flex; }
+  .estimate-form .sketch-pick { flex: 1 1 8.5rem; padding-inline: 6px; }
+}
+@media (max-width: 374px) { .estimate-form .sketch-pick { flex-basis: 100%; } }
+#photo-preview { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 15px; margin-top: 12px; }
+#photo-preview img, #request-review .review-photo { display: block; background: white; width: auto; max-width: 100%; max-height: 220px; object-fit: contain; border: 1px solid var(--line); border-radius: 3px; }
+#photo-preview .review-link { margin: 0; min-height: 44px; }
+#photo-status:not(:empty) { margin-top: 8px; }
+#photo-status[data-error] { color: #863817; }
+#sketch-field:disabled { opacity: .65; }
+#lot-details summary { cursor: pointer; }

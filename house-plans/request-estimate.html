@@ -8,9 +8,9 @@
   <meta name="description" content="Tell me where you’re building and what you need drawn. I give free estimates for residential drafting nationwide and reply by email within 1–2 business days.">
   <link rel="icon" href="/house-plans/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/house-plans/site.css">
-  <link rel="stylesheet" href="/house-plans/estimate.css?v=3">
+  <link rel="stylesheet" href="/house-plans/estimate.css?v=4">
   <script src="/house-plans/estimate-options.js?v=1" defer></script>
-  <script src="/house-plans/estimate.js?v=3" defer></script>
+  <script src="/house-plans/estimate.js?v=4" defer></script>
 <!-- collection metadata -->
 <link rel="canonical" href="https://virginiadrafting.com/house-plans/request-estimate.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,9 @@
 <meta property="og:image:width" content="3440">
 <meta property="og:image:height" content="1986">
 <!-- end collection metadata -->
-<style>.artifact img{display:block;width:100%;height:auto;object-fit:contain;background:white}.artifact{margin:0;border:1px solid #c7cec9;background:white}.artifact figcaption{padding:1rem 1.2rem}.artifact p{font-size:1rem;line-height:1.6;margin:.5rem 0;color:#4b5b53}.artifact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:2rem 0}.artifact-note{font-size:1rem;line-height:1.6;max-width:72ch}.artifact-hero{margin:2rem 0}.artifact-hero img{max-height:600px}.concept-notice{font-size:1rem;line-height:1.6;padding:1rem;border-left:3px solid #254b3c;background:white;margin:1rem 0}.hero-image img{background:white}.hero-image{background:white}@media(max-width:700px){.artifact-grid{grid-template-columns:1fr}}</style></head>
+<style>.artifact img{display:block;width:100%;height:auto;object-fit:contain;background:white}.artifact{margin:0;border:1px solid #c7cec9;background:white}.artifact figcaption{padding:1rem 1.2rem}.artifact p{font-size:1rem;line-height:1.6;margin:.5rem 0;color:#4b5b53}.artifact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:2rem 0}.artifact-note{font-size:1rem;line-height:1.6;max-width:72ch}.artifact-hero{margin:2rem 0}.artifact-hero img{max-height:600px}.concept-notice{font-size:1rem;line-height:1.6;padding:1rem;border-left:3px solid #254b3c;background:white;margin:1rem 0}.hero-image img{background:white}.hero-image{background:white}@media(max-width:700px){.artifact-grid{grid-template-columns:1fr}}</style><link rel="stylesheet" href="/house-plans/mobile-nav.css?v=1">
+<script src="/house-plans/mobile-nav.js?v=1" defer></script>
+</head>
 <body>
   <a class="skip" href="#main">Skip to estimate request</a>
   <header class="mast">
@@ -43,7 +45,7 @@
     <div class="estimate-intro">
       <p class="kicker">Residential drafting</p>
       <h1 data-townhome-copy="Request a townhome fit study">Request a free estimate</h1>
-      <p class="estimate-lede" data-townhome-copy="Send me the address or a link to the lot. I’ll reply within 1–2 business days. The estimate is free.">Tell me a little about what you’re building. I work with homeowners and builders nationwide. I’ll reply by email within 1–2 business days.</p>
+      <p class="estimate-lede" data-townhome-copy="Send me the address or a link to the lot. I’ll reply within 1–2 business days. The estimate is free.">You don’t need a finished plan. Tell me what you have in mind and I’ll email you back within 1–2 business days.</p>
     </div>
     <section id="selected-house" aria-label="Your house plan" hidden>
       <div class="house-summary">
@@ -86,22 +88,45 @@
       </div>
       <div class="estimate-field">
         <label for="message"><b data-townhome-copy="Street address or parcel link">What do you need drawn?</b> <span>(required)</span></label>
-        <p id="message-hint" class="estimate-hint">Where’s the job? If you’ve already got a plan, tell me what you’d change and when you need the drawings.</p>
+        <p id="message-hint" class="estimate-hint">Where are you building? A short list of rooms and a rough idea of the size are enough to get started.</p>
         <textarea id="message" name="message" required rows="4" maxlength="3000" aria-describedby="message-hint"></textarea>
       </div>
       <div class="estimate-field">
         <label for="email">Email address <span>(required)</span></label>
-        <input type="email" id="email" name="email" required autocomplete="email" maxlength="254">
+        <input type="email" id="email" name="email" required autocomplete="email" maxlength="254" aria-describedby="send-help">
+        <p class="estimate-hint" id="send-help">I’ll use this address to reply about your project.</p>
       </div>
       <div class="estimate-field" id="townhome-target" hidden>
         <label for="target-units">Target unit count <span>(optional)</span></label>
         <input type="number" id="target-units" name="target_units" min="1" step="1" inputmode="numeric" disabled>
       </div>
+      <fieldset class="sketch-field" id="sketch-field" hidden>
+        <legend>Photo of your sketch <span>(optional)</span></legend>
+        <p class="estimate-hint" id="photo-hint">A rough sketch is fine. You can add one photo up to 25 MB.</p>
+        <div class="sketch-pickers">
+          <label class="sketch-pick sketch-camera">
+            <input id="photo-camera" type="file" accept="image/*" capture="environment" aria-describedby="photo-hint photo-status">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h4l2-3h6l2 3h4a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 19V8A1.5 1.5 0 0 1 3 6.5Z"/><circle cx="12" cy="13" r="4"/></svg>
+            Take a photo
+          </label>
+          <label class="sketch-pick">
+            <input id="photo-library" type="file" accept="image/*" aria-describedby="photo-hint photo-status">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 5 5"/></svg>
+            Choose a photo
+          </label>
+        </div>
+        <div id="photo-preview" hidden>
+          <img id="photo-image" alt="Preview of the sketch you’re sending">
+          <button type="button" class="review-link" id="photo-remove">Remove photo</button>
+        </div>
+        <p class="estimate-hint" id="photo-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </fieldset>
+      <noscript><p class="estimate-hint">To send a photo, turn on JavaScript or email it to me at <a href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a>.</p></noscript>
       <details class="estimate-more" id="lot-details">
-        <summary>Lot dimensions or a sketch <span>(optional)</span></summary>
+        <summary>Lot dimensions or a plan link <span>(optional)</span></summary>
         <fieldset class="estimate-dims">
           <legend>Buildable area</legend>
-          <p id="dimension-hint" class="estimate-hint">Enter the space you have left after setbacks and easements.</p>
+          <p id="dimension-hint" class="estimate-hint">Enter just the space you can build on. If you’re unsure, you can leave both boxes blank.</p>
           <div class="estimate-pair">
             <div class="estimate-dimension">
               <label for="width">Width</label>
@@ -114,8 +139,8 @@
           </div>
         </fieldset>
         <div class="estimate-field">
-          <label for="link"><b data-townhome-copy="Survey, plat or sketch link">Sketch or plan link</b> <span>(optional)</span></label>
-          <p id="link-hint" class="estimate-hint">Paste a link I can open. If it’s easier, you can send me a photo or PDF when I email you back.</p>
+          <label for="link"><b data-townhome-copy="Survey, plat or sketch link">Link to a plan or sketch</b> <span>(optional)</span></label>
+          <p id="link-hint" class="estimate-hint">You can share a PDF or folder here. Make sure I can open the link.</p>
           <input type="url" id="link" name="link" inputmode="url" pattern="https?://.+" aria-describedby="link-hint" maxlength="2048">
         </div>
       </details>
@@ -130,9 +155,8 @@
         <label for="website">Leave this blank</label>
         <input type="text" id="website" name="website" autocomplete="off" tabindex="-1">
       </div>
-      <p class="estimate-hint" id="send-help">I’ll use this address to reply about your project.</p>
       <div class="estimate-submit">
-        <button class="studio-action" type="submit" aria-describedby="send-help" data-townhome-copy="Request a fit study quote">Send estimate request</button>
+        <button class="studio-action" type="submit" data-townhome-copy="Request a fit study quote">Send estimate request</button>
         <button id="review" type="button" class="review-link" hidden>Review first</button>
       </div>
       <p id="submit-status" class="estimate-hint" role="status"></p>

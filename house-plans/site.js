@@ -111,10 +111,12 @@ function axisFit(available, required, axis) {
 function checkEnvelope() {
   const width = fitWidth.valueAsNumber;
   const depth = fitDepth.valueAsNumber;
-  const valid = Number.isFinite(width) && Number.isFinite(depth) && width > 0 && depth > 0;
+  const valid = [width, depth].every(value => Number.isFinite(value) && value >= 0.01 && value <= 100000);
   const fits = valid && width >= plan.width && depth >= plan.depth;
-  const heading = !valid ? 'Enter both dimensions' : fits ? 'The footprint fits' : 'The footprint is too big for this space';
-  const detail = valid ? axisFit(width, plan.width, 'width') + ' ' + axisFit(depth, plan.depth, 'depth') : 'Enter the width and depth in feet. You can use decimals.';
+  const invalid = [fitWidth, fitDepth].some(input => !input.validity.valid);
+  const heading = !valid ? (invalid ? 'Check your measurements' : 'Enter your available width and depth') :
+    fits ? 'The house fits within those dimensions' : 'The house needs more room';
+  const detail = valid ? axisFit(width, plan.width, 'width') + ' ' + axisFit(depth, plan.depth, 'depth') : invalid ? 'Use positive measurements in feet.' : 'I’ll compare the size of the house with the space you have.';
   fitResult.dataset.status = valid && !fits ? 'short' : 'neutral';
   fitResult.querySelector('strong').textContent = heading;
   fitResult.querySelector('span').textContent = detail;
@@ -129,11 +131,10 @@ function checkEnvelope() {
 }
 if (fitWidth && fitDepth) {
   const search = new URLSearchParams(location.search);
-  const hasEnvelope = search.has('width') || search.has('depth');
   for (const [key, input] of [['width',fitWidth], ['depth',fitDepth]]) {
     const value = Number(search.get(key));
-    if (hasEnvelope) input.value = Number.isFinite(value) && value > 0 ? value : '';
-    if (search.has(key)) entered.add(key);
+    input.value = Number.isFinite(value) && value >= 0.01 && value <= 100000 ? String(value) : '';
+    if (input.value) entered.add(key);
     input.addEventListener('input', () => {
       entered.add(key);
       checkEnvelope();

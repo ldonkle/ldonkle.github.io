@@ -47,7 +47,7 @@ function bindFitChecker(form) {
     const applied = [];
     for (const [axis, setbacks] of [['width',['left','right']],['depth',['front','rear']]]) {
       const value = Number(search.get(axis));
-      if (Number.isFinite(value) && value > 0) {
+      if (Number.isFinite(value) && value >= 0.01 && value <= 100000) {
         form.elements[axis].value = value;
         setbacks.forEach(side => { form.elements[side].value = 0; });
         applied.push(axis);
@@ -56,7 +56,7 @@ function bindFitChecker(form) {
     }
     if (applied.length) {
       document.querySelector('.check .section-head p').textContent =
-        'I’ve carried over the buildable ' + applied.join(' and ') + ' you entered. Those measurements already account for setbacks, so I’ve left the matching setbacks at zero. Check the other numbers against your plat.';
+        'I’ve carried over the buildable ' + applied.join(' and ') + ' you entered. Those measurements already account for setbacks, so I’ve left the matching setbacks at zero. Fill in the remaining measurements from your property map.';
     }
   }
   function update(event) {
@@ -68,6 +68,8 @@ function bindFitChecker(form) {
     const option = form.elements.footprint.selectedOptions[0];
     const plan = { width: Number(option.dataset.width), depth: Number(option.dataset.depth) };
     const result = form.checkValidity() ? calculateEnvelope(lot, plan) : null;
+    drawing.toggleAttribute('hidden', !result);
+    document.querySelector('.fit-output .legend').hidden = !result;
     drawEnvelope(drawing, lot, plan, result);
     const inquiry = new URL('/house-plans/request-estimate.html', location.origin);
     const key = option.dataset.inquiry;
@@ -87,7 +89,7 @@ function bindFitChecker(form) {
       }
     }
     fitLink.href = inquiry.href;
-    // Carry the visitor's buildable dimensions, never the calculator's sample lot.
+    // Do not send incomplete measurements as a calculated fit.
     for (const link of customLinks) {
       if (link === fitLink) continue;
       const request = new URL(link.href);
@@ -100,7 +102,7 @@ function bindFitChecker(form) {
     }
     if (!result || result.empty) {
       resultText.textContent = result ? 'There’s no room left after those setbacks.' : 'Enter your lot dimensions and setbacks.';
-      details.textContent = result ? 'Check the dimensions against your plat.' : 'Use feet for all six measurements.';
+      details.textContent = result ? 'Check the measurements on your property map.' : 'Use feet for all six measurements. If a setback doesn’t apply, enter 0.';
       return;
     }
     resultText.textContent = 'Space after setbacks: ' + ft(result.width) + ' wide × ' + ft(result.depth) + ' deep.';
