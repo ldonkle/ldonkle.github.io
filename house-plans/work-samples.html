@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Work samples | Virginia Drafting &amp; Detailing</title>
-<meta name="description" content="Six residential drafting samples from six homes, including a kitchen plan excerpt, front elevations and cornice details by Luke Donkle.">
+<meta name="description" content="Watch a furnished 3D walkthrough and explore nine drawings from different homes, including a dimensioned floor plan, exterior elevations and roof details.">
 <link rel="icon" href="/house-plans/mark.svg" type="image/svg+xml">
 <link rel="canonical" href="https://virginiadrafting.com/house-plans/work-samples.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Virginia Drafting &amp; Detailing">
 <meta property="og:url" content="https://virginiadrafting.com/house-plans/work-samples.html">
 <meta property="og:title" content="Work samples | Virginia Drafting &amp; Detailing">
-<meta property="og:description" content="Six residential drafting samples from six homes, including a kitchen plan excerpt, front elevations and cornice details by Luke Donkle.">
+<meta property="og:description" content="Watch a furnished 3D walkthrough and explore nine drawings from different homes, including a dimensioned floor plan, exterior elevations and roof details.">
 <meta property="og:image" content="https://virginiadrafting.com/house-plans/work-samples-porch.jpg">
 <meta property="og:image:alt" content="Gabled farmhouse porch in a Revit perspective by Luke Donkle.">
 <meta property="og:image:width" content="2360">
@@ -50,7 +50,16 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
 .study .inspect svg{height:16px;width:16px}
 .study .drawing{grid-area:art;min-width:0}
 .study:nth-child(n) .drawing{aspect-ratio:1.65}
-#kitchen .drawing{aspect-ratio:1.42}
+/* Give the portrait plan enough height to display the perimeter dimensions. */
+#floor-plan .drawing{aspect-ratio: .88;padding:clamp(8px,1.05vw,17px)}
+@media(min-width:781px){
+ #floor-plan{grid-template-columns:minmax(0,1.48fr) minmax(285px,1fr);padding-block:clamp(32px,4vw,70px)}
+ #floor-plan .drawing{max-width:clamp(492px,70vh,784px);justify-self:center}
+ #floor-plan .words h2{max-width:12ch;text-wrap:balance}
+}
+@media(min-width:781px) and (max-width:920px){#floor-plan{grid-template-columns:minmax(0,1.48fr) minmax(265px,1fr)}}
+@media(max-width:780px){#floor-plan .drawing{max-width:565px;justify-self:center}}
+@media(max-width:365px){#viewer-name{font-size:17px}}
 #detail .drawing{aspect-ratio:1.97}
 #gable .drawing,#breezeway .drawing{aspect-ratio:2.29}
 .ask-contact{color:#254738;text-underline-offset:.18em;font-weight:550}
@@ -69,6 +78,60 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
 }
 @media(max-width:440px){.study .inspect{justify-self:stretch}.dlgfoot #caption{font-size:.81rem}}
 
+#walkthrough{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.88fr) minmax(300px,1fr);column-gap:clamp(26px,3.8vw,68px);align-items:center;row-gap:12px;padding-top:clamp(24px,2.6vw,42px);scroll-margin-top:4px}
+.tour-media{position:relative;background:#22382e;aspect-ratio:16/9;overflow:hidden;isolation:isolate}
+.tour-media video{display:block;width:100%;height:100%;object-fit:contain}
+.tour [hidden]{display:none!important}
+#tour-play{position:absolute;display:grid;inset:0;width:100%;height:100%;padding:0;place-items:center;background:rgba(19,32,25,.045);border:0;cursor:pointer}
+#tour-play:focus-visible{outline:3px solid var(--green);outline-offset:-4px}
+#tour-play svg{width:clamp(58px,5.8vw,86px);height:auto;filter:drop-shadow(0 3px 14px #0b140f45);transition:transform .16s ease}
+#tour-play circle{fill:rgba(24,57,47,.94);stroke:rgba(253,252,247,.91);stroke-width:1.6}
+#tour-play path{stroke:none;fill:#fff}
+#tour-play:hover svg,#tour-play:focus-visible svg{transform:scale(1.065)}
+.tour-copy h2,.drawing-intro h2{font:normal clamp(32px,3vw,51px)/1.08 var(--ser);letter-spacing:-.048em;margin:11px 0 14px}
+.tour-copy p,.drawing-intro p{font-size:1rem;line-height:1.58;color:#45574f;max-width:42ch}
+.tour .order{font-size:.79rem}
+#tour-chapters{display:flex;align-items:stretch;gap:0;margin:clamp(14px,1.55vw,25px) 0;max-width:390px}
+#tour-chapters button{display:block;border:0;border-left:1px solid #bac7bb;border-radius:0;color:var(--green);font:550 clamp(.81rem,1.03vw,.96rem)/1.35 Inter,Arial,sans-serif;text-align:left;cursor:pointer;background:transparent;min-height:48px;padding:3px clamp(10px,1.4vw,25px);white-space:nowrap}
+#tour-chapters button:first-child{padding-left:0;border-left:none}
+#tour-chapters button:last-child{padding-right:0}
+#tour-chapters span{display:block;font-size:.76rem;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;margin-bottom:4px}
+#tour-chapters button:hover,#tour-chapters button[aria-current]{text-decoration:underline;text-underline-offset:4px}
+#tour-chapters button[aria-current] span{color:#255f42;font-weight:700}
+.tour-ask{display:inline-flex;align-items:center;gap:9px;font-weight:560;font-size:.94rem;min-height:35px;text-underline-offset:4px;text-decoration-color:#7c9586}
+.tour-ask:hover{text-decoration-color:currentColor}
+.tour-ask svg{width:15px;height:15px}
+.tour-note,#tour-fallback{font-size:.85rem;color:var(--muted);grid-column:1;line-height:1.45}
+.drawing-intro{display:flex;align-items:baseline;gap:16px clamp(24px,3vw,55px);padding:clamp(26px,3.6vw,64px) 0 clamp(17px,1.6vw,27px)}
+.drawing-intro h2{margin:0;font-size:clamp(29px,2.65vw,42px)}
+.drawing-intro p{max-width:unset;font-size: .95rem}
+#left-elevation .drawing,#rear-elevation .drawing{aspect-ratio:2.55}
+#right-elevation .drawing{aspect-ratio:2.07}
+#directory .jump{font-size:clamp(13px,1vw,15px);gap:8px}
+@media(max-width:1279px){#directory{display:none}.select{display:flex;border-block:1px solid var(--rule)}}
+@media(max-width:970px){.drawing-intro{display:grid;gap:9px}.tour-copy p{font-size:.945rem}#walkthrough{column-gap:23px;grid-template-columns:minmax(0,1.72fr) minmax(270px,1fr)}.tour-note{grid-column:1/-1}#tour-chapters button{padding-inline:10px}}
+@media(max-width:780px){
+ #walkthrough{display:grid;grid-template-columns:minmax(0,1fr);row-gap:13px;padding-top:21px}
+ .tour-copy{display:contents}
+ .tour-copy .order{grid-row:1}.tour-copy h2{grid-row:2;margin:0}
+ .tour-media{grid-row:3}.tour-copy p{grid-row:5;max-width:62ch;font-size:1rem}
+ #tour-chapters{grid-row:4;margin:0;gap:0;justify-content:space-between;width:100%}
+ #tour-chapters button{font-size:.9rem;flex-grow:1;text-align:center}
+ #tour-chapters button:first-child{text-align:left}
+ #tour-chapters button:last-child{text-align:right}
+ .tour-ask{grid-row:6;margin-top:-3px;min-height:40px;justify-self:start}
+ .tour-note{grid-row:7;font-size:.815rem}
+ .drawing-intro{padding-top:29px}
+ #left-elevation .drawing,#rear-elevation .drawing{aspect-ratio:2.39}
+}
+@media(max-width:375px){#tour-chapters button{font-size:.81rem;padding-inline:7px}}
+@media(max-width:350px){.top h1{font-size:27px}.top .book{gap:5px;font-size:11.5px}.mast{height:58px}}
+@media(max-width:970px) and (min-width:781px){#tour-chapters button{padding-inline:8px}.tour-copy{min-width:0}}
+@media(max-width:920px){.tools #scale{min-width:58px}.tools #close{margin-left:7px}}
+@media(max-width:535px){.tools #scale{min-width:70px}.tools button,.move{min-height:42px;min-width:42px}}
+@media(max-width:365px){.viewtitle span{font-size:12px}.dlgfoot{gap:8px}}
+@media(prefers-reduced-motion:reduce){#tour-play svg{transition:none}}
+
 </style></head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -82,22 +145,104 @@ dialog{background:#fff;color:var(--ink);border:0;width:100%;height:100%;height:1
 <header><div class="wrap mast"><a class="brand" href="https://virginiadrafting.com/" aria-label="Virginia Drafting and Detailing home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 50"><title>Virginia Drafting &amp; Detailing</title><g fill="none" stroke="#22463b" stroke-width="2.65" stroke-linecap="square"><path d="M3 26 27.5 5 52 26M10 25v18h10V25l7.5-6.5 8 6.5v18h10V25M19 43h18"/></g></svg>
 <span><b>Virginia</b><small>Drafting &amp; Detailing</small></span></a>
 <nav class="nav" aria-label="Main navigation"><a href="https://virginiadrafting.com/house-plans/#house-plans">House plans</a><a href="https://virginiadrafting.com/house-plans/builder-drafting-services.html">Drafting services</a><a href="#main" aria-current="page">Work samples</a><a class="action" href="/house-plans/request-estimate.html?plan=drafting-work-samples">Request an estimate <svg aria-hidden="true"><use href="#out"/></svg></a></nav></div></header>
-<main id="main" class="wrap"><div class="top"><div class="heading"><h1>Work samples</h1><p class="by">Residential drafting<br>by <strong>Luke Donkle</strong></p></div><a class="book" id="book" download="Project-Work-Samples.pdf" href="/house-plans/Project-Work-Samples.pdf?v=168afed8b709"><svg aria-hidden="true"><use href="#save"/></svg><span>Download <span class="long">sample </span>PDF</span></a></div>
+<main id="main" class="wrap"><div class="top"><div class="heading"><h1>Work samples</h1><p class="by">Residential drafting<br>by <strong>Luke Donkle</strong></p></div><a class="book" id="book" download="Project-Work-Samples.pdf" href="/house-plans/Project-Work-Samples.pdf?v=2d42ebc212b7"><svg aria-hidden="true"><use href="#save"/></svg><span>Download <span class="long">sample </span>PDF</span></a></div>
+<section id="walkthrough" aria-labelledby="tour-title" class="tour">
+ <div class="tour-media">
+  <video id="tour-video" width="1920" height="1080" poster="/house-plans/work-samples-tour-poster.jpg?v=ea0906ead49d" preload="none" muted playsinline controls aria-label="Walkthrough of a furnished home" aria-describedby="tour-description tour-action">
+   <source src="/house-plans/work-samples-tour.mp4?v=0170ae2adc2c" type="video/mp4">
+  </video>
+  <button id="tour-play" type="button" aria-label="Play the 25-second walkthrough" aria-controls="tour-video" hidden>
+   <svg aria-hidden="true" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34"/><path d="M29 22 51 36 29 50Z"/></svg>
+  </button>
+ </div>
+ <div class="tour-copy">
+  <div class="order">Video &nbsp; / &nbsp; 25 seconds</div>
+  <h2 id="tour-title">3D walkthrough</h2>
+  <p>I can include a video walkthrough with your house plans. In this home, check the view from the foyer, the space around the kitchen island and how a table for eight fits in the dining area.</p>
+  <div id="tour-chapters" role="group" aria-label="Play from a room" hidden>
+   <button type="button" data-cue="0" aria-controls="tour-video"><span>0:00</span>Great room</button>
+   <button type="button" data-cue="8" aria-controls="tour-video"><span>0:08</span>Kitchen</button>
+   <button type="button" data-cue="18" aria-controls="tour-video"><span>0:18</span>Dining area</button>
+  </div>
+  <a class="tour-ask" href="mailto:virginiadrafting@gmail.com?subject=Walkthrough%20estimate">Ask about a walkthrough <svg aria-hidden="true"><use href="#out"/></svg></a>
+ </div>
+ <p id="tour-description" class="tour-note">Silent walkthrough. Furniture and finishes are illustrative.</p>
+ <p id="tour-action" hidden>The view moves from the foyer toward a fireplace flanked by two windows. A sofa and two armchairs face a round coffee table. From the other side of the room, three stools sit under a green kitchen island with two pendant lights. Beyond the island, the camera passes through a wide opening to a dining table set for eight beside two pairs of windows.</p>
+ <p id="tour-fallback" hidden>Having trouble playing the video? <a download="Walkthrough.mp4" href="#">Download the MP4</a>.</p>
+</section>
+<div class="drawing-intro"><h2>Drawing samples</h2><p>The video and all nine drawings show different homes. Select a drawing to enlarge it.</p></div>
+
 <nav id="directory" aria-label="Drawing samples"></nav>
-<label class="select"><select id="jump" aria-label="Jump to a sample"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></label>
+<label class="select"><select id="jump" aria-label="Jump to a sample"><option value="gallery">Choose a drawing</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></label>
 <div id="gallery"></div><noscript><p>Open the sample PDF above to view selected drawings from separate homes.</p></noscript>
 <div class="bottom"><div><h2>Have a project in mind?</h2><p>Send your sketches or markups for an estimate. Looking for a particular type of drawing? <a class="ask-contact" href="mailto:virginiadrafting@gmail.com?subject=Drawing%20sample%20request">Ask me for a sample.</a></p></div>
 <a class="action" href="/house-plans/request-estimate.html?plan=drafting-work-samples">Request an estimate <svg aria-hidden="true"><use href="#out"/></svg></a></div></main>
-<footer><div class="wrap footer"><p>Drafting by Luke Donkle · Virginia Drafting &amp; Detailing LLC<br>Client designs shown as portfolio excerpts. Drawings are not to scale.</p><a href="#top" class="toplink">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+<footer><div class="wrap footer"><p>Drafting by Luke Donkle · Virginia Drafting &amp; Detailing LLC<br>Client designs shown as work samples. Drawings are not to scale.</p><a href="#top" class="toplink">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></div></footer>
 <dialog id="viewer" aria-labelledby="viewer-name" aria-describedby="caption">
 <div class="viewbar"><div class="viewtitle"><b id="viewer-name"></b><span id="subject"></span></div>
 <div class="tools"><button id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button id="scale" title="Fit drawing to screen" aria-label="Fit drawing to screen">100%</button><button id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button id="close" aria-label="Close drawing"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div></div>
 <div id="pane" tabindex="0" role="region" aria-label="Enlarged drawing. Click to zoom. Drag to pan."><div id="plane"></div></div>
 <div class="dlgfoot"><span id="caption" aria-live="polite"></span><span class="pos" id="count"></span><div class="switcher"><button class="move" id="back" aria-label="Previous drawing"><svg><use href="#prev"/></svg></button><button class="move" id="forward" aria-label="Next drawing"><svg><use href="#next"/></svg></button></div></div></dialog>
 <script>
-const samples=[{"slug":"perspective","image":"porch","title":"Porch perspective","kind":"Revit model","copy":"The view from the corner shows the depth of the porch and how the columns frame the front steps.","desc":"A low standing seam roof runs beneath a taller gable."},{"slug":"kitchen","image":"kitchen","title":"Kitchen plan","kind":"Floor plan excerpt","copy":"The kitchen opens to the great room. A long island provides seating between the sink and the fireplace, with a breakfast nook by the windows.","desc":"Kitchen and great room with two islands, exposed beams and a built-in bench."},{"slug":"elevation","image":"cottagefront","title":"Stone porch","kind":"Annotated elevation","copy":"Notes call out the cedar trim, arch profiles and stone base. Roof pitches and height markers show how the gables line up.","desc":"Front elevation with material notes and roof pitches."},{"slug":"detail","image":"cornices","title":"Cornice sections","kind":"Construction detail","copy":"Two sections show how the fascia, soffit and siding meet at the roof edge. The trim sizes and overhangs are called out at the point of installation.","desc":"Two roof edges with different overhangs and trim profiles."},{"slug":"gable","image":"gable","title":"Gabled front","kind":"Presentation elevation","copy":"Three dormers sit above the porch. The change from lap siding to board and batten sets the taller gable apart.","desc":"A two-story home with a stone base, three dormers and contrasting siding."},{"slug":"breezeway","image":"approach","title":"Covered drive","kind":"Revit model","copy":"A breezeway links the carport to the side entry. Its low roof fits beneath the eaves of both buildings.","desc":"A gabled carport and a covered walk leading to the side door."}];
-const sources={"porch":[2360,1458,"/house-plans/work-samples-porch.jpg?v=791130918108"],"kitchen":[2330,1646,"/house-plans/work-samples-kitchen.jpg?v=d75185bb4164"],"cottagefront":[3440,1986,"/house-plans/work-samples-cottagefront.jpg?v=8a572a6706f5"],"cornices":[3149,1565,"/house-plans/work-samples-cornices.jpg?v=7a7250086bf4"],"gable":[3399,1259,"/house-plans/work-samples-gable.jpg?v=d5f25527a496"],"approach":[1515,598,"/house-plans/work-samples-approach.jpg?v=1cf51dfc498b"]};
+const samples=[{"slug":"perspective","image":"porch","title":"Porch perspective","kind":"Revit model","copy":"The view from the corner shows the depth of the porch and how the columns frame the front steps.","desc":"A low standing seam roof runs beneath a taller gable.","nav":"Perspective"},{"slug":"floor-plan","image":"first-floor","title":"Dimensioned floor plan","kind":"First floor","copy":"A 16-foot sliding door connects the great room to the covered rear porch. Enlarge the plan to read wall dimensions, window sizes and ceiling heights.","desc":"First floor with wall dimensions, window sizes and ceiling heights.","nav":"Floor plan"},{"slug":"elevation","image":"cottagefront","title":"Stone porch","kind":"Annotated elevation","copy":"Notes call out the cedar trim, arch profiles and stone base. Roof pitches and height markers show how the gables line up.","desc":"Front elevation with material notes and roof pitches.","nav":"Stone porch"},{"slug":"detail","image":"cornices","title":"Cornice sections","kind":"Construction detail","copy":"Two sections show how the fascia, soffit and siding meet at the roof edge. The trim sizes and overhangs are called out at the point of installation.","desc":"Two roof edges with different overhangs and trim profiles.","nav":"Cornices"},{"slug":"gable","image":"gable","title":"Gabled front","kind":"Presentation elevation","copy":"Three dormers sit above the porch. The change from lap siding to board and batten sets the taller gable apart.","desc":"A two-story home with a stone base, three dormers and contrasting siding.","nav":"Gabled front"},{"slug":"breezeway","image":"approach","title":"Covered drive","kind":"Revit model","copy":"A breezeway links the carport to the side entry. Its low roof fits beneath the eaves of both buildings.","desc":"A gabled carport and a covered walk leading to the side door.","nav":"Covered drive"},{"slug":"left-elevation","image":"left-elevation","title":"Left elevation","kind":"Side-entry garage","copy":"The garage doors face the side yard. Dashed lines mark both floor levels and the wall plate heights beneath the gable.","desc":"Left elevation with horizontal siding, two upper windows and a side-entry garage.","nav":"Left side"},{"slug":"right-elevation","image":"right-elevation","title":"Right elevation","kind":"Intersecting gables","copy":"Two gables overlap above the brick foundation. The drawing calls out an 8-in-12 pitch for the gables and a 4-in-12 pitch for the metal porch roof.","desc":"Right elevation with board and batten siding, intersecting gables and a crawl space opening.","nav":"Right side"},{"slug":"rear-elevation","image":"rear-elevation","title":"Rear elevation","kind":"Screened porch","copy":"The chimney rises through the screened porch roof. Steps lead up to the covered walk between the house and the garage.","desc":"Rear elevation with a screened porch, masonry chimney, covered walk and steps.","nav":"Rear"}];
+const sources={"porch":[2360,1458,"/house-plans/work-samples-porch.jpg?v=791130918108"],"first-floor":[4080,4655,"/house-plans/work-samples-first-floor.jpg?v=913608af2354"],"cottagefront":[3440,1986,"/house-plans/work-samples-cottagefront.jpg?v=8a572a6706f5"],"cornices":[3149,1565,"/house-plans/work-samples-cornices.jpg?v=7a7250086bf4"],"gable":[3399,1259,"/house-plans/work-samples-gable.jpg?v=d5f25527a496"],"approach":[1515,598,"/house-plans/work-samples-approach.jpg?v=1cf51dfc498b"],"left-elevation":[3680,1312,"/house-plans/work-samples-left-elevation.jpg?v=1c824d54855c"],"right-elevation":[3679,1622,"/house-plans/work-samples-right-elevation.jpg?v=86779cef24be"],"rear-elevation":[3679,1279,"/house-plans/work-samples-rear-elevation.jpg?v=ae21d2f424a0"]};
 'use strict';
+// Leave the browser's built-in player available if scripting is disabled.
+const video = document.getElementById('tour-video');
+const startTour = document.getElementById('tour-play');
+const chapters = document.getElementById('tour-chapters');
+const roomButtons = Array.from(chapters.querySelectorAll('button'));
+const fallback = document.getElementById('tour-fallback');
+const stream = video.querySelector('source');
+let requestedTime=null;
+video.addEventListener('loadedmetadata',()=>{
+ if(requestedTime!==null&&Math.abs(video.currentTime-requestedTime)>.5)video.currentTime=requestedTime;
+ requestedTime=null;
+});
+function videoError(){
+ video.controls=true;
+ startTour.hidden=true;
+ chapters.hidden=true;
+ fallback.querySelector('a').href=stream.src;
+ fallback.hidden=false;
+}
+function indicateRoom(){
+ const position=video.currentTime;
+ for(const [n,b] of roomButtons.entries()){
+  const stop=roomButtons[n+1];
+  if(!video.ended&&video.readyState>0&&position>=+b.dataset.cue&&(!stop||position<+stop.dataset.cue))b.setAttribute('aria-current','time');
+  else b.removeAttribute('aria-current');
+ }
+}
+function enterTour(second,fromOverlay){
+ const transfer=fromOverlay&&document.activeElement===startTour;
+ video.controls=true;
+ startTour.hidden=true;
+ if(second!==null){
+  requestedTime=video.readyState===0?second:null;
+  try{video.currentTime=second}catch{requestedTime=second}
+ }
+ const play=video.play();
+ if(transfer)video.focus({preventScroll:true});
+ if(play)play.catch(err=>{if(err.name!=='AbortError'&&err.name!=='NotAllowedError')videoError()});
+}
+stream.addEventListener('error',videoError);
+video.addEventListener('error',videoError);
+if(!video.canPlayType('video/mp4'))videoError();
+else{
+ video.controls=false;
+ startTour.hidden=false;
+ chapters.hidden=false;
+ startTour.addEventListener('click',()=>enterTour(0,true));
+ roomButtons.forEach(b=>b.addEventListener('click',()=>enterTour(+b.dataset.cue,false)));
+ video.addEventListener('timeupdate',indicateRoom);
+ video.addEventListener('play',()=>{video.controls=true;startTour.hidden=true;indicateRoom()});
+ video.addEventListener('ended',indicateRoom);
+ if('IntersectionObserver' in window)new IntersectionObserver(rows=>{
+  if(!rows[0].isIntersecting&&!video.paused&&!document.fullscreenElement&&!document.pictureInPictureElement)video.pause();
+ }).observe(video);
+}
+
 const one=id=>document.getElementById(id);
 const count=i=>String(i+1).padStart(2,'0');
 const items=[], dialog=one('viewer'), pane=one('pane'), plane=one('plane');
@@ -131,7 +276,8 @@ const fit=new ResizeObserver(rows=>rows.forEach(row=>refit(row.target)));
 for(const [i,p] of samples.entries()){
  const jump=document.createElement('a');
  jump.className='jump';jump.href='#'+p.slug;
- jump.innerHTML='<small>'+count(i)+'</small>'+p.title;
+ jump.innerHTML='<small>'+count(i)+'</small>'+p.nav;
+ jump.setAttribute('aria-label',count(i)+' '+p.title);
  one('directory').append(jump);
  one('jump').add(new Option(count(i)+'   '+p.title,p.slug));
  const sec=document.createElement('section'),name='headline-'+p.slug;
@@ -143,7 +289,15 @@ for(const [i,p] of samples.entries()){
  drawing.setAttribute('aria-label','Enlarge '+p.title);
  drawing.setAttribute('aria-haspopup','dialog');
  drawing.append(paper(p));
- const open=()=>{current=i;dialog.showModal();focusDrawing(0);one('close').focus({preventScroll:true})};
+ const open=event=>{
+  current=i;
+  video.pause();
+  dialog.showModal();
+  const point=p.slug==='floor-plan'?planFocus(event,drawing):elevationFocus(event,drawing,p.slug);
+  focusDrawing(0);
+  if(point)readDrawingAt(point);
+  one('close').focus({preventScroll:true});
+ };
  drawing.addEventListener('click',open);
  sec.querySelector('.inspect').addEventListener('click',open);
  items.push({sec,jump,p});
@@ -151,15 +305,16 @@ for(const [i,p] of samples.entries()){
  one('gallery').append(sec);
  fit.observe(drawing);
 }
+one('jump').addEventListener('blur',()=>requestAnimationFrame(follow));
 one('jump').onchange=e=>{location.hash=e.target.value;one(e.target.value).scrollIntoView()};
 let scheduled=false;
 function follow(){
- scheduled=false;let active=0;
+ scheduled=false;let active=-1;
  if(dialog.open)return;
  items.forEach((s,i)=>{if(s.sec.getBoundingClientRect().top<=window.innerHeight*.34)active=i});
  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-5)active=items.length-1;
  items.forEach((s,i)=>{if(i===active)s.jump.setAttribute('aria-current','location');else s.jump.removeAttribute('aria-current')});
- one('jump').selectedIndex=active;
+ if(document.activeElement!==one('jump'))one('jump').selectedIndex=active+1;
 }
 window.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(follow)}},{passive:true});follow();
 function focusDrawing(step){
@@ -173,6 +328,45 @@ function focusDrawing(step){
  setZoom(1);
 }
 
+// The portrait plan is already visible in full on the gallery page.
+// Start at a comfortable reading size, using the point the visitor picked.
+function planReadingZoom(){
+ const fit=Math.min(pane.clientWidth-34,(pane.clientHeight-34)*sources['first-floor'][0]/sources['first-floor'][1]);
+ return Math.min(8,Math.max(2,Math.max(1680,pane.clientWidth)/Math.max(1,fit)));
+}
+function planFocus(event,button){
+ const rect=button.querySelector('.paper').getBoundingClientRect();
+ if(event.detail&&event.currentTarget===button&&rect.width&&rect.height){
+  const x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
+  if(x>=0&&x<=1&&y>=0&&y<=1&&(x>.55||y>.33))return [x,y];
+ }
+ // Default to the sliding door between the great room and rear porch.
+ return [pane.clientWidth < 700 ? .336 : .416, .608];
+}
+const elevationCenters={
+ 'left-elevation':[.69,.55],
+ 'right-elevation':[.47,.53],
+ 'rear-elevation':[.716,.56]
+};
+function elevationFocus(event,button,slug){
+ if(!Object.hasOwn(elevationCenters,slug)||pane.clientWidth>780)return null;
+ const r=button.querySelector('.paper').getBoundingClientRect();
+ if(event.detail&&event.currentTarget===button&&r.width&&r.height){
+  const x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;
+  if(x>=0&&x<=1&&y>=0&&y<=1)return [x,y];
+ }
+ return elevationCenters[slug];
+}
+function readDrawingAt([x,y]){
+ const p=samples[current];
+ const desired=p.slug==='rear-elevation'?1040:1250;
+ const width=plane.firstElementChild.getBoundingClientRect().width;
+ setZoom(p.slug==='floor-plan'?planReadingZoom():Math.max(1.8,desired/Math.max(1,width)));
+ const rect=plane.firstElementChild.getBoundingClientRect(),frame=pane.getBoundingClientRect();
+ pane.scrollLeft+=rect.left-frame.left+x*rect.width-pane.clientWidth/2;
+ pane.scrollTop+=rect.top-frame.top+y*rect.height-pane.clientHeight/2;
+}
+
 function setZoom(z,x=pane.clientWidth/2,y=pane.clientHeight/2){
  if(!dialog.open)return;
  let paper=plane.firstElementChild;if(!paper)return;
@@ -184,7 +378,13 @@ function setZoom(z,x=pane.clientWidth/2,y=pane.clientHeight/2){
  pane.scrollLeft+=fresh.left+u*fresh.width-p.left-x;pane.scrollTop+=fresh.top+v*fresh.height-p.top-y;
  pane.classList.toggle('scaled',zoom>1);
  one('minus').disabled=zoom<=1;one('plus').disabled=zoom>=8;
- one('scale').textContent=Math.round(zoom*100)+'%';
+ const plan=samples[current].slug==='floor-plan',pct=Math.round(zoom*100)+'%';
+ one('scale').textContent=plan&&zoom>1?'Fit plan':pct;
+ if(plan)one('caption').textContent=zoom>1?pct+' · Drag to pan. Select Fit plan to see the whole floor.':'Select a room to read the dimensions.';
+ if(Object.hasOwn(elevationCenters,samples[current].slug)&&pane.clientWidth<=780){
+    one('scale').textContent=zoom>1?'Fit view':pct;
+    one('caption').textContent=zoom>1?pct+' · Drag to pan. Select Fit view to see the whole elevation.':'Select a detail to enlarge it.';
+ }
 }
 one('back').onclick=()=>focusDrawing(-1);one('forward').onclick=()=>focusDrawing(1);
 one('close').onclick=()=>dialog.close();dialog.onclose=()=>{plane.replaceChildren();current=0;drag=null;pane.classList.remove('drag')};
@@ -214,13 +414,45 @@ pane.addEventListener('pointermove',e=>{
 });
 pane.addEventListener('pointerup',e=>{
  if(!drag||e.pointerId!==drag.id)return;
- if(!drag.move){let r=pane.getBoundingClientRect();setZoom(zoom===1?2.4:1,e.clientX-r.left,e.clientY-r.top)}
+ if(!drag.move){let r=pane.getBoundingClientRect();if(zoom===1&&samples[current].slug==='floor-plan'){
+    const box=plane.firstElementChild.getBoundingClientRect();
+    const x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height;
+    readDrawingAt(x>=0&&x<=1&&y>=0&&y<=1&&(x>.55||y>.33)?[x,y]:[.336,.608]);
+   }else if(zoom===1&&pane.clientWidth<=780&&Object.hasOwn(elevationCenters,samples[current].slug)){
+    const box=plane.firstElementChild.getBoundingClientRect();
+    const x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height;
+    readDrawingAt(x>=0&&x<=1&&y>=0&&y<=1?[x,y]:elevationCenters[samples[current].slug]);
+   }else setZoom(zoom===1?2.4:1,e.clientX-r.left,e.clientY-r.top)}
  drag=null;pane.classList.remove('drag')
 });
 pane.addEventListener('pointercancel',()=>{drag=null;pane.classList.remove('drag')});
 pane.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const r=pane.getBoundingClientRect();setZoom(zoom*Math.exp(-e.deltaY*.008),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 window.addEventListener('resize',()=>{if(dialog.open)setZoom(zoom);follow()});
-const oldNames={'#farmhouse':'perspective','#exteriors':'detail','#stone-porch':'elevation','#custom':'breezeway'};
-if(Object.hasOwn(oldNames,location.hash))history.replaceState(null,'','#'+oldNames[location.hash]);
-if(location.hash&&items.some(it=>it.p.slug===location.hash.slice(1)))requestAnimationFrame(()=>one(location.hash.slice(1)).scrollIntoView());
+const oldNames={'#kitchen':'floor-plan','#farmhouse':'perspective','#exteriors':'detail','#stone-porch':'elevation','#custom':'breezeway'};
+function legacySample(){
+ if(!Object.hasOwn(oldNames,location.hash))return false;
+ const id=oldNames[location.hash];
+ history.replaceState(null,'','#'+id);
+ return true;
+}
+function followLink(){
+ const key=location.hash.slice(1);
+ if(!['walkthrough','gallery'].includes(key)&&!items.some(it=>it.p.slug===key))return;
+ const target=key==='gallery'?document.querySelector('.drawing-intro'):one(key);
+ document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+  if(location.hash.slice(1)!==key)return;
+  if(key==='walkthrough'){
+   // Land on a section boundary and keep the room controls in view.
+   const targetTop=target.getBoundingClientRect().top+window.scrollY;
+   const titleTop=one('main').getBoundingClientRect().top+window.scrollY;
+   const end=Math.max(video.getBoundingClientRect().bottom,chapters.getBoundingClientRect().bottom)+window.scrollY+16;
+   const top=end<=window.innerHeight?0:end-titleTop<=window.innerHeight?titleTop:targetTop;
+   window.scrollTo({top,behavior:'instant'});
+  }else target.scrollIntoView({behavior:'instant',block:'start'});
+  follow();
+ }));
+}
+window.addEventListener('hashchange',()=>{if(legacySample()||location.hash==='#walkthrough'||location.hash==='#gallery')followLink()});
+legacySample();
+followLink();
 </script></body></html>

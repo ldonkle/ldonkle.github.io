@@ -71,6 +71,21 @@ dialog img{width:100%;height:min(63vh,620px);object-fit:contain}dialog button{mi
 .projects>a:is(:hover,:focus-visible) strong{text-decoration-color:currentColor;text-decoration-thickness:2px}
 @media(max-width:800px){.plate .drawing img{max-height:340px}}
 @media(max-width:650px){.projects{row-gap:1.5rem}.projects strong{font-size:1.15rem}.projects .sample-art{padding:.35rem}}
+.work-film{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(260px,1fr);align-items:center;gap:clamp(22px,4vw,66px);margin:1.75rem 0 2rem;padding-bottom:2rem;border-bottom:1px solid var(--rule)}
+.work-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#233a33}
+.work-film h3{color:var(--pine);margin:0 0 .65rem;font:normal clamp(1.75rem,2.6vw,2.6rem)/1.15 Georgia,serif;letter-spacing:-.04em}
+.work-film p,.work-film small{max-width:43ch;color:var(--muted);line-height:1.58}
+.work-film small{display:block;margin:.9rem 0 1.15rem;font-size:.85rem}
+.work-film a{font-size:.96rem;font-weight:550;text-underline-offset:4px;color:var(--pine)}
+.work-film .sample-movie{position:relative;background:#233a33;isolation:isolate;aspect-ratio:16/9;min-width:0}
+.sample-movie button:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;padding:0;cursor:pointer;background:rgba(19,32,25,.045);border:0;width:100%;height:100%}
+.sample-movie button:focus-visible{outline-offset:-4px}
+.sample-movie button svg{display:block;width:clamp(57px,5.5vw,78px);height:auto;filter:drop-shadow(0 3px 14px #0b140f45)}
+.sample-movie button circle{fill:rgba(24,57,47,.94);stroke:#fff;stroke-width:1.6}
+.sample-movie button path{fill:#fff}
+.sample-movie button:hover circle{fill:#285949}
+@media(max-width:740px){.work-film{grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.25rem}.work-film>div:last-child{display:contents}.work-film h3{grid-row:1;margin:0}.work-film .sample-movie{grid-row:2}.work-film small{margin:0}.work-film p{max-width:65ch}}
+
 </style>
 </head>
 <body>
@@ -104,7 +119,26 @@ dialog img{width:100%;height:min(63vh,620px);object-fit:contain}dialog button{mi
 <article><h3>Revise a house you build</h3><p>Keep the layout your buyers like. Change the garage approach, revise a suite or give the same plan a second street-facing elevation.</p><a href="/house-plans/alternate-front-elevations.html">See alternate front elevations</a><br><a href="/house-plans/townhome-plans-for-builders.html">Explore a townhome fit study</a></article>
 <article><h3>Move a plan into Revit</h3><p>I can rebuild your CAD house plan as an editable Revit model and prepare floor plans, elevations, sections and details for the drawing set.</p><a href="/house-plans/cad-to-revit-for-builders.html">See Revit drawing samples</a></article></div>
 </div></section>
-<section id="two" class="band"><div class="wrap"><div class="split"><h2>Drawing samples</h2><a href="/house-plans/work-samples.html">View all six samples</a></div><p class="about">Each drawing comes from a different home. Select a sample to enlarge it.</p><div class="projects"><a href="/house-plans/work-samples.html#kitchen"><figure><span class="sample-art"><img src="/house-plans/work-samples-kitchen.jpg" loading="lazy" width="2330" height="1646" alt="Kitchen and great room with two islands, exposed beams and a built-in bench."></span><figcaption><strong>Kitchen plan</strong><p>A breakfast nook and two islands.</p></figcaption></figure></a><a href="/house-plans/work-samples.html#gable"><figure><span class="sample-art"><img src="/house-plans/work-samples-gable.jpg" loading="lazy" width="3399" height="1259" alt="A two-story home with a stone base, three dormers and contrasting siding."></span><figcaption><strong>Gabled front</strong><p>Dormers above a covered entry.</p></figcaption></figure></a><a href="/house-plans/work-samples.html#detail"><figure><span class="sample-art"><img src="/house-plans/work-samples-cornices.jpg" loading="lazy" width="3149" height="1565" alt="Two roof edges with different overhangs and trim profiles."></span><figcaption><strong>Cornice sections</strong><p>Fascia, soffit and siding at the eaves.</p></figcaption></figure></a><a href="/house-plans/work-samples.html#elevation"><figure><span class="sample-art"><img src="/house-plans/work-samples-cottagefront.jpg" loading="lazy" width="3440" height="1986" alt="Front elevation with material notes and roof pitches."></span><figcaption><strong>Stone porch</strong><p>Stone arches and cedar trim.</p></figcaption></figure></a></div></div></section>
+<section id="two" class="band"><div class="wrap"><div class="split"><h2>Work samples</h2><a href="/house-plans/work-samples.html#gallery">View all nine drawings</a></div><div class="work-film"><div class="sample-movie"><video muted playsinline controls preload="none" aria-label="Furnished walkthrough from the foyer to the great room, kitchen and dining area" width="1920" height="1080" poster="/house-plans/work-samples-tour-poster.jpg?v=ea0906ead49d" src="/house-plans/work-samples-tour.mp4?v=0170ae2adc2c" id="home-video"></video><button aria-label="Play the 25-second walkthrough" aria-controls="home-video" type="button" hidden><svg aria-hidden="true" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34"/><path d="M29 22 51 36 29 50Z"/></svg></button></div><div><h3>3D walkthrough</h3><p>See how the great room, kitchen and dining area fit together. Ask me to include a walkthrough when I quote your drawings.</p><small>25 seconds &middot; Illustrative finishes and furniture</small><a href="/house-plans/work-samples.html#walkthrough">Watch by room</a></div></div><script>(()=>{
+ const video=document.getElementById('home-video');
+ if(!video||!video.canPlayType('video/mp4'))return;
+ const play=video.nextElementSibling;
+ play.hidden=false;
+ video.controls=false;
+ play.addEventListener('click',()=>{
+  const focus=document.activeElement===play;
+  play.hidden=true;
+  video.controls=true;
+  if(focus)video.focus({preventScroll:true});
+  const result=video.play();
+  if(result)result.catch(()=>{video.controls=true});
+ });
+ video.addEventListener('error',()=>{play.hidden=true;video.controls=true});
+ if('IntersectionObserver' in window)new IntersectionObserver(rows=>{
+  if(!rows[0].isIntersecting&&!video.paused&&!document.fullscreenElement&&!document.pictureInPictureElement)video.pause();
+ }).observe(video);
+})();
+</script><p class="about">The walkthrough and drawings show different homes. Select a sample to enlarge it.</p><div class="projects"><a href="/house-plans/work-samples.html#floor-plan"><figure><span class="sample-art"><img src="/house-plans/work-samples-first-floor.jpg" loading="lazy" width="4080" height="4655" alt="First floor with wall dimensions, window sizes and ceiling heights."></span><figcaption><strong>Dimensioned floor plan</strong><p>Wall dimensions and window sizes.</p></figcaption></figure></a><a href="/house-plans/work-samples.html#gable"><figure><span class="sample-art"><img src="/house-plans/work-samples-gable.jpg" loading="lazy" width="3399" height="1259" alt="A two-story home with a stone base, three dormers and contrasting siding."></span><figcaption><strong>Gabled front</strong><p>Dormers above a covered entry.</p></figcaption></figure></a><a href="/house-plans/work-samples.html#detail"><figure><span class="sample-art"><img src="/house-plans/work-samples-cornices.jpg" loading="lazy" width="3149" height="1565" alt="Two roof edges with different overhangs and trim profiles."></span><figcaption><strong>Cornice sections</strong><p>Fascia, soffit and siding at the eaves.</p></figcaption></figure></a><a href="/house-plans/work-samples.html#elevation"><figure><span class="sample-art"><img src="/house-plans/work-samples-cottagefront.jpg" loading="lazy" width="3440" height="1986" alt="Front elevation with material notes and roof pitches."></span><figcaption><strong>Stone porch</strong><p>Stone arches and cedar trim.</p></figcaption></figure></a></div></div></section>
 <section id="three" class="contact band"><div class="wrap split"><div><h2>What are you planning?</h2><p>Your request comes directly to me. All I need to start is your email and a short description. If you have a sketch or lot dimensions, you can include those too. I’ll follow up by email.</p><a class="email" href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a></div><div class="actions"><a class="action primary" href="/house-plans/request-estimate.html">Request an estimate</a></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>Virginia Drafting &amp; Detailing LLC · Chesapeake, Virginia</span><nav aria-label="Studio profiles"><a href="https://www.facebook.com/lucius">Facebook</a><a href="https://www.instagram.com/ldonkle/">Instagram</a><a href="https://www.linkedin.com/in/lukedonkle/">LinkedIn</a></nav></div></footer>
