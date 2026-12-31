@@ -4,6 +4,7 @@
   const source = document.getElementById("preview-drawing");
   const caption = document.getElementById("preview-caption");
   const defaultImage = source.getAttribute("src");
+  const defaultImageAlt = source.alt;
   const defaultCaption = caption.textContent;
   const normalize = value => value.trim().toLowerCase().replace(/[\s_-]+/g, "-");
   const requested = normalize(query.get("plan") || "");
@@ -82,7 +83,7 @@
     street.src = example.src;
     street.alt = example.alt;
     document.getElementById("front-note").textContent = front ? "Illustrated street view" :
-      example.name + " shown as an example. You can decide on an exterior later.";
+      example.name + " is shown here. You can pick a front later.";
   }
 
   function populateOptions(house) {
@@ -122,12 +123,13 @@
     showOptions(false);
     if (house) {
       if (!house.fronts.some(item => item.key === preferences.get(house.key))) preferences.delete(house.key);
-      intro.textContent = "Tell me where you’re building and what you’d like to change. I’ll reply by email within 1–2 business days.";
-      messageLabel.textContent = "What do you have in mind?";
-      messageHint.textContent = "A rough idea is fine. Include your city and state if you know them.";
+      intro.textContent = "What would you change on this plan? I’ll reply by email within 1–2 business days.";
+      messageLabel.textContent = "Tell me about your project";
+      messageHint.textContent = "Let me know where you’re building and what you’d like to keep or change. A rough idea is fine.";
       populateOptions(house);
     } else {
       source.src = choice.dataset.image || defaultImage;
+      source.alt = choice.dataset.imageAlt || defaultImageAlt;
       caption.textContent = choice.dataset.caption || defaultCaption;
     }
   }
@@ -196,9 +198,9 @@
         location.assign(receipt.href);
         return;
       }
-      status.textContent = reply.headers.get("content-type")?.startsWith("text/plain") ? await reply.text() : "Your request could not be confirmed. Try again or email Luke below.";
+      status.textContent = reply.headers.get("content-type")?.startsWith("text/plain") ? await reply.text() : "I can’t confirm your request went through. Please try again or email me at the address below.";
     } catch {
-      status.textContent = "Your request could not be confirmed. Try again or email Luke below.";
+      status.textContent = "I can’t confirm your request went through. Please try again or email me at the address below.";
     }
     button.disabled = false;
     reviewButton.disabled = false;

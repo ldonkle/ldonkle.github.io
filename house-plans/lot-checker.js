@@ -56,7 +56,7 @@ function bindFitChecker(form) {
     }
     if (applied.length) {
       document.querySelector('.check .section-head p').textContent =
-        'Your comparison supplied buildable ' + applied.join(' and ') + '. The corresponding setbacks start at zero because those dimensions already exclude setbacks. Review the other fields against your plat.';
+        'I’ve carried over the buildable ' + applied.join(' and ') + ' you entered. Those measurements already account for setbacks, so I’ve left the matching setbacks at zero. Check the other numbers against your plat.';
     }
   }
   function update(event) {
@@ -99,16 +99,16 @@ function bindFitChecker(form) {
       link.href = request.href;
     }
     if (!result || result.empty) {
-      resultText.textContent = result ? 'The setbacks use the entire lot.' : 'Enter your lot dimensions and setbacks.';
+      resultText.textContent = result ? 'There’s no room left after those setbacks.' : 'Enter your lot dimensions and setbacks.';
       details.textContent = result ? 'Check the dimensions against your plat.' : 'Use feet for all six measurements.';
       return;
     }
-    resultText.textContent = 'Buildable envelope: ' + ft(result.width) + ' wide × ' + ft(result.depth) + ' deep.';
+    resultText.textContent = 'Space after setbacks: ' + ft(result.width) + ' wide × ' + ft(result.depth) + ' deep.';
     const gaps = [];
     if (result.across < 0) gaps.push(ft(result.across) + ' more width');
     if (result.behind < 0) gaps.push(ft(result.behind) + ' more depth');
     details.textContent = gaps.length ? option.value + ' needs ' + gaps.join(' and ') + '.' :
-      option.value + ' fits this rectangle with ' + ft(result.across) + ' of width and ' + ft(result.behind) + ' of depth to spare.';
+      option.value + ' fits the rectangle with ' + ft(result.across) + ' of width and ' + ft(result.behind) + ' of depth to spare.';
   }
   form.addEventListener('input', update);
   form.addEventListener('change', update);

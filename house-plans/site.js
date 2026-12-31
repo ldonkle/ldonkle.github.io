@@ -113,8 +113,8 @@ function checkEnvelope() {
   const depth = fitDepth.valueAsNumber;
   const valid = Number.isFinite(width) && Number.isFinite(depth) && width > 0 && depth > 0;
   const fits = valid && width >= plan.width && depth >= plan.depth;
-  const heading = !valid ? 'Enter both dimensions' : fits ? 'Footprint fits these dimensions' : 'Footprint exceeds the available space';
-  const detail = valid ? axisFit(width, plan.width, 'width') + ' ' + axisFit(depth, plan.depth, 'depth') : 'Use positive measurements in feet. Decimals are welcome.';
+  const heading = !valid ? 'Enter both dimensions' : fits ? 'The footprint fits' : 'The footprint is too big for this space';
+  const detail = valid ? axisFit(width, plan.width, 'width') + ' ' + axisFit(depth, plan.depth, 'depth') : 'Enter the width and depth in feet. You can use decimals.';
   fitResult.dataset.status = valid && !fits ? 'short' : 'neutral';
   fitResult.querySelector('strong').textContent = heading;
   fitResult.querySelector('span').textContent = detail;
