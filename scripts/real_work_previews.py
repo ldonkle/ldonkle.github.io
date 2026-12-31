@@ -15,6 +15,7 @@ HERO = (
 
 # The front approach is the same crop used in the gallery, from the full 4000 x 2589 sheet.
 STYLE = '''<style id="work-sample-previews">
+.experience-line{display:flex;align-items:center;gap:.75rem;font-weight:650;color:var(--pine);font-size:.83rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .9rem}.experience-line::before{content:"";width:2.1rem;border-top:1px solid currentColor}@media(max-width:360px){.experience-line{font-size:.75rem;letter-spacing:.08em}}
 .plate .drawing{background:white;padding:clamp(.8rem,1.8vw,1.65rem)}
 .plate .drawing img{max-height:460px;object-fit:contain}
 .plate .drawing:focus-visible{outline-offset:-4px}
@@ -52,8 +53,30 @@ GALLERY = (
 )
 
 
+# Keep the homepage introduction and service links in step with the plan collection.
+INTRO = '''<div><p class="experience-line">20 years of experience</p><h1>Residential drafting</h1>
+<p class="lede">I draw custom house plans and prepare construction drawings for homeowners and builders. If you already have a plan, I can revise the layout or draw a different front elevation.</p>
+<div class="actions"><a class="action primary" href="/house-plans/request-estimate.html">Request an estimate</a><a class="action secondary" href="/house-plans/residential-drafting.html">Drafting services</a></div>'''
+REVISION = '''<article><h3>Plan revisions</h3><p>I can move the garage entry, rework a bedroom suite or give the same floor plan a different look from the street.</p><a href="/house-plans/request-estimate.html?plan=existing-plan-revision">Request a plan revision</a><br><a href="/house-plans/alternate-front-elevations.html">See alternate front elevations</a></article>'''
+PLAN_INTRO = '''<section id="house-plans" class="band"><div class="wrap"><div class="split"><h2>Explore the house plans</h2><a href="/house-plans/">Browse house plans</a></div>
+<p class="about plan-intro">I can adapt one of these layouts to your lot or <a href="/house-plans/request-estimate.html?plan=custom-house-plan">draw a custom plan from scratch</a>.</p>'''
+DESCRIPTION = '''<meta name="description" content="Luke Donkle brings 20 years of residential drafting experience to custom house plans, revisions and construction drawings for homeowners and builders.">'''
+
+
+def drafting_sections(s):
+    s = re.sub(r'<meta name="description"[^>]*>', DESCRIPTION, s, count=1)
+    s = s.replace('<a href="#services">Services</a>',
+                  '<a href="/house-plans/residential-drafting.html">Services</a>')
+    s = re.sub(r'(<section id="one"[^>]*>).*?(?=<div class="owner">)',
+               lambda m: m[1] + '\n' + INTRO + '\n', s, count=1, flags=re.S)
+    s = re.sub(r'<article><h3>Plan revisions</h3>.*?</article>', REVISION, s, count=1, flags=re.S)
+    return re.sub(r'<section id="house-plans"[^>]*>.*?<p class="about plan-intro">.*?</p>',
+                  PLAN_INTRO, s, count=1, flags=re.S)
+
+
 def update():
  home=Path('index.html');s=home.read_text(encoding='utf-8')
+ s=drafting_sections(s)
  s=re.sub(r'<figure class="plate">.*?</figure>',HERO,s,flags=re.S)
  s=re.sub(r'<section id="two".*?</section>',GALLERY,s,flags=re.S)
  s=s.replace('<a href="#services">Services</a>','<a href="#services">Services</a><a href="/house-plans/work-samples.html">Work samples</a>') if '/house-plans/work-samples.html">Work samples</a>' not in s else s
