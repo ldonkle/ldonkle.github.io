@@ -11,7 +11,15 @@ function select(group, key) {
 }
 function updateDrawing(id, key) {
   const image = el(id);
-  image.src = drawingSource(key);
+  const url = drawingSource(key);
+  const preview = window.drawingPreviews?.[url.split('?')[0]];
+  if (id !== 'viewer-image' && preview) {
+    image.sizes = '(max-width: 800px) 92vw, 760px';
+    image.srcset = preview;
+  } else {
+    image.removeAttribute('srcset');
+  }
+  image.src = url;
   image.alt = drawings[key].alt;
 }
 function updateViewButtons(ids, key) {

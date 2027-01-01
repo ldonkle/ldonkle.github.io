@@ -58,15 +58,15 @@ GALLERY = (
 
 
 # Keep the homepage introduction and service links in step with the plan collection.
-INTRO = '''<div><p class="experience-line">20 years of experience</p><h1>Residential drafting</h1>
-<p class="lede">I draw custom house plans and prepare construction drawings for homeowners and builders nationwide.</p>
+INTRO = '''<div><p class="experience-line">20 years of experience</p><h1>Custom house plans &amp; residential drafting</h1>
+<p class="lede">Based in Chesapeake, Virginia, I draw house plans and prepare construction drawings for homeowners and builders across Hampton Roads and nationwide.</p>
 <p class="lede first-ideas">You don’t need to have everything figured out. If all you know is you want three bedrooms, a screened porch and a kitchen overlooking the backyard, we can start there.</p>
 <div class="actions"><a class="action primary" href="/house-plans/request-estimate.html">Get a free estimate</a><a class="action secondary" href="/house-plans/residential-drafting.html#how-it-works">How it works</a></div>
 <p class="reply-note">I’ll reply by email within 1–2 business days.</p>'''
 REVISION = '''<article><h3>Plan revisions</h3><p>Say you want a bigger kitchen but the back wall needs to stay where it is. Mark that on your plan and I’ll see where we can pick up the space.</p><a href="/house-plans/request-estimate.html?plan=existing-plan-revision">Send me your changes</a><br><a href="/house-plans/alternate-front-elevations.html">See different fronts</a></article>'''
 PLAN_INTRO = '''<section id="house-plans" class="band"><div class="wrap"><div class="split"><h2>House plans</h2><a href="/house-plans/">Browse house plans</a></div>
 <p class="about plan-intro">If you like one of these plans, tell me what you’d change. I can also <a href="/house-plans/request-estimate.html?plan=custom-house-plan">draw a custom plan from scratch</a>.</p>'''
-DESCRIPTION = '''<meta name="description" content="I’m Luke Donkle. I’ve spent 20 years drawing house plans for homeowners and builders. I take on new plans and revisions nationwide and give free estimates.">'''
+DESCRIPTION = '''<meta name="description" content="Custom house plans, plan revisions and construction drawings for homeowners and builders in Hampton Roads, Virginia, and nationwide. Get a free estimate.">'''
 
 
 MOBILE_NAV = """<link rel="stylesheet" href="/house-plans/mobile-nav.css?v=1">
