@@ -182,4 +182,5 @@ if __name__ == "__main__":
     runpy.run_path("scripts/real_work_previews.py", run_name="__main__")
     runpy.run_path("scripts/local_plan_names.py", run_name="__main__")
     verify_selected_portfolio_samples()
+    runpy.run_path("scripts/services.py", run_name="__main__")
     runpy.run_path("scripts/search_previews.py", run_name="__main__")
