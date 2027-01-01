@@ -270,7 +270,7 @@
       if (data.get(axis)) line("Buildable " + axis, data.get(axis) + " ft");
     }
     line("Target unit count", data.get("target_units"));
-    line("Link to a plan or sketch", data.get("link"));
+    line("Shared file or folder", data.get("link"));
     if (photo) {
       const label = document.createElement("dt");
       label.textContent = "Sketch photo";

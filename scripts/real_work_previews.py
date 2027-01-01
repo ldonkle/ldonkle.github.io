@@ -16,6 +16,9 @@ HERO = (
 # The front approach is the same crop used in the gallery, from the full 4000 x 2589 sheet.
 STYLE = '''<style id="work-sample-previews">
 .hero .first-ideas{margin-top:.7rem}
+@media(max-width:360px){.hero{padding-top:1.3rem}.hero h1{font-size:2.35rem}.hero .lede{font-size:1rem}}
+@media(min-width:901px) and (max-width:1070px){.bar nav{gap:1rem;font-size:.92rem}.bar .action{padding-inline:.7em}}
+@media(min-width:801px) and (max-height:820px){.hero{padding-block:2.5rem}.hero h1{font-size:clamp(2.8rem,4.35vw,4rem);max-width:16ch}}
 .reply-note{font-size:.93rem;color:var(--muted);margin-top:.75rem}
 .hero .owner{margin-top:1.25rem}
 .hero .owner-links{margin-top:.15rem}
@@ -60,7 +63,7 @@ GALLERY = (
 # Keep the homepage introduction and service links in step with the plan collection.
 INTRO = '''<div><p class="experience-line">20 years of experience</p><h1>Custom house plans &amp; residential drafting</h1>
 <p class="lede">Based in Chesapeake, Virginia, I draw house plans and prepare construction drawings for homeowners and builders across Hampton Roads and nationwide.</p>
-<p class="lede first-ideas">You don’t need to have everything figured out. If all you know is you want three bedrooms, a screened porch and a kitchen overlooking the backyard, we can start there.</p>
+<p class="lede first-ideas">A sketch, a plan you’d like to change or a few ideas are enough to get started.</p>
 <div class="actions"><a class="action primary" href="/house-plans/request-estimate.html">Get a free estimate</a><a class="action secondary" href="/house-plans/residential-drafting.html#how-it-works">How it works</a></div>
 <p class="reply-note">I’ll reply by email within 1–2 business days.</p>'''
 REVISION = '''<article><h3>Plan revisions</h3><p>Say you want a bigger kitchen but the back wall needs to stay where it is. Mark that on your plan and I’ll see where we can pick up the space.</p><a href="/house-plans/request-estimate.html?plan=existing-plan-revision">Send me your changes</a><br><a href="/house-plans/alternate-front-elevations.html">See different fronts</a></article>'''
@@ -71,7 +74,7 @@ DESCRIPTION = '''<meta name="description" content="Custom house plans, plan revi
 
 MOBILE_NAV = """<link rel="stylesheet" href="/house-plans/mobile-nav.css?v=1">
 <script src="/house-plans/mobile-nav.js?v=1" defer></script>"""
-BUILDER = """<article><h3>For builders</h3><p>If you’re building the same house a few lots down, I can draw a different front or revise the plan to fit the lot. I also redraw CAD plans in Revit.</p><a href="/house-plans/cad-to-revit-for-builders.html">CAD to Revit for builders</a></article>"""
+BUILDER = """<article><h3>For builders</h3><p>If you’re building the same house a few lots down, I can draw a different front or revise the plan to fit the lot. I also redraw CAD plans in Revit.</p><a href="/house-plans/cad-to-revit-for-builders.html">CAD to Revit for builders</a><br><a href="/house-plans/request-estimate.html?plan=builder-drafting">Request a builder estimate</a></article>"""
 
 
 def drafting_sections(s):

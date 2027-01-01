@@ -22,7 +22,8 @@
   function populate() {
     panel.replaceChildren();
     entry("Services", "/house-plans/residential-drafting.html");
-    entry("Work samples", "/house-plans/work-samples.html");
+    const samples = desktop.querySelector('a[href^="/house-plans/work-samples.html"]');
+    entry("Work samples", samples?.href || "/house-plans/work-samples.html");
     entry("House plans", "/house-plans/#house-plans");
     entry("For builders", "/house-plans/builder-drafting-services.html");
     for (const local of desktop.querySelectorAll('a[href="#lot-fit"], a[href="#elevations"]')) {
