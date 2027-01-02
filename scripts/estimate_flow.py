@@ -38,12 +38,23 @@ def estimate_form():
                         'Where are you building? Tell me what you’d like me to draw or change. A few sentences are enough.')
     html = html.replace('Photo of your sketch', 'Photo of a sketch or plan')
     html = html.replace('A rough sketch is fine. You can add one photo up to 25 MB.', 'Add one photo up to 25 MB.')
-    html = html.replace('estimate.js?v=4"', 'estimate.js?v=5"')
+    html = re.sub(r'estimate\.js\?v=[45]"', 'estimate.js?v=6"', html)
     if html.count('id="link"') != 1 or html.count('data-key="builder-drafting"') != 1:
         raise ValueError('Check the refreshed file field and builder option before publishing')
     path.write_text(html)
     js = P / 'estimate.js'
-    js.write_text(js.read_text().replace('line("Link to a plan or sketch",', 'line("Shared file or folder",'))
+    code = js.read_text().replace('line("Link to a plan or sketch",', 'line("Shared file or folder",')
+    # Count a lead only after the endpoint confirms the estimate and any photo.
+    # Never pass the request number, project details or contact fields to Meta.
+    hook = '        try { window.dispatchEvent(new Event("vdd:estimate-accepted")); } catch {}'
+    redirect = '        location.assign(receipt.href);'
+    if hook not in code:
+        checks = ['if (reply.ok)', 'Missing confirmation', 'Missing photo confirmation', redirect]
+        positions = [code.find(s) for s in checks]
+        if min(positions) < 0 or positions != sorted(positions) or code.count(redirect) != 1:
+            raise ValueError('Review the changed estimate confirmation flow before adding measurement')
+        code = code.replace(redirect, hook + '\n' + redirect)
+    js.write_text(code)
 
     # Keep the request number in the follow-up subject. Never add customer details.
     receipt = P / 'estimate-received.html'

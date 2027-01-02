@@ -67,6 +67,7 @@ def finish(path, images):
     head = [REDIRECT]
     graph = metadata(path,page)
     if graph:
+        head.append('<script defer src="/house-plans/ad-measurement.js?v=1"></script>')
         schema = json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
         head.append('<script type="application/ld+json">'+schema.replace('<',r'\u003c')+'</script>')
     if path == Path('index.html'):

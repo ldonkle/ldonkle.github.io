@@ -323,6 +323,7 @@
           receipt.searchParams.set("plan", houseKey);
           receipt.searchParams.set("exterior", exterior);
         }
+        try { window.dispatchEvent(new Event("vdd:estimate-accepted")); } catch {}
         location.assign(receipt.href);
         return;
       }
