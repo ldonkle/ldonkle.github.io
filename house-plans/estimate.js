@@ -1,6 +1,8 @@
 (() => {
   const query = new URLSearchParams(window.location.search);
   const plan = document.getElementById("plan");
+  const builderServices = document.getElementById("builder-services");
+  builderServices.hidden = builderServices.disabled = false;
   const source = document.getElementById("preview-drawing");
   const caption = document.getElementById("preview-caption");
   const defaultImage = source.getAttribute("src");
@@ -30,9 +32,57 @@
   const targetField = document.getElementById("townhome-target");
   const units = document.getElementById("target-units");
   const form = document.getElementById("estimate-request");
+  const message = form.elements.message;
+  const limit = document.getElementById("message-limit");
+  const callback = document.getElementById("callback");
+  const phone = document.getElementById("callback-phone");
+  const bestTime = document.getElementById("callback-time");
+  const discovery = document.getElementById("discovery");
+  const aiSearch = document.getElementById("ai-search");
+  const sendHelp = document.getElementById("send-help");
+  const emailHelp = sendHelp.textContent;
+  document.getElementById("callback-choice").hidden = false;
+  document.getElementById("discovery-fields").hidden = false;
+  if (query.get("callback") === "1") callback.checked = true;
   const extra = document.getElementById("lot-details");
   const intro = document.querySelector(".estimate-lede");
   const messageLabel = document.querySelector('label[for="message"] b');
+  const serviceIntro = document.querySelector(".estimate-intro .kicker");
+  const defaultService = serviceIntro.textContent;
+  const linkHint = document.getElementById("link-hint");
+  const defaultLinkHint = Array.from(linkHint.childNodes);
+  const moreFields = document.getElementById("more-fields");
+  const additional = document.getElementById("additional-fields");
+  const walkthrough = document.getElementById("walkthrough");
+  const builderRequests = new Map([
+    ["one-builder-plan", {
+      heading: "Get a quote for one lot",
+      intro: "I’ll reply within 1–2 business days. The quote is free. Paid drafting starts only after you approve the scope, fee and first review date. One lot is enough.",
+      question: "What changes on this lot?",
+      example: "For example, reverse the garage and add the covered porch. First review needed next Friday.",
+      link: "Plan or redline link"
+    }],
+    ["production-plan", {
+      heading: "Get a base plan quote",
+      intro: "Start with one model. I’ll reply within 1–2 business days. Your free quote will spell out the sheets, revisions, file formats, reuse terms and review date.",
+      question: "What belongs in the master plan?",
+      example: "For example, one two-story plan, three fronts and a screened porch option. We need the editable Revit model.",
+      link: "Layout or option list link"
+    }],
+    ["builder-overflow", {
+      heading: "Check multiple start dates",
+      intro: "I’ll reply within 1–2 business days to discuss which lots I can cover. We’ll agree on a fee and review date for each lot before work starts.",
+      question: "Which lots are coming up first?",
+      example: "For example, two starts on the same plan. The garage reversal is due first, then the porch option.",
+      link: "Schedule or redline link"
+    }]
+  ]);
+  function showAdditionalFields(show) {
+    moreFields.setAttribute("aria-expanded", String(show));
+    additional.hidden = !show;
+  }
+  moreFields.addEventListener("click", () => showAdditionalFields(additional.hidden));
+  additional.addEventListener("invalid", () => showAdditionalFields(true), true);
   const chosen = document.getElementById("selected-house");
   const options = document.getElementById("front-options");
   const change = document.getElementById("change-front");
@@ -47,6 +97,52 @@
   form.elements.message.addEventListener("input", () => { preset = false; });
   if (form.elements.width.value || form.elements.depth.value) extra.open = true;
   extra.addEventListener("invalid", () => { extra.open = true; }, true);
+
+  function updateContactFields() {
+    document.getElementById("callback-fields").hidden = !callback.checked;
+    phone.disabled = bestTime.disabled = !callback.checked;
+    phone.required = callback.checked;
+    sendHelp.textContent = callback.checked ? "I’ll use your email to arrange a time to talk." : emailHelp;
+    const showDetail = discovery.selectedOptions[0].hasAttribute("data-ai");
+    document.getElementById("discovery-detail").hidden = !showDetail;
+    aiSearch.disabled = !showDetail;
+    checkMessage();
+  }
+
+  function contactNotes() {
+    return [
+      ["Call requested", callback.checked && phone.value.trim()],
+      ["Best time", callback.checked && bestTime.value.trim()],
+      ["First found through", discovery.value],
+      ["Google Ads link", form.dataset.adSource],
+      ["Looking for", !aiSearch.disabled && aiSearch.value.trim()]
+    ].filter(([, value]) => value);
+  }
+
+  // The receiver accepts a fixed list of plan names. Keep the specific service
+  // and contact details in its message field without changing the textarea.
+  function fullMessage() {
+    const choice = plan.selectedOptions[0];
+    const notes = contactNotes().map(([label, value]) => label + ": " + value);
+    if (choice.dataset.category) notes.unshift("Builder service: " + choice.value);
+    return notes.length ? message.value + "\n\n" + notes.join("\n") : message.value;
+  }
+
+  function checkMessage() {
+    const count = fullMessage().length - message.maxLength;
+    let error = "";
+    if (message.value && !message.value.trim()) error = "Please describe your project.";
+    if (count > 0) error = "Please shorten your project details by " + count +
+      (count === 1 ? " character." : " characters.");
+    message.setCustomValidity(error);
+    limit.hidden = !error;
+    limit.textContent = error;
+    return !error;
+  }
+
+  callback.addEventListener("change", updateContactFields);
+  discovery.addEventListener("change", updateContactFields);
+  form.addEventListener("input", checkMessage);
 
   function showOptions(open) {
     options.hidden = !open;
@@ -83,7 +179,7 @@
     street.src = example.src;
     street.alt = example.alt;
     document.getElementById("front-note").textContent = front ? "Illustrated street view" :
-      example.name + " is shown here. You can pick a front later.";
+      example.name + " shown as an example. You can decide on an exterior later.";
   }
 
   function populateOptions(house) {
@@ -116,6 +212,21 @@
       element.textContent = townhome ? element.dataset.townhomeCopy : defaultText;
     }
     messageHint.textContent = choice.dataset.messageHint || defaultHint;
+    const service = builderRequests.get(choice.dataset.key);
+    serviceIntro.textContent = service ? "Builder services · Luke Donkle" : defaultService;
+    message.placeholder = service?.example || "";
+    if (service) linkHint.textContent = "A description is enough for now. If you have permission to share a file, remove buyer details or send a redacted copy by email later.";
+    else linkHint.replaceChildren(...defaultLinkHint);
+    form.classList.toggle("builder-request", Boolean(service));
+    moreFields.hidden = !service;
+    showAdditionalFields(!service || extra.open || walkthrough.checked || Boolean(discovery.value));
+    if (service) {
+      document.querySelector("h1").textContent = service.heading;
+      intro.textContent = service.intro;
+      messageLabel.textContent = service.question;
+      document.querySelector('label[for="link"] b').textContent = service.link;
+      button.textContent = button.dataset.builderLabel;
+    }
     const house = houses.find(item => item.key === choice.dataset.key);
     chosen.hidden = !house;
     document.getElementById("drawing-example").hidden = Boolean(house);
@@ -123,15 +234,16 @@
     showOptions(false);
     if (house) {
       if (!house.fronts.some(item => item.key === preferences.get(house.key))) preferences.delete(house.key);
-      intro.textContent = "What would you change on this plan? I’ll reply by email within 1–2 business days.";
-      messageLabel.textContent = "Tell me about your project";
-      messageHint.textContent = "Let me know where you’re building and what you’d like to keep or change. A rough idea is fine.";
+      intro.textContent = "Tell me where you’re building and what you’d like to change. I’ll reply by email within 1–2 business days.";
+      messageLabel.textContent = "What do you have in mind?";
+      messageHint.textContent = "A rough idea is fine. Include your city and state if you know them.";
       populateOptions(house);
     } else {
       source.src = choice.dataset.image || defaultImage;
       source.alt = choice.dataset.imageAlt || defaultImageAlt;
       caption.textContent = choice.dataset.caption || defaultCaption;
     }
+    updateContactFields();
   }
 
   // Optional review uses the same form controls as the real POST. Never put
@@ -248,6 +360,7 @@
 
   reviewButton.hidden = typeof review.showModal !== "function";
   reviewButton.addEventListener("click", () => {
+    checkMessage();
     if (sending || reviewButton.disabled || !form.reportValidity()) return;
     const data = new FormData(form);
     const fields = document.getElementById("review-fields");
@@ -266,6 +379,7 @@
     if (house) line("Front elevation", front ? front.name + " · " + front.area + " sq ft (est.)" : "No preference");
     line("Project details", data.get("message"));
     line("Reply to", data.get("email"));
+    for (const [label, value] of contactNotes()) line(label, value);
     for (const axis of ["width", "depth"]) {
       if (data.get(axis)) line("Buildable " + axis, data.get(axis) + " ft");
     }
@@ -299,12 +413,22 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (sending || button.disabled) return;
+    if (!checkMessage()) {
+      form.reportValidity();
+      return;
+    }
     sending = true;
     button.disabled = reviewButton.disabled = photoField.disabled = true;
     form.setAttribute("aria-busy", "true");
     status.textContent = photo ? "Sending your request and photo…" : "Sending your request…";
     try {
       const data = new FormData(form);
+      const {category} = plan.selectedOptions[0].dataset;
+      if (category) data.set("plan", plan.querySelector('[data-key="' + category + '"]').value);
+      data.set("message", fullMessage());
+      const route = form.dataset.adSource;
+      if (route === "Builder overflow") data.set("vd_ad", "lot");
+      if (route === "Revit base plans") data.set("vd_ad", "base");
       if (photo) data.append("sketch", photo, "sketch.jpg");
       const reply = await fetch(form.action, {
         method: "POST",
@@ -316,6 +440,7 @@
         if (!/^VD-[0-9A-F]{16}$/.test(reference)) throw new Error("Missing confirmation");
         const receipt = new URL(form.dataset.receipt, location.origin);
         receipt.searchParams.set("ref", reference);
+        if (data.has("vd_ad")) receipt.searchParams.set("vd_ad", data.get("vd_ad"));
         if (photo && sketch !== true) throw new Error("Missing photo confirmation");
         if (sketch) receipt.searchParams.set("sketch", "yes");
         if (walkthrough) receipt.searchParams.set("walkthrough", "yes");

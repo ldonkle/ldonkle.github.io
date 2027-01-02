@@ -1,3 +1,25 @@
+#additional-fields:not([hidden]) { display: grid; min-width: 0; gap: 20px; }
+.more-fields {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+  font-size: .94rem;
+  color: var(--green);
+  background: none;
+  border: none;
+  border-block: 1px solid var(--line);
+  padding: 9px 0;
+  cursor: pointer;
+}
+.more-fields::after { content: "+"; font-size: 1.25rem; }
+.more-fields[aria-expanded="true"]::after { content: "−"; }
+.estimate-form.builder-request { gap: 14px; }
+.builder-request #message::placeholder { color: #677467; opacity: 1; }
 .estimate-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
@@ -65,11 +87,11 @@
   font: 1rem/1.4 var(--sans);
 }
 .estimate-form textarea { resize: vertical; }
-.estimate-walkthrough {
+.estimate-walkthrough, .estimate-callback {
   margin-block: -5px;
   color: var(--green);
 }
-.estimate-walkthrough label {
+.estimate-walkthrough label, .estimate-callback > label {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -77,7 +99,7 @@
   line-height: 1.5;
   cursor: pointer;
 }
-.estimate-walkthrough input {
+.estimate-walkthrough input, .estimate-callback input[type="checkbox"] {
   flex: none;
   width: 20px;
   height: 20px;
@@ -117,6 +139,13 @@
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   margin-top: 8px;
+}
+.estimate-callback { min-width: 0; }
+#callback-fields { margin-bottom: 8px; align-items: end; }
+#discovery-detail { margin-top: 9px; }
+#message-limit { color: #743f21; }
+@media (max-width: 520px), (min-width: 761px) and (max-width: 940px) {
+  #callback-fields { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 .estimate-dimension label { font-weight: 500; }
 .estimate-unit {
@@ -160,7 +189,6 @@
 .estimate-field[hidden] { display: none; }
 .estimate-field label b { font-weight: inherit; }
 
-/* ID-based layouts must respect explicit hidden state. */
 .estimate-layout [hidden] { display: none !important; }
 .estimate-intro h1 { font-size: clamp(2.55rem, 4.2vw, 4rem); line-height: 1.04; max-width: none; }
 .estimate-form { gap: 17px; background: #fff; padding: clamp(20px, 2.55vw, 36px); }
@@ -232,7 +260,7 @@
   .estimate-intro h1 { font-size: clamp(2.1rem, 8vw, 3.25rem); margin: 10px 0; }
   .estimate-intro .estimate-lede { font-size: 1rem; }
   .estimate-form { padding: clamp(15px, 4.5vw, 28px); }
-  #selected-house { display: grid; grid-template-columns: minmax(0, 34%) 1fr; align-items: center; }
+  #selected-house:not([hidden]) { display: grid; grid-template-columns: minmax(0, 34%) 1fr; align-items: center; }
   #chosen-street { grid-column: 1; grid-row: 1; }
   .house-summary { grid-column: 2; grid-row: 1; padding: 12px 10px 0 14px; display: block; }
   .house-summary h2 { font-size: 1.25rem; }

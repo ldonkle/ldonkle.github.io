@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script defer src="/house-plans/ad-source.js?v=2"></script>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="hUNX5FeWNygI3Yut_XNcVT76XMoWC2CcydND2fF_G-U">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,7 +10,13 @@
 <meta name="theme-color" content="#193c32">
 <link rel="icon" href="/house-plans/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/house-plans/site.css">
 <script defer src="/house-plans/compare.js"></script>
-<script>if (['#floor-plans','#elevations','#lot-fit'].includes(location.hash)) location.replace('/house-plans/mill-creek-courtyard.html' + location.hash);</script>
+<script>
+if (['#floor-plans','#elevations','#lot-fit'].includes(location.hash)) {
+  const tags = new URLSearchParams(location.search).getAll('vd_ad');
+  const query = tags.length === 1 && ['lot', 'base'].includes(tags[0]) ? '?vd_ad=' + tags[0] : '';
+  location.replace('/house-plans/mill-creek-courtyard.html' + query + location.hash);
+}
+</script>
 <!-- collection metadata -->
 <link rel="canonical" href="https://virginiadrafting.com/house-plans/">
 <meta name="twitter:card" content="summary_large_image">

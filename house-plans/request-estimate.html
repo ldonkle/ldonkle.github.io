@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#193c32">
   <title>Request a free drafting estimate | Virginia Drafting &amp; Detailing</title>
-  <meta name="description" content="Tell me where you’re building and what you need drawn. I give free estimates for residential drafting nationwide and reply by email within 1–2 business days.">
+  <meta name="description" content="Get a free estimate for residential drafting anywhere in the U.S. Tell Luke Donkle what you have in mind. He’ll reply by email within 1–2 business days.">
   <link rel="icon" href="/house-plans/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/house-plans/site.css">
-  <link rel="stylesheet" href="/house-plans/estimate.css?v=4">
+  <link rel="stylesheet" href="/house-plans/estimate.css?v=9">
   <script src="/house-plans/estimate-options.js?v=1" defer></script>
-  <script src="/house-plans/estimate.js?v=6" defer></script>
+  <script src="/house-plans/ad-source.js?v=2" defer></script>
+  <script src="/house-plans/estimate.js?v=10" defer></script>
 <!-- collection metadata -->
 <link rel="canonical" href="https://virginiadrafting.com/house-plans/request-estimate.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,14 +19,15 @@
 <meta property="og:site_name" content="Virginia Drafting &amp; Detailing">
 <meta property="og:url" content="https://virginiadrafting.com/house-plans/request-estimate.html">
 <meta property="og:title" content="Request a drafting estimate | Virginia Drafting &amp; Detailing">
-<meta property="og:description" content="Tell me where you’re building and what you need drawn. I give free estimates for residential drafting nationwide and reply by email within 1–2 business days.">
+<meta property="og:description" content="Get a free estimate for residential drafting anywhere in the U.S. Tell Luke Donkle what you have in mind. He’ll reply by email within 1–2 business days.">
 <meta property="og:image" content="https://virginiadrafting.com/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5">
 <meta property="og:image:alt" content="Actual approved residential drafting sample from a separate client project">
 <meta property="og:image:width" content="3440">
 <meta property="og:image:height" content="1986">
 <!-- end collection metadata -->
-<style>.artifact img{display:block;width:100%;height:auto;object-fit:contain;background:white}.artifact{margin:0;border:1px solid #c7cec9;background:white}.artifact figcaption{padding:1rem 1.2rem}.artifact p{font-size:1rem;line-height:1.6;margin:.5rem 0;color:#4b5b53}.artifact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:2rem 0}.artifact-note{font-size:1rem;line-height:1.6;max-width:72ch}.artifact-hero{margin:2rem 0}.artifact-hero img{max-height:600px}.concept-notice{font-size:1rem;line-height:1.6;padding:1rem;border-left:3px solid #254b3c;background:white;margin:1rem 0}.hero-image img{background:white}.hero-image{background:white}@media(max-width:700px){.artifact-grid{grid-template-columns:1fr}}</style><link rel="stylesheet" href="/house-plans/mobile-nav.css?v=1">
-<script src="/house-plans/gallery-estimates.js?v=1" data-services="alternate-front-elevations bells-mill builder-drafting cad-to-revit centerville custom-house-plan existing-plan-revision fentress general great-bridge mill-creek-courtyard mount-pleasant narrow-lot-duplex-plans new-community-plan-collection townhome-plans-for-builders" defer></script>
+<style>.artifact img{display:block;width:100%;height:auto;object-fit:contain;background:white}.artifact{margin:0;border:1px solid #c7cec9;background:white}.artifact figcaption{padding:1rem 1.2rem}.artifact p{font-size:1rem;line-height:1.6;margin:.5rem 0;color:#4b5b53}.artifact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:2rem 0}.artifact-note{font-size:1rem;line-height:1.6;max-width:72ch}.artifact-hero{margin:2rem 0}.artifact-hero img{max-height:600px}.concept-notice{font-size:1rem;line-height:1.6;padding:1rem;border-left:3px solid #254b3c;background:white;margin:1rem 0}.hero-image img{background:white}.hero-image{background:white}@media(max-width:700px){.artifact-grid{grid-template-columns:1fr}}</style>
+<link rel="stylesheet" href="/house-plans/mobile-nav.css?v=1">
+<script src="/house-plans/gallery-estimates.js?v=1" data-services="alternate-front-elevations bells-mill builder-drafting builder-overflow cad-to-revit centerville custom-house-plan drafting-work-samples existing-plan-revision fentress finish-a-set general great-bridge mill-creek-courtyard mount-pleasant narrow-lot-duplex-plans new-community-plan-collection one-builder-plan production-plan townhome-plans-for-builders" defer></script>
 <script src="/house-plans/mobile-nav.js?v=2" defer></script>
 <!-- search:start --><script>if(location.protocol==='http:' && /^(www\.)?virginiadrafting\.com$/.test(location.hostname)) location.replace('https://virginiadrafting.com'+location.pathname+location.search+location.hash);</script>
 <script defer src="/house-plans/ad-measurement.js?v=1"></script>
@@ -49,7 +51,7 @@
     <div class="estimate-intro">
       <p class="kicker">Residential drafting</p>
       <h1 data-townhome-copy="Request a townhome fit study">Request a free estimate</h1>
-      <p class="estimate-lede" data-townhome-copy="Send me the address or a link to the lot. I’ll reply within 1–2 business days. The estimate is free.">Start with a short description and your email. Files can come later. I’ll reply within 1–2 business days.</p>
+      <p class="estimate-lede" data-townhome-copy="Send the address or parcel link for the lot you’re evaluating. I’ll reply within 1–2 business days. The estimate is free.">Tell me where you’re building and what you have in mind. I work with homeowners and builders nationwide and will reply by email within 1–2 business days.</p>
     </div>
     <section id="selected-house" aria-label="Your house plan" hidden>
       <div class="house-summary">
@@ -69,13 +71,20 @@
         <label for="plan">House plan or service</label>
         <select name="plan" id="plan">
           <option data-key="general" selected>General drafting inquiry</option>
+          <optgroup label="Builder services" id="builder-services" hidden disabled>
+            <option data-key="drafting-work-samples" data-category="general">Drawing sample request</option>
+            <option data-key="one-builder-plan" data-image-alt="Front elevation with roof pitches and porch details" data-category="general" data-image="/house-plans/work-samples-cottagefront.jpg?v=8a572a6706f5" data-caption="Front elevation with roof pitches and porch details from a separate project." data-message-hint="Tell me the city and state, buyer changes and when you need the first PDF. Include the sheets or Revit version if you know them.">One builder plan</option>
+            <option data-key="builder-overflow" data-image-alt="Side elevation with wall plate heights and two floor levels" data-category="existing-plan-revision" data-image="/house-plans/work-samples-left-elevation.jpg?v=1c824d54855c" data-caption="On this side elevation, I called out both floor levels and the wall plate heights above the garage." data-message-hint="How many lots are coming up? Include the plan, options and drawing deadline for each lot. Flag any master plan changes and include your Revit version if you know it.">Overflow drafting and master plans</option>
+            <option data-key="finish-a-set" data-image-alt="Cornice sections with trim and fascia dimensions" data-category="existing-plan-revision" data-image="/house-plans/work-samples-cornices.jpg?v=7a7250086bf4" data-caption="These two cornice sections show the fascia, soffit and trim dimensions at the roof edge." data-message-hint="Where are you building? Tell me which sheets you have, what’s missing and the date you’re working toward. You can share a PDF or Revit link below.">Finish a drawing set</option>
+            <option data-key="production-plan" data-image-alt="Front elevation with siding changes at the taller gable" data-category="custom-house-plan" data-image="/house-plans/work-samples-gable.jpg?v=d5f25527a496" data-caption="This front elevation shows how a change in siding sets the taller gable apart." data-message-hint="Describe your layout, standard options, fronts and first review date. Include your Revit version, reuse needs and any lot limits you know.">Production home plan</option>
+          </optgroup>
           <optgroup label="Drafting services">
             <option data-key="builder-drafting" data-legacy="general-builder-inquiry" data-message-hint="When do you need the first set? Include the number of lots, plans or fronts and the file formats you need, if you know them.">General builder inquiry</option>
-            <option data-key="custom-house-plan" data-message-hint="Where are you building? Tell me roughly how big you’d like the house to be and which rooms you need.">Custom house plan</option>
-            <option data-key="existing-plan-revision" data-message-hint="Which rooms or dimensions need to stay the same? Tell me what you’d like to change and where you’re building.">Existing plan revision</option>
-            <option data-key="alternate-front-elevations" data-message-hint="How many different fronts do you need? Let me know what you’d like to keep from the current plan." data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="A drawing from another house I worked on.">Alternate front elevations</option>
-            <option data-key="cad-to-revit" data-image-alt="Revit perspective of a gabled carport and a covered walk to a side door" data-image="/house-plans/work-samples-revit-perspectives.jpg?v=1cf51dfc498b" data-caption="Here’s a covered drive I modeled in Revit for another house." data-message-hint="Do you have DWGs or PDFs? Let me know which version of Revit you use and whether you need the sheets too.">CAD to Revit conversion</option>
-            <option data-key="new-community-plan-collection" data-message-hint="Where are you building? Tell me the lot widths, how many plans and fronts you need and when you need the first set.">New community plan collection</option>
+            <option data-key="custom-house-plan" data-message-hint="Tell Luke which rooms or features matter most and what you know about the lot. A rough idea is enough to start.">Custom house plan</option>
+            <option data-key="existing-plan-revision">Existing plan revision</option>
+            <option data-key="alternate-front-elevations" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Alternate front elevations</option>
+            <option data-key="cad-to-revit" data-image-alt="Revit perspective of a gabled carport and a covered walk to a side door" data-image="/house-plans/work-samples-revit-perspectives.jpg?v=1cf51dfc498b" data-caption="Actual drafting example from a separate approved project" data-message-hint="Include the source file format, Revit version and sheets you need. Use the sketch or plan link below to share your drawings.">CAD to Revit conversion</option>
+            <option data-key="new-community-plan-collection">New community plan collection</option>
           </optgroup>
           <optgroup label="House plans">
             <option data-key="bells-mill" data-legacy="cypress-bend">Bells Mill</option>
@@ -86,24 +95,20 @@
             <option data-key="fentress" data-legacy="heron-reach" value="Fentress">Fentress</option>
           </optgroup>
           <optgroup label="Attached housing">
-            <option data-key="narrow-lot-duplex-plans" data-message-hint="Send me the location and lot dimensions if you have them. Will you have room to park in back?" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="A drawing from another house I worked on.">Narrow-lot duplex</option>
-            <option data-key="townhome-plans-for-builders" data-legacy="four-unit-townhomes" data-message-hint="Include the city and state or paste a link to the lot. Let me know where you’d like the driveways and parking." data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="A drawing from another house I worked on.">Townhome fit study</option>
+            <option data-key="narrow-lot-duplex-plans" data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Narrow-lot duplex</option>
+            <option data-key="townhome-plans-for-builders" data-legacy="four-unit-townhomes" data-message-hint="For an address, include the city and state. A parcel map or listing link also works. Add any parking or access questions you’d like Luke to consider." data-image="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" data-caption="Actual drafting example from a separate approved project">Townhome fit study</option>
           </optgroup>
         </select>
       </div>
       <div class="estimate-field">
-        <label for="message"><b data-townhome-copy="Street address or parcel link">What do you need drawn?</b> <span>(required)</span></label>
-        <p id="message-hint" class="estimate-hint">Where are you building? Tell me what you’d like me to draw or change. A few sentences are enough.</p>
-        <textarea id="message" name="message" required rows="4" maxlength="3000" aria-describedby="message-hint"></textarea>
+        <label for="message"><b data-townhome-copy="Street address or parcel link">What do you need drafted?</b> <span>(required)</span></label>
+        <p id="message-hint" class="estimate-hint">Include the project location, any plan changes, and your target start date if you have one.</p>
+        <textarea id="message" name="message" required rows="4" maxlength="3000" aria-describedby="message-hint message-limit"></textarea>
+        <p class="estimate-hint" id="message-limit" hidden></p>
       </div>
       <div class="estimate-field">
         <label for="email">Email address <span>(required)</span></label>
-        <input type="email" id="email" name="email" required autocomplete="email" maxlength="254" aria-describedby="send-help">
-        <p class="estimate-hint" id="send-help">I’ll use this address to reply about your project.</p>
-      </div>
-      <div class="estimate-field" id="townhome-target" hidden>
-        <label for="target-units">Target unit count <span>(optional)</span></label>
-        <input type="number" id="target-units" name="target_units" min="1" step="1" inputmode="numeric" disabled>
+        <input type="email" id="email" name="email" aria-describedby="send-help" required autocomplete="email" maxlength="254">
       </div>
       <div class="estimate-field" id="project-files">
         <label for="link"><b data-townhome-copy="Link to a survey, plat or folder">Link to a PDF, DWG or folder</b> <span>(optional)</span></label>
@@ -132,11 +137,30 @@
         <p class="estimate-hint" id="photo-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </fieldset>
       <noscript><p class="estimate-hint">To send a photo, turn on JavaScript or email it to me at <a href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a>.</p></noscript>
+      <div class="estimate-callback" id="callback-choice" hidden>
+        <label for="callback"><input type="checkbox" id="callback" aria-controls="callback-fields">I’d like a call about my project</label>
+        <div class="estimate-pair" id="callback-fields" hidden>
+          <div class="estimate-field">
+            <label for="callback-phone">Phone <span>(required)</span></label>
+            <input type="tel" id="callback-phone" autocomplete="tel" maxlength="40" pattern="(?:[^0-9]*[0-9]){7}.*" title="Enter a phone number with at least seven digits." disabled>
+          </div>
+          <div class="estimate-field">
+            <label for="callback-time">Best time <span>(optional)</span></label>
+            <input type="text" id="callback-time" maxlength="80" placeholder="Mornings, Eastern" disabled>
+          </div>
+        </div>
+      </div>
+      <div class="estimate-field" id="townhome-target" hidden>
+        <label for="target-units">Target unit count <span>(optional)</span></label>
+        <input type="number" id="target-units" name="target_units" min="1" step="1" inputmode="numeric" disabled>
+      </div>
+      <button class="more-fields" type="button" id="more-fields" aria-expanded="true" aria-controls="additional-fields" hidden>Other project details (optional)</button>
+      <div id="additional-fields">
       <details class="estimate-more" id="lot-details">
-        <summary>Buildable lot dimensions <span>(optional)</span></summary>
+        <summary>Lot dimensions <span>(optional)</span></summary>
         <fieldset class="estimate-dims">
           <legend>Buildable area</legend>
-          <p id="dimension-hint" class="estimate-hint">Enter just the space you can build on. If you’re unsure, you can leave both boxes blank.</p>
+          <p id="dimension-hint" class="estimate-hint">Use the space available after setbacks.</p>
           <div class="estimate-pair">
             <div class="estimate-dimension">
               <label for="width">Width</label>
@@ -156,20 +180,41 @@
         </label>
         <a href="/house-plans/work-samples.html#walkthrough" target="_blank" rel="noopener" aria-label="Watch a 25-second example (opens in a new tab)">Watch a 25-second example</a>
       </div>
+      <div class="estimate-field" id="discovery-fields" hidden>
+        <label for="discovery">How did you first find me? <span>(optional)</span></label>
+        <select id="discovery">
+          <option value="">Choose a source</option>
+          <option>Google Search</option>
+          <option>Google Search ad</option>
+          <option data-ai>Google AI Overview or AI Mode</option>
+          <option data-ai>ChatGPT</option>
+          <option data-ai>Gemini</option>
+          <option data-ai>Another AI tool</option>
+          <option>Another builder</option>
+          <option>Other</option>
+          <option>Not sure</option>
+        </select>
+        <div class="estimate-field" id="discovery-detail" hidden>
+          <label for="ai-search">What were you looking for? <span>(optional)</span></label>
+          <input id="ai-search" type="text" maxlength="160" placeholder="A drafter to finish a set from a PDF" disabled>
+        </div>
+      </div>
+      </div>
       <div hidden>
         <label for="website">Leave this blank</label>
         <input type="text" id="website" name="website" autocomplete="off" tabindex="-1">
       </div>
+      <p class="estimate-hint" id="send-help">I’ll use your email to follow up about this project.</p>
       <div class="estimate-submit">
-        <button class="studio-action" type="submit" data-townhome-copy="Request a fit study quote">Send estimate request</button>
+        <button class="studio-action" type="submit" aria-describedby="send-help" data-builder-label="Request a free quote" data-townhome-copy="Request a fit study quote">Send estimate request</button>
         <button id="review" type="button" class="review-link" hidden>Review first</button>
       </div>
       <p id="submit-status" class="estimate-hint" role="status"></p>
-      <p class="estimate-hint">You can also email me at <a href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a></p>
+      <p class="estimate-hint">Prefer email? <a href="mailto:virginiadrafting@gmail.com">virginiadrafting@gmail.com</a></p>
     </form>
     <figure class="estimate-drawing" id="drawing-example">
       <img id="preview-drawing" loading="lazy" src="/house-plans/work-samples-residential-elevations.jpg?v=8a572a6706f5" alt="Front elevation with roof pitches and exterior trim" width="900" height="440">
-      <figcaption id="preview-caption">Here’s a front I drew for another house. You can see the roof pitches, arches and trim.</figcaption>
+      <figcaption id="preview-caption">This front elevation from a separate project shows the roof pitches, arch profiles and exterior trim.</figcaption>
     </figure>
     <dialog id="request-review" aria-labelledby="review-title">
       <h2 id="review-title" tabindex="-1" autofocus>Review your request</h2>
