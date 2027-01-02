@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      enforce_https:
+        description: Enable HTTPS for virginiadrafting.com after checking the certificate
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [master]
     paths: ['.github/workflows/sync-plans.yml', '.github/workflows/sync_plans.py']
@@ -44,10 +50,35 @@ jobs:
             test "$(curl --max-time 15 -fsSL "$live_marker?check=$GITHUB_RUN_ID-$RANDOM")" = "$expected"
           }
           if is_live; then exit 0; fi
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
-          for attempt in {1..24}; do
+          # A push can already have started Pages. Let it register before asking
+          # for a build, then only request one if this commit has none pending.
+          sleep 15
+          if is_live; then exit 0; fi
+          head_sha=$(git rev-parse HEAD)
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '[.commit,.status] | join(" ")')
+          case "$latest" in
+            "$head_sha building"|"$head_sha queued"|"$head_sha built")
+              echo 'Waiting for the existing Pages release.' ;;
+            *)
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent ;;
+          esac
+          for attempt in {1..48}; do
             sleep 10
             if is_live; then exit 0; fi
           done
           echo 'The public site has not confirmed this release.' >&2
           exit 1
+
+      - name: Enforce the secure canonical host when explicitly requested
+        if: github.event_name == 'workflow_dispatch' && inputs.enforce_https
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site="repos/$GITHUB_REPOSITORY/pages"
+          config=$(gh api "$site")
+          jq -e '.cname == "virginiadrafting.com" and .https_certificate.state == "approved" and (.https_certificate.domains | index("virginiadrafting.com") != null)' <<< "$config" >/dev/null
+          curl --max-time 20 --fail --silent --show-error --head https://virginiadrafting.com/ >/dev/null
+          if ! jq -e '.https_enforced' <<< "$config" >/dev/null; then
+            gh api --method PUT "$site" -F https_enforced=true --silent
+          fi
+          gh api "$site" --jq '.https_enforced' | grep -qx true
