@@ -32,7 +32,7 @@ def previews(source):
                 image = ImageOps.exif_transpose(original)
                 image.thumbnail((width, image.height), Image.Resampling.LANCZOS)
                 image.save(file, quality=88, method=5)
-        variants.append(f'/{file} {width}w')
+        variants.append(f'/{file.as_posix()} {width}w')
     return ', '.join(variants)
 
 
@@ -52,7 +52,7 @@ def metadata(path, page):
     title = unescape(re.search(r'<title>(.*?)</title>',page,re.S)[1]).split(' | ')[0]
     if 'id="plan-config"' in page:
         items.append(('House plans',ROOT+'house-plans/'))
-    items.append((title,ROOT+('house-plans/' if path.name=='index.html' else str(path))))
+    items.append((title,ROOT+('house-plans/' if path.name=='index.html' else path.as_posix())))
     return [{'@type':'BreadcrumbList','itemListElement':[
         {'@type':'ListItem','position':i,'name':name,'item':url}
         for i,(name,url) in enumerate(items,1)]}]
@@ -101,7 +101,7 @@ def update():
         if file.name.endswith('-street.jpg') or file.name.startswith('work-samples-'):
             variants = previews(file)
             if variants:
-                images['/'+str(file)] = variants
+                images['/'+file.as_posix()] = variants
     for path in [Path('index.html'), *PLANS.glob('*.html')]:
         finish(path,images)
     js = PLANS/'site.js'
@@ -133,3 +133,6 @@ def update():
 
 if __name__ == '__main__':
     update()
+    # This is the final public generator. Include links on the service and guide pages too.
+    import runpy
+    runpy.run_path('scripts/inquiry_routes.py', run_name='__main__')

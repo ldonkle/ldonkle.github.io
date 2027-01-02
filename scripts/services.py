@@ -76,13 +76,15 @@ def update():
             'Front elevation showing stone porch arches, roof pitches and exterior finishes.','Front elevation')
 
     builder = P/'builder-drafting-services.html'
-    page = metadata(builder.read_text(),'Drafting Services for Home Builders',
-        'Revit drafting for home builders in Virginia and nationwide. Get lot-specific plans, alternate front elevations and updates to your base plans.')
-    page = re.sub(r'<p class="services-lede">.*?</p>', '''<p class="services-lede">I draw and revise house plans in Revit for builders in Hampton Roads, across Virginia and nationwide. I can adapt a base plan for one lot, match your drawing standards or help with a series of homes.</p>''',page,count=1)
-    page = page.replace('Is the change just for this lot or do you want it on the base plan too?', 'For a <a href="/house-plans/house-plan-modifications.html">lot-specific revision</a>, include the lot number. Flag any changes you want on the base plan for future builds.')
-    page = page.replace('If you’re going to build it on several lots, I’d start with the tightest one.', 'For a <a href="/house-plans/custom-house-plans.html">custom house plan</a> you’ll build on several lots, I’d start with the tightest one. Send a sample sheet so I can match the way your crews read dimensions.')
-    page = page.replace('I’ve been drawing house plans since 2006. I work with builders nationwide.', 'I’ve been drawing house plans since 2006. See how I show <a href="/house-plans/work-samples.html#floor-plan">floor plan dimensions</a> and <a href="/house-plans/work-samples.html#detail">construction details</a>.')
-    builder.write_text(page)
+    # The new builder landing page carries its own reviewed copy and metadata.
+    if 'builder-services.css' not in builder.read_text():
+        page = metadata(builder.read_text(),'Drafting Services for Home Builders',
+            'Revit drafting for home builders in Virginia and nationwide. Get lot-specific plans, alternate front elevations and updates to your base plans.')
+        page = re.sub(r'<p class="services-lede">.*?</p>', '''<p class="services-lede">I draw and revise house plans in Revit for builders in Hampton Roads, across Virginia and nationwide. I can adapt a base plan for one lot, match your drawing standards or help with a series of homes.</p>''',page,count=1)
+        page = page.replace('Is the change just for this lot or do you want it on the base plan too?', 'For a <a href="/house-plans/house-plan-modifications.html">lot-specific revision</a>, include the lot number. Flag any changes you want on the base plan for future builds.')
+        page = page.replace('If you’re going to build it on several lots, I’d start with the tightest one.', 'For a <a href="/house-plans/custom-house-plans.html">custom house plan</a> you’ll build on several lots, I’d start with the tightest one. Send a sample sheet so I can match the way your crews read dimensions.')
+        page = page.replace('I’ve been drawing house plans since 2006. I work with builders nationwide.', 'I’ve been drawing house plans since 2006. See how I show <a href="/house-plans/work-samples.html#floor-plan">floor plan dimensions</a> and <a href="/house-plans/work-samples.html#detail">construction details</a>.')
+        builder.write_text(page)
 
     tree = ET.parse('sitemap.xml')
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'

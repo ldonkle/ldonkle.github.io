@@ -24,6 +24,9 @@ def write_redirects():
 
 def update():
     for path in [Path("index.html"), *Path("house-plans").glob("*.html"), *Path("house-plans").glob("*.js")]:
+        # Keep the five old redirect routes alongside the working plan names.
+        if path.name == 'ad-source.js':
+            continue
         text = path.read_text()
         for previous, current, old_slug, slug in ROWS:
             # Canonical links and names move together; legacy redirect files keep their filenames.

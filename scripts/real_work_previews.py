@@ -15,6 +15,15 @@ HERO = (
 
 # The front approach is the same crop used in the gallery, from the full 4000 x 2589 sheet.
 STYLE = '''<style id="work-sample-previews">
+.builder-note{margin-top:2.1rem;background:var(--paper);padding:clamp(1.3rem,3.1vw,2.2rem);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:1.1rem 3.5rem;border-left:3px solid var(--pine)}
+.builder-note h3{font-size:clamp(1.7rem,2.7vw,2.35rem);letter-spacing:-.035em}
+.builder-note p{margin:.65rem 0 0;color:var(--muted);max-width:52ch}
+.builder-note ul{list-style:none;padding:0;margin:0}
+.builder-note a{display:block;padding:.6rem 0;font-weight:620;text-decoration:none;border-bottom:1px solid #bdccc2}
+.builder-note a:hover{text-decoration:underline}
+.contact .actions{justify-content:flex-end}
+@media(max-width:850px){.builder-note{grid-template-columns:1fr}.contact .actions{justify-content:flex-start}}
+@media(min-width:801px) and (max-width:1050px){.hero .actions .action{font-size:.93rem;padding-inline:.68rem}}
 .hero .first-ideas{margin-top:.7rem}
 @media(max-width:360px){.hero{padding-top:1.3rem}.hero h1{font-size:2.35rem}.hero .lede{font-size:1rem}}
 @media(min-width:901px) and (max-width:1070px){.bar nav{gap:1rem;font-size:.92rem}.bar .action{padding-inline:.7em}}
@@ -64,8 +73,8 @@ GALLERY = (
 INTRO = '''<div><p class="experience-line">20 years of experience</p><h1>Custom house plans &amp; residential drafting</h1>
 <p class="lede">Based in Chesapeake, Virginia, I draw house plans and prepare construction drawings for homeowners and builders across Hampton Roads and nationwide.</p>
 <p class="lede first-ideas">A sketch, a plan you’d like to change or a few ideas are enough to get started.</p>
-<div class="actions"><a class="action primary" href="/house-plans/request-estimate.html">Get a free estimate</a><a class="action secondary" href="/house-plans/residential-drafting.html#how-it-works">How it works</a></div>
-<p class="reply-note">I’ll reply by email within 1–2 business days.</p>'''
+<div class="actions"><a class="action primary" href="/house-plans/request-estimate.html">Get a free estimate</a><a class="action secondary" href="/house-plans/builder-drafting-services.html">For home builders</a></div>
+<p class="reply-note">I’ll reply by email within 1–2 business days. <a href="/house-plans/residential-drafting.html#how-it-works">How it works</a></p>'''
 REVISION = '''<article><h3>Plan revisions</h3><p>Say you want a bigger kitchen but the back wall needs to stay where it is. Mark that on your plan and I’ll see where we can pick up the space.</p><a href="/house-plans/request-estimate.html?plan=existing-plan-revision">Send me your changes</a><br><a href="/house-plans/alternate-front-elevations.html">See different fronts</a></article>'''
 PLAN_INTRO = '''<section id="house-plans" class="band"><div class="wrap"><div class="split"><h2>House plans</h2><a href="/house-plans/">Browse house plans</a></div>
 <p class="about plan-intro">If you like one of these plans, tell me what you’d change. I can also <a href="/house-plans/request-estimate.html?plan=custom-house-plan">draw a custom plan from scratch</a>.</p>'''
