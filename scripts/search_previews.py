@@ -61,6 +61,9 @@ def metadata(path, page):
 def finish(path, images):
     page = path.read_text()
     page = re.sub(r'<!-- search:start -->.*?<!-- search:end -->\n?', '', page, flags=re.S)
+    # Legacy plan stubs already redirect straight to the current HTTPS URL.
+    if '<meta http-equiv="refresh" content="0; url=' in page:
+        return
     head = [REDIRECT]
     graph = metadata(path,page)
     if graph:

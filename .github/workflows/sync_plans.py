@@ -18,6 +18,21 @@ STATE = Path(".github/builder-plan-files.json")
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 MARKER = "collection-version.txt"
 
+# Retired exports must not return on a rollback or stale upstream release.
+# Keep their .html routes, which local_plan_names.py turns into redirects.
+RETIRED = {
+    "Alder-Run-Ranch-Builder-Brief.pdf", "Cypress-Bend-Builder-Brief.pdf",
+    "Heron-Reach-Concept.pdf", "Hickory-Landing-Builder-Brief.pdf",
+    "Laurel-Trace-Builder-Brief.pdf",
+    "alder-run-ranch-main-floor.svg", "cypress-bend-main-floor.svg",
+    "heron-reach-main-floor.svg", "hickory-landing-main-floor.svg",
+    "hickory-landing-upper-floor.svg", "laurel-trace-main-floor.svg",
+    "laurel-trace-upper-floor.svg", "heron-reach.svg", "heron-reach.webp",
+    "share-alder-run-ranch.jpg", "share-cypress-bend.jpg",
+    "share-hickory-landing.jpg", "share-laurel-trace.jpg",
+    "fentress-main-floor.svg", "fentress-front-elevation.svg",  # Superseded 32 ft drawing. Current variants are PNGs.
+}
+
 
 def fetch(path):
     req = Request(SOURCE + path, headers={"Cache-Control": "no-cache"})
@@ -86,7 +101,8 @@ def sync():
     payload = fetch("/plan-release.json")
     version = checksum(payload)
     marker = FOLDER / MARKER
-    if marker.exists() and marker.read_text().strip() == version and STATE.exists():
+    previous = set(json.loads(STATE.read_text())) if STATE.exists() else set()
+    if marker.exists() and marker.read_text().strip() == version and previous and previous.isdisjoint(RETIRED):
         print("Already synced:", version)
         return
     release = json.loads(payload)
@@ -94,11 +110,11 @@ def sync():
     if release["version"] != 1 or not {"index.html", "request-estimate.html", "sitemap.xml"} <= files.keys():
         raise ValueError("Incomplete release")
     reviewed = json.loads(Path("scripts/reviewed-floor-plans.json").read_text())
-    previous = set(json.loads(STATE.read_text())) if STATE.exists() else set()
     for name in previous | files.keys():
         safe_name(name)
         if (FOLDER / name).is_symlink():
             raise ValueError("Unexpected symbolic link")
+    files = {name: entry for name, entry in files.items() if name not in RETIRED}
     updated_home = homepage(Path("index.html").read_text(), release["plans"], files)
     old_map = (FOLDER / "sitemap.xml").read_bytes()
     with tempfile.TemporaryDirectory() as directory:
@@ -185,4 +201,6 @@ if __name__ == "__main__":
     runpy.run_path("scripts/services.py", run_name="__main__")
     runpy.run_path("scripts/estimate_flow.py", run_name="__main__")
     runpy.run_path("scripts/gallery_estimates.py", run_name="__main__")
+    runpy.run_path("scripts/plan_guides.py", run_name="__main__")
+    runpy.run_path("scripts/plan_tools.py", run_name="__main__")
     runpy.run_path("scripts/search_previews.py", run_name="__main__")

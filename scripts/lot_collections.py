@@ -36,7 +36,7 @@ def collect(index):
     figures = {url: (image, unescape(kind)) for url, image, kind in re.findall(
         r'<figure><a href="([^"]+)"><img [^>]*src="([^"]+)"[^>]*><figcaption><strong>[^<]+</strong><span>([^<]+)</span>',
         index)}
-    figures.setdefault(FENTRESS, (BASE+"fentress.svg", "Single-story cottage"))
+    figures.setdefault(FENTRESS, (BASE+"fentress-brick-cottage-street.jpg", "Single-story cottage"))
     plans = {}
     for row in re.findall(r'<tr\b[^>]*\bdata-width="[^"]+"[^>]*>.*?</tr>', index, re.S):
         link = re.search(r'<th[^>]*>\s*<a href="([^"]+)">([^<]+)</a>', row)
@@ -48,7 +48,7 @@ def collect(index):
         plans[url] = (unescape(name), width, depth, image, kind, Path(url).stem)
     if not plans:
         raise ValueError("Builder catalog has no dimensioned plans")
-    plans.setdefault(FENTRESS, ("Fentress", 52, 32, BASE+"fentress.svg", "Single-story cottage", "fentress"))
+    plans.setdefault(FENTRESS, ("Fentress", 52, 38, BASE+"fentress-brick-cottage-street.jpg", "Single-story cottage", "fentress"))
     if (ROOT / Path(DUPLEX).name).is_file():
         plans.setdefault(DUPLEX, ("Narrow-lot duplex", 36, 40, BASE+"attached-housing-duplex-layout.svg", "Two-unit attached housing", "narrow-lot-duplex-plans"))
     return plans
@@ -76,8 +76,8 @@ def update():
     browse = '<section class="service-work" id="lot-size"><div class="section-heading"><h2>House plans by lot size</h2></div><p>' + LINKS + '</p></section>\n'
     html = insert_once(html, '<section id="house-plans"', browse)
     if f'<a href="{FENTRESS}">Fentress</a>' not in html:
-        row = (f'<tr data-width="52" data-depth="32" data-primary="Main"><th scope="row"><a href="{FENTRESS}">Fentress</a></th>'
-               '<td data-label="Footprint">52&prime; &times; 32&prime;</td><td data-label="Conditioned">1,592 sq ft (concept)</td>'
+        row = (f'<tr data-width="52" data-depth="38" data-primary="Main"><th scope="row"><a href="{FENTRESS}">Fentress</a></th>'
+               '<td data-label="Footprint">52&prime; &times; 38&prime;</td><td data-label="Conditioned">1,632 or 1,687 sq ft</td>'
                '<td data-label="Beds / baths">3 / 2</td><td data-label="Primary">Main floor</td><td data-label="Garage">None</td>'
                f'<td class="row-action"><a href="{FENTRESS}#lot-fit" data-fit-link="{FENTRESS}" aria-label="Check footprint fit for Fentress">Check fit</a></td></tr>')
         html = insert_once(html, '</tbody></table>', row)
@@ -98,7 +98,7 @@ def update():
     html = insert_once(html,anchor[0],introduction)
     if f'href="{FENTRESS}">Fentress</a>' not in html:
         row = (f'<tr><th scope="row"><a href="{FENTRESS}">Fentress</a><span>Single-story cottage</span></th>'
-               '<td data-label="Footprint">52&prime; &times; 32&prime;</td><td data-label="Conditioned area">1,592 sq ft (concept)</td>'
+               '<td data-label="Footprint">52&prime; &times; 38&prime;</td><td data-label="Conditioned area">1,632 or 1,687 sq ft</td>'
                '<td data-label="Bedrooms">3</td><td data-label="Baths">2</td><td data-label="Garage">None</td></tr>')
         html = html.replace('<tbody>', '<tbody>\n' + row, 1)
     write(home, html)

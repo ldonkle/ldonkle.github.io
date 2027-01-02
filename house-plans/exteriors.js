@@ -21,7 +21,7 @@
     showDrawing('exterior', active[angle]);
     showDrawing('plan', active[level]);
     // Keep existing buildable dimensions when changing the front or floor.
-    for (const link of estimateLinks) {
+    for (const link of [...estimateLinks, ...document.querySelectorAll('[data-cost-tool]')]) {
       const request = new URL(link.href);
       request.searchParams.set('exterior', active.key);
       link.href = request.href;

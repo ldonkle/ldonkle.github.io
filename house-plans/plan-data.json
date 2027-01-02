@@ -1,0 +1,128 @@
+{
+  "bells-mill": {
+    "width": 40,
+    "depth": 64,
+    "fronts": [
+      {
+        "key": "farmhouse",
+        "name": "Farmhouse",
+        "area": 1720
+      },
+      {
+        "key": "georgian",
+        "name": "Georgian",
+        "area": 1720
+      },
+      {
+        "key": "coastal",
+        "name": "Coastal",
+        "area": 1748
+      }
+    ]
+  },
+  "centerville": {
+    "width": 46,
+    "depth": 62,
+    "fronts": [
+      {
+        "key": "shingle-craftsman",
+        "name": "Shingle Craftsman",
+        "area": 2754
+      },
+      {
+        "key": "gabled-farmhouse",
+        "name": "Gabled Farmhouse",
+        "area": 2754
+      },
+      {
+        "key": "virginia-georgian",
+        "name": "Virginia Georgian",
+        "area": 2754
+      }
+    ]
+  },
+  "fentress": {
+    "width": 52,
+    "depth": 38,
+    "fronts": [
+      {
+        "key": "brick-cottage",
+        "name": "Brick Cottage",
+        "area": 1632
+      },
+      {
+        "key": "tidewater",
+        "name": "Tidewater",
+        "area": 1632
+      },
+      {
+        "key": "woodland-modern",
+        "name": "Woodland Modern",
+        "area": 1687
+      }
+    ]
+  },
+  "great-bridge": {
+    "width": 34,
+    "depth": 54,
+    "fronts": [
+      {
+        "key": "craftsman",
+        "name": "Craftsman",
+        "area": 2315
+      },
+      {
+        "key": "federal",
+        "name": "Federal",
+        "area": 2315
+      },
+      {
+        "key": "farmhouse",
+        "name": "Farmhouse",
+        "area": 2315
+      }
+    ]
+  },
+  "mill-creek-courtyard": {
+    "width": 60,
+    "depth": 68,
+    "fronts": [
+      {
+        "key": "coastal-gables",
+        "name": "Coastal Gables",
+        "area": 2913
+      },
+      {
+        "key": "manor-house",
+        "name": "Manor House",
+        "area": 2913
+      },
+      {
+        "key": "river-lodge",
+        "name": "River Lodge",
+        "area": 2913
+      }
+    ]
+  },
+  "mount-pleasant": {
+    "width": 52,
+    "depth": 58,
+    "fronts": [
+      {
+        "key": "soundside",
+        "name": "Soundside",
+        "area": 1927
+      },
+      {
+        "key": "old-virginia",
+        "name": "Old Virginia",
+        "area": 1927
+      },
+      {
+        "key": "timberline",
+        "name": "Timberline",
+        "area": 1927
+      }
+    ]
+  }
+}
